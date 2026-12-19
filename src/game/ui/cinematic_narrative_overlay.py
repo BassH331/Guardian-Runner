@@ -116,9 +116,10 @@ class CinematicNarrativeOverlay:
         self._rebuild_vignette()
 
         if self._is_book_ritual:
-            # Single book image cutscene asset (Magic Books interface / book interface7.png)
+            # Book ritual — load the single clean frame from _frames folder
             book_img_path = narrative_event.get("book_image_path") or os.path.join(
-                "assets", "graphics", "Magic Books interface", "book interface7.png"
+                "assets", "graphics", "Magic Books interface",
+                "book interface7_frames", "frame_000.png"
             )
             if os.path.exists(book_img_path):
                 try:
@@ -128,7 +129,6 @@ class CinematicNarrativeOverlay:
                             loaded = loaded.convert_alpha()
                         except pg.error:
                             pass
-                    # Sharp pixel art integer-scaled rendering (native 100x100 -> 240x240)
                     self._book_image = pg.transform.scale(loaded, (240, 240))
                     self._book_frames = [self._book_image]
                 except Exception as e:
@@ -454,7 +454,7 @@ class CinematicNarrativeOverlay:
             # Levitation oscillation (smooth vertical sine wave float)
             hover_offset = math.sin(self._ritual_elapsed * 2.2) * 8.0
             bx = (self._width - bframe.get_width()) // 2
-            by = int((self._height - bframe.get_height()) // 3 - 15 + hover_offset)
+            by = int((self._height - bframe.get_height()) // 2 - 15 + hover_offset)
 
             # Multi-layer occult aura behind book:
             # 1. Ethereal purple occult glow with breathing intensity

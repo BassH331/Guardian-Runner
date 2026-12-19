@@ -1559,7 +1559,6 @@ class GameState(PlayingState):
                 if _stripped in self.boss_encounter_manager._dialogue_config
                 else _class_name
             )
-            self.boss_encounter_manager.on_boss_died(_death_key)
             self.boss_encounter_manager.advance_sequence()
 
             # Clear active boss & record death line for The Eye live bridge
@@ -1573,6 +1572,30 @@ class GameState(PlayingState):
                     "timestamp": time.time(),
                     "is_taunt": False,
                 }
+
+            # ── First Boss → Andras intro cutscene after death bark ─────────────
+            if (
+                _class_name == "BloodZombie"
+                and not getattr(self, "_andras_intro_shown", False)
+                and hasattr(self, "cinematic_narrative_overlay")
+            ):
+                self._andras_intro_shown = True
+                _sprite_path = (
+                    getattr(enemy, "_base_path", None)
+                    or getattr(enemy, "sprite_root", None)
+                    or None
+                )
+                self.cinematic_narrative_overlay.activate(
+                    {
+                        "dialogue_text": death_cfg.get("death_line", ""),
+                        "speaker_name": _boss_title or _death_key,
+                        "avatar_sprite": _sprite_path,
+                        "option_1_label": "[SPACE] Continue",
+                    },
+                    self._on_vanes_death_complete,
+                )
+            else:
+                self.boss_encounter_manager.on_boss_died(_death_key)
             # ─────────────────────────────────────────────────────────────────
 
             # ── Relic Drop ───────────────────────────────────────────────────
@@ -1990,11 +2013,11 @@ class GameState(PlayingState):
                             "is_book_ritual": True,
                             "book_image_path": "assets/graphics/Magic Books interface/book interface7.png",
                             "speaker_name": "ANCIENT GRIMOIRE [SEAL OF ANDRAS]",
-                            "runic_text": "\u16df \u16b1 \u16a6 \u16cb \u16b9   \u16d7 \u16d6 \u16a0 \u16a2   \u16ba \u16a8 \u16cf \u16d2",
-                            "dialogue_text": "Translation: \"A vessel bound in iron... the seal is broken.\"",
+                            "runic_text": "— DAD'S MARKING —",
+                            "dialogue_text": "This carving... this book marking... it's the same one Dad gave me when I was learning these skills. Is there something I don't know about my past? About our past?",
                             "option_1_label": "[SPACE] Read On",
                             "option_1_buff": {"book_ritual_complete": True},
-                            "duration": 5.0,
+                            "duration": 0.0,
                         }
 
                         def _on_ritual_complete(buff_data):
@@ -2003,9 +2026,10 @@ class GameState(PlayingState):
                                 "speaker_name": "Andras, Marquis of Discord",
                                 "avatar_sprite": "assets/Agis",
                                 "dialogue_text": (
-                                    "The book in your hands is deadly, mortal\u2014bound to this "
-                                    "realm. You will wander blind without my flame. "
-                                    "Keep the book, we'll talk soon warrior."
+                                    "Your father's mark. He carved it into you before he knew what it would summon. "
+                                    "The darkness you feel rising in your chest — that is not fear. That is recognition. "
+                                    "I have waited longer than your bloodline remembers for a vessel this willing. "
+                                    "Keep the book. We will finish what your father started."
                                 ),
                                 "option_1_label": "[SPACE] Continue",
                                 "option_1_buff": {"close_overlay_only": True, "clear_magic_void": True, "book_ponder": True}
@@ -2355,6 +2379,80 @@ class GameState(PlayingState):
                     hold=6.0,
                 )
         # ─────────────────────────────────────────────────────────────────
+
+    def _on_vanes_death_complete(self, buff_data: dict) -> None:
+        """Chain: after Corporal Vane's death bark is dismissed, Andras offers the Eye."""
+        self.in_magic_void = True
+        andras_event = {
+            "speaker_name": "Andras, Marquis of Discord",
+            "avatar_sprite": "assets/Agis",
+            "dialogue_text": (
+                "First stage complete. You move to the next. "
+                "Here — take this Eye. Your father dreamt of obtaining it, "
+                "but he was never worthy. You are. "
+                "It will show you what lies beyond the veil. "
+                "The road ahead grows darker, little vessel. "
+                "You will need the power of your ancestors' dark past. "
+                "I am grooming you. My pet. "
+                "You will break the seal for me. "
+                "Your mother died screaming because she resisted me. "
+                "Your father broke before he could finish. "
+                "You will not fail where they did."
+            ),
+            "option_1_label": "Take the Eye",
+            "option_1_buff": {"accept_eye": True},
+            "option_2_label": "Refuse",
+            "option_2_buff": {"refuse_eye": True},
+        }
+        self.cinematic_narrative_overlay.activate(andras_event, self._on_eye_choice_made)
+
+    def _on_eye_choice_made(self, buff_data: dict) -> None:
+        """Handle the player's choice on Andras's Eye offer."""
+        if buff_data.get("accept_eye"):
+            self._show_eye_binding_ritual()
+        else:
+            self.in_magic_void = True
+            refuse_event = {
+                "speaker_name": "THE GUARDIAN",
+                "dialogue_text": (
+                    "I won't fall for your tricks, Andras. "
+                    "I would rather die with honour than be your pet. "
+                    "I will find the truth on my own."
+                ),
+                "option_1_label": "[SPACE] Continue",
+                "option_1_buff": {"refuse_complete": True},
+            }
+            self.cinematic_narrative_overlay.activate(refuse_event, self._on_refuse_complete)
+
+    def _on_refuse_complete(self, buff_data: dict) -> None:
+        """After the player's refusal cutscene, clear the void and resume gameplay."""
+        self.in_magic_void = False
+
+    def _show_eye_binding_ritual(self) -> None:
+        """Book opens, incantation binds the Eye to the player, corruption rises."""
+        self.corruption_manager.add(15.0)
+        ritual_event = {
+            "is_book_ritual": True,
+            "book_image_path": "assets/graphics/Magic Books interface/book interface7.png",
+            "speaker_name": "THE GRIMOIRE OPENS",
+            "runic_text": "— THE EYE BINDING —",
+            "dialogue_text": (
+                "Open the page. "
+                "Let the Eye see through you. "
+                "The incantation binds it to your blood. "
+                "You will feel the weight — your ancestors' darkness, now yours. "
+                "It makes the path ahead survivable. "
+                "And heavier."
+            ),
+            "option_1_label": "[SPACE] Complete Binding",
+            "option_1_buff": {"binding_complete": True},
+            "duration": 5.0,
+        }
+        self.cinematic_narrative_overlay.activate(ritual_event, self._on_binding_complete)
+
+    def _on_binding_complete(self, buff_data: dict) -> None:
+        """After the Eye binding ritual, clear the void and resume gameplay."""
+        self.in_magic_void = False
 
     def _check_game_over(self) -> None:
         """Check if game over conditions are met and handle transition."""

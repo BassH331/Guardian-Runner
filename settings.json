@@ -1,5 +1,5 @@
 {
-    "fps_cap": 60,
+    "fps_cap": 0,
     "graphics_quality": "high",
     "master_volume": 0.5,
     "music_volume": 0.3,
