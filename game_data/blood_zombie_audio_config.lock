@@ -1,6 +1,14 @@
 {
-    "config_hash": "6bceee1b976def69a930a72760f33e0e483cf4fc088ff68785202c52a26c0abb",
+    "config_hash": "8553da077a4ac03d238912b503534577096477e70631bef7f6372073d28825f0",
     "audio_hashes": {
-        "assets/audio/zombie-noise.mp3": "f4baabc7478b75be0acb163d49f03312299e43d4fa92300dc6f172a85363ee12"
+        "assets/audio/zombie-noise.mp3": "f4baabc7478b75be0acb163d49f03312299e43d4fa92300dc6f172a85363ee12",
+        "assets/audio/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Footsteps/Dirt/Dirt Walk 1.wav": "ef1d3819ae18138578b1f4b11cb972e6c7f68ea0f456a741b4d55688877c8798",
+        "assets/audio/bent/dirt_run_5_bent.wav": "84ad74e1cb368bd656a47d5db17778ebf48b7a9b7b84244b82cb700d993063a9",
+        "assets/audio/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Spells/Firebuff 1.wav": "bc4203c108ed2dc43d37a254e1945c7c618f1ffd8cb9267555444f49d5a27ce7",
+        "assets/audio/Fantasy Monsters/Fantasy Monsters/SerpentBeast_Hiss.wav": "6968ee4bbe62123a5a7a65375f2c5df4dcf626275e68ef449219a24fee340a3d",
+        "assets/audio/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Spells/Firebuff 2.wav": "629daa6895ca770d95e0afdc5df997596b51d5c8c4e8473b29404711ce8e1987",
+        "assets/audio/Fantasy Monsters/Fantasy Monsters/Riverbeast_1.wav": "9343c6f93106002b11357f6d282974eff1fcbcbd867d3d98be0d135f20cdadfd",
+        "assets/audio/Beasts/Beasts/Beast_Bellow4.wav": "02d9b21d4136cc4f49ab7ef045977f3e522632997204d3a19b3b89e4afc6def0",
+        "assets/audio/Abyssal Horror SFX Vol.1/Abyssal Horror/DeepOne_Growl5.mp3": "3a746ddb140c64413aecbfdc5d22bd64062939991966ee025971ca8dd58bf221"
     }
 }

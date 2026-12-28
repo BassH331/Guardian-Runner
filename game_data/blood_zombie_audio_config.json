@@ -1,10 +1,26 @@
 {
     "sounds": {
-        "zombie_noise": "assets/audio/zombie-noise.mp3"
+        "zombie_noise": "assets/audio/zombie-noise.mp3",
+        "dirt_walk_1": "assets/audio/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Footsteps/Dirt/Dirt Walk 1.wav",
+        "dirt_run_5_bent": "assets/audio/bent/dirt_run_5_bent.wav",
+        "firebuff_1": "assets/audio/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Spells/Firebuff 1.wav",
+        "serpentbeast_hiss": "assets/audio/Fantasy Monsters/Fantasy Monsters/SerpentBeast_Hiss.wav",
+        "firebuff_2": "assets/audio/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Spells/Firebuff 2.wav",
+        "riverbeast_1": "assets/audio/Fantasy Monsters/Fantasy Monsters/Riverbeast_1.wav",
+        "beast_bellow4": "assets/audio/Beasts/Beasts/Beast_Bellow4.wav",
+        "deepone_growl5": "assets/audio/Abyssal Horror SFX Vol.1/Abyssal Horror/DeepOne_Growl5.mp3"
     },
     "states": {
+        "CHASE": {
+            "0": "dirt_walk_1",
+            "4": "dirt_walk_1"
+        },
         "ATTACK": {
-            "1": "zombie_noise"
+            "6": "firebuff_2",
+            "7": "dirt_run_5_bent"
+        },
+        "DEATH": {
+            "0": "deepone_growl5"
         }
     }
 }

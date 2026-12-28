@@ -7,6 +7,7 @@ RelicManager, WhispererSystem, and EndingManager.
 
 from dataclasses import dataclass
 from enum import Enum, auto
+from v3x_zulfiqar_gideon.event_bus import GameEvent
 
 
 class Speaker(Enum):
@@ -17,7 +18,7 @@ class Speaker(Enum):
 
 
 @dataclass(slots=True)
-class RelicDropped:
+class RelicDropped(GameEvent):
     """Emitted when a boss dies and drops a relic."""
     relic_id: str
     corruption_delta: float

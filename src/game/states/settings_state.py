@@ -156,7 +156,7 @@ class SettingsState(State):
         self._saved_toast_timer = 1.6
         if hasattr(self.manager, "audio_manager") and self.manager.audio_manager:
             try:
-                self.manager.audio_manager.play_sound("defend")
+                self.manager.audio_manager.play_sound("menu_sfx")
             except Exception:
                 pass
         self.manager.pop()
@@ -195,7 +195,7 @@ class SettingsState(State):
             self.current_sfx = value
             self.settings.set("sfx_volume", value / 100.0)
             self.manager.audio_manager.set_sfx_volume(value / 100.0)
-            self.manager.audio_manager.play_sound("defend")
+            self.manager.audio_manager.play_sound("menu_sfx")
         elif option_id == "telemetry":
             import os
             self.current_telemetry = value

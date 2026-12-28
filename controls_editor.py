@@ -401,14 +401,27 @@ class ControlsEditorApp:
                     if abs(event.value) > 0.7:
                         dir_str = "MINUS" if event.value < 0 else "PLUS"
                         axis_str = f"AXIS_{event.axis}_{dir_str}"
+
+                        # Prevent oppsosite directions of the same axis
+                        # from being added to one action.
+                        opposite = (
+                            "PLUS" if dir_str == "MINUS" else "MINUS"
+                        )
+                        opposite_str = f"AXIS_{event.axis}_{opposite}"
+
+                        if opposite_str in self.combo_buffer:
+                            self.combo_buffer.remove(opposite_str)
+
                         if axis_str not in self.combo_buffer:
                             self.combo_buffer.append(axis_str)
+
                             disp = self.controls_mgr.get_display_name_for_binding(
                                 " + ".join(self.combo_buffer), mode="JOYSTICK"
                             )
                             self.show_toast(
                                 f"Added '{axis_str}'. Combo: [ {disp} ]. Click DONE when finished."
                             )
+
                     continue
 
             # Standard UI handle events

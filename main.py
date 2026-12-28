@@ -277,6 +277,8 @@ def main():
             "dash": "assets/audio/angry-grunt-103204.mp3",
             "special_attack": "assets/audio/sword-slice-2-393845.mp3",
             "transform": "assets/audio/Magical Light Aura Sound Effect.mp3",
+            "menu_sfx": "assets/audio/Deadly Kombat Free version/metal_punch_06.wav",
+            "quit_sfx": "assets/audio/Be Not Afraid UI/--Unholy/Be Not Afraid UI/BNA_UI63.wav"
         },
         
         # UI Aesthetics

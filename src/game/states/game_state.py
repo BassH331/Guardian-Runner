@@ -202,6 +202,7 @@ class GameState(PlayingState):
         from src.game.systems.demon_time_system import DemonTimeSystem
         self.demon_time_system = DemonTimeSystem()
         self.demon_time_system.audio_manager = self.audio_manager
+        self.demon_time_system.on_boss_defeated = self._on_demon_time_boss_defeated
         self._forest_inquiry_shown: bool = False
 
         # watsonx.ai Dialogue Client — disabled; AI-generated taunts stripped.
@@ -1512,6 +1513,13 @@ class GameState(PlayingState):
         """
         self.combat_system.process_combat()
 
+    def reset_player_bound_ratio(self):
+        """Reset the player's sprite's right_bound_ratio to the original value."""
+        player_sprite = self.player.sprite
+        if player_sprite is not None:
+            original_ratio = getattr(player_sprite, "_RUN_RIGHT_BOUND_RATIO", 0.65)
+            player_sprite.right_bound_ratio = original_ratio
+
     def _on_entity_died(self, event: EntityDied) -> None:
         """Event handler invoked via EventBus when an entity dies."""
         enemy = event.entity
@@ -1520,8 +1528,7 @@ class GameState(PlayingState):
         if event.is_boss:
             # ── Deactivate Boss Arena ─────────────────────────────────
             self._arena_active = False
-            if self.player.sprite:
-                self.player.sprite.right_bound_ratio = getattr(self.player.sprite, "_RUN_RIGHT_BOUND_RATIO", 0.65)
+            self.reset_player_bound_ratio()
             # ─────────────────────────────────────────────────────────
 
             # ── Dynamic Boss Music Transition ────────────────────────
@@ -1620,6 +1627,37 @@ class GameState(PlayingState):
                   f"souls+={soul_reward} total={self.player_ui.current_soul_total}")
 
         self.trigger_manager.set_flag("first_kill")
+
+    def _on_demon_time_boss_defeated(self, boss):
+        soul_values = self._soul_harvest_config.get("soul_values", {})
+
+        boss_soul_value = getattr(boss, "soul_value", 0)
+
+        if boss_soul_value == "remaining": 
+            remaining = self.player_ui.soul_harvest_target - self.player_ui.current_soul_total
+            soul_reward = max(0, remaining)
+        
+        elif isinstance(boss_soul_value, (int, float)) and boss_soul_value > 0:
+            soul_reward = int(boss_soul_value)
+
+        else:
+            tier = getattr(boss, "tier", "boss")
+
+            if tier == "boss":
+                soul_reward = soul_values.get("final_boss_remaining", 0)
+
+                if soul_reward is True:
+                    remaining = self.player_ui.soul_harvest_target - self.player_ui.current_soul_total
+                    soul_reward = soul_values.get("elite_boss", 150)
+        self.event_bus.emit(EntityDied(
+            entity=boss,
+            killer=self.player.sprite,
+            position=(float(boss.rect.centerx), float(boss.rect.centery)),
+            soul_value=soul_reward,
+            is_boss=getattr(boss, "is_boss", False),
+            tier=getattr(boss, "tier", "boss"),
+            spawn_zone=getattr(boss, "spawn_zone", None)
+        ))
 
     def _emit_relic_drops(self, enemy) -> None:
         """Emit RelicDropped events for every relic bound to the defeated boss.

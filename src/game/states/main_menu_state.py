@@ -3,13 +3,14 @@ import sys
 import math
 import threading
 import pygame as pg
-from v3x_zulfiqar_gideon import State, AssetManager
+from v3x_zulfiqar_gideon import State, AssetManager, SettingsManager
 
 class MainMenuState(State):
     """Refined Main Menu matching the game's obsidian and gold mythology aesthetic."""
 
     def __init__(self, manager):
         super().__init__(manager)
+        self.settings = SettingsManager()
         self.width = pg.display.get_surface().get_width()
         self.height = pg.display.get_surface().get_height()
 
@@ -137,9 +138,27 @@ class MainMenuState(State):
     def _play_nav_sfx(self) -> None:
         if hasattr(self.manager, "audio_manager") and self.manager.audio_manager:
             try:
-                self.manager.audio_manager.play_sound("magic_sfx", volume=0.18)
-            except Exception:
-                pass
+                # Get the current SFX volume from settings
+                current_sfx_volume = self.settings.get("sfx_volume")
+                # Convert the volume to the range expected by the audio manager
+                volume = int(current_sfx_volume * 100) / 100.0
+                # Play the SFX with the retrieved volume
+                self.manager.audio_manager.play_sound("menu_sfx", volume=volume)
+            except Exception as e:
+                print(f"Error playing SFX: {e}")
+
+    def _play_quit_sfx(self) -> None:
+        if hasattr(self.manager, "audio_manager") and self.manager.audio_manager:
+            try:
+                # Get the current SFX volume from settings
+                current_sfx_volume = self.settings.get("sfx_volume")
+                # Convert the volume to the range expected by the audio manager
+                volume = int(current_sfx_volume * 100) / 100.0
+                # Play the SFX with the retrieved volume
+                self.manager.audio_manager.play_sound("quit_sfx", volume=volume)
+            except Exception as e:
+                print(f"Error playing SFX: {e}")
+
 
     def continue_game(self):
         if not self.is_starting:
@@ -170,6 +189,7 @@ class MainMenuState(State):
         self.manager.push(ControlsState(self.manager))
 
     def exit_game(self):
+        self._play_quit_sfx()
         self.manager.set_router(None)
         pg.quit()
         sys.exit()

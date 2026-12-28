@@ -346,9 +346,24 @@ class Skeleton(BaseEnemy):
 
                 # Align variable-width folder sprites (e.g. SkeletonZombie 64x64 Idle vs 146x64 Attack)
                 # onto a uniform feet-grounded canvas centered around the IDLE visual body.
-                if sprite_root and "skeletonzombie" in sprite_root.lower() and self.animations.get(SkeletonState.IDLE):
-                    self._normalize_folder_body_alignment()
-                
+                #if sprite_root and "skeletonzombie" in sprite_root.lower() and self.animations.get(SkeletonState.IDLE):
+                    #self._normalize_folder_body_alignment()
+
+        # Align-align Skeleton Zombie attack frames around the idle body centre
+        if sprite_root and "skeletonzombie" in sprite_root.lower():
+            idle_frames = self.animations.get(SkeletonState.IDLE, [])
+            attack_frames = self.animations.get(SkeletonState.ATTACK, [])
+
+            if idle_frames and attack_frames:
+                idle_width = idle_frames[0].get_width()
+
+                self.frame_offsets["Attack"] = {
+                    str(i): {
+                        "dx": (idle_width - frame.get_width()) // 3
+                    }
+                    for i, frame in enumerate(attack_frames)
+                }
+
         # 3. Apply Tier Scaling (Health, Speed, Size)
         damage_scale = 1.0
         knockback_scale = 1.0

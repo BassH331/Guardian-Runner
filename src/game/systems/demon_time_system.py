@@ -56,6 +56,7 @@ class VoidBallProjectile(pg.sprite.Sprite):
         self.speed = speed
         self.is_projectile = True
         self.is_friendly = True
+        self.on_boss_defeated = None
 
         # Calculate normalized velocity vector toward target
         dx = target_x - x
@@ -590,7 +591,7 @@ class DemonTimeSystem:
         self.time_scale: float = 0.15
         self.world_time_scale: float = 0.15
 
-        self.duration_total: float = 5.5
+        self.duration_total: float = 3.0
         self.duration_remaining: float = 0.0
         self.cooldown_total: float = 16.0
         self.cooldown_remaining: float = 0.0
@@ -664,7 +665,7 @@ class DemonTimeSystem:
 
     def activate(
         self,
-        duration: float = 5.5,
+        duration: float = 3.0,
         time_scale: float = 0.15,
         player_x: float = 0.0,
         player_y: float = 0.0,
@@ -815,14 +816,25 @@ class DemonTimeSystem:
             # Check boss collision
             if boss and hasattr(boss, "rect") and getattr(boss, "alive", lambda: True)():
                 if proj.rect.colliderect(boss.rect):
-                    hit = True
+                    previous_hp = _safe_hp(boss, 1.0)
+                    
                     if hasattr(boss, "take_damage"):
                         boss.take_damage(proj.damage)
                     elif hasattr(boss, "health"):
                         boss.health = max(0.0, boss.health - proj.damage)
+
                     proj.explode()
-                    if _safe_hp(boss, 1.0) <= 0:
+
+                    current_hp = _safe_hp(boss, 0.0)
+
+                    if previous_hp > 0 and current_hp <= 0:
                         self.targets_purged += 1
+
+                    if not getattr(boss, "_death_event_emitted", False):
+                        boss._death_event_emitted = True
+
+                        if self.on_boss_defeated:
+                            self.on_boss_defeated(boss)
                     continue
 
             # Check regular enemy collision

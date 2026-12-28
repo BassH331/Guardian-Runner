@@ -1,1 +1,21 @@
-{}
+{
+  "dirt_run_5_bent": {
+    "alias": "dirt_run_5_bent",
+    "output_path": "assets/audio/bent/dirt_run_5_bent.wav",
+    "duration_sec": 2.202,
+    "recipe": {
+      "source_path": "assets/audio/Fantasy Monsters/Fantasy Monsters/SerpentBeast_Hiss.wav",
+      "preset": "heavy_scythe_weight",
+      "pitch_semitones": 0,
+      "lowpass_hz": 3050,
+      "highpass_hz": 30,
+      "drive": 0.08,
+      "reverb_space": "forest",
+      "reverb_mix": 0.42,
+      "gain_db": 0.2,
+      "fade_in_ms": 0,
+      "fade_out_ms": 40,
+      "layers": []
+    }
+  }
+}

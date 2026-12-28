@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../.."
+		},
+		{
+			"path": "../../../../V3X-Zulfiqar-Gideon"
+		}
+	],
+	"settings": {
+		"python.analysis.diagnosticsSource": "Pylance + Pyrefly"
+	}
+}
