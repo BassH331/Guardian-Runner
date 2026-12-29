@@ -1,5 +1,5 @@
 """
-Custom game events for the Pixel-Runner narrative system.
+Custom game events for the Guardian Runner narrative system.
 
 These dataclasses are emitted via EventBus and consumed by systems such as
 RelicManager, WhispererSystem, and EndingManager.
