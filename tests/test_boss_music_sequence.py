@@ -93,6 +93,9 @@ class TestBossMusicSequence(unittest.TestCase):
             self.assertEqual(game_state._boss_defeat_count, 0)
             audio_mgr.play_music.assert_called_with("game_loop", loop=True)
 
+            # Move into Story Zone 2; zone-aware music falls back to the second configured sequence track.
+            game_state.world_distance = 9000.0
+
             # Reset call mock and simulate mini-boss defeat event
             audio_mgr.play_music.reset_mock()
             boss_enemy = MagicMock()
