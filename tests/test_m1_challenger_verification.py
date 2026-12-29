@@ -27,7 +27,6 @@ REQUIRED_GAMESTATE_SCENE_IDS = [
     "event_first_encounter",
     "event_first_kill",
     "event_forest_inquiry_1400m",
-    "event_moonstone_keeper",
     "event_soul_quota_betrayal",
     "event_level_complete",
     "event_demon_time_unlocked",
@@ -42,10 +41,11 @@ ALL_SCENE_IDS_IN_CONFIG = [
     "event_forest_inquiry_1400m",
     "event_boss_blood_zombie",
     "event_demon_time_unlocked",
-    "event_moonstone_keeper",
+    "event_thornbound_watcher",
     "event_gatekeeper_encounter",
     "event_soul_quota_betrayal",
-    "event_fabricators_enforcer",
+    "event_ember_custodian",
+    "event_hollowed_warden",
     "event_level_complete",
 ]
 
@@ -79,11 +79,11 @@ def test_m1_required_gamestate_scene_ids_exist_and_conform():
         assert isinstance(popup["enabled"], bool), f"Invalid enabled flag in {sid}"
 
 
-def test_m1_all_13_scenes_conformance():
-    """Verify all 13 canonical scenes in scene_popups_config.json conform to schema."""
+def test_m1_all_14_scenes_conformance():
+    """Verify all 14 current Root Below scenes conform to schema."""
     mgr = PopupSceneManager.get_instance()
     all_scenes = mgr.get_all_popups()
-    assert len(all_scenes) == 13, f"Expected 13 canonical scenes, got {len(all_scenes)}"
+    assert len(all_scenes) == 14, f"Expected 14 Root Below scenes, got {len(all_scenes)}"
 
     for scene in all_scenes:
         sid = scene["id"]
@@ -98,17 +98,12 @@ def test_m1_prologue_awakening_narrative_integrity():
     mgr = PopupSceneManager.get_instance()
     prologue = mgr.get_popup("event_prologue_awakening")
     assert prologue is not None
-    assert prologue["title"] == "The Awakening"
-    assert "catacombs" in prologue["text"].lower() or "stir" in prologue["text"].lower()
-    assert "enforcer" not in prologue["title"].lower()
-    assert "clanking gears" not in prologue["text"].lower()
-
-    # Contrast with Fabricator's Enforcer
-    enforcer = mgr.get_popup("event_fabricators_enforcer")
-    assert enforcer is not None
-    assert enforcer["title"] == "The Fabricator's Enforcer"
-    assert "clanking gears" in enforcer["text"].lower()
-    assert prologue["text"] != enforcer["text"]
+    assert prologue["title"] == "The Search Begins"
+    prologue_text = prologue["text"].lower()
+    assert "adoptive father" in prologue_text
+    assert "elderwood" in prologue_text
+    assert "scythe" in prologue_text
+    assert "black sap" in prologue_text
 
 
 def test_m1_muting_and_unmuting_each_scene():
@@ -143,10 +138,11 @@ def test_m1_entity_lookups():
 
     expected_entity_mappings = {
         10: ("event_sealed_book_encounter", 1013),
-        14: ("event_boss_blood_zombie", 2558),
-        13: ("event_moonstone_keeper", 10500),
-        1: ("event_gatekeeper_encounter", 12500),
-        3: ("event_fabricators_enforcer", 34500),
+        14: ("event_boss_blood_zombie", 4500),
+        13: ("event_thornbound_watcher", 10500),
+        1: ("event_gatekeeper_encounter", 13500),
+        25: ("event_ember_custodian", 25500),
+        3: ("event_hollowed_warden", 34500),
     }
 
     for eid, (expected_id, expected_dist) in expected_entity_mappings.items():
@@ -241,7 +237,7 @@ def test_m1_default_level_pointer_integrity():
 
     assert "last_level" in data, "last_level key missing in .level_default.json"
     target_level = data["last_level"]
-    assert target_level == "game_data/level_1.json", f"Unexpected default level: {target_level}"
+    assert os.path.normpath(target_level) == os.path.normpath("game_data/level_1.json"), f"Unexpected default level: {target_level}"
     assert os.path.exists(target_level), f"Default level target {target_level} does not exist on disk"
 
 
@@ -265,10 +261,10 @@ def test_m1_level_1_entity_10_alignment():
 
 
 def test_m1_silenced_systems_invariants():
-    """Verify silenced systems (WhispererSystem, boss taunts, ObjectiveDisplay) are disabled."""
+    """Verify contextual Andras/book whispers are enabled while boss taunts remain muted."""
     # 1. WhispererSystem
     assert hasattr(WhispererSystem, "ENABLED")
-    assert WhispererSystem.ENABLED is False, "WhispererSystem.ENABLED must remain False"
+    assert WhispererSystem.ENABLED is True, "Root Below contextual dialogue must remain enabled"
 
     # 2. Boss combat taunts commented out in game_state.py
     with open("src/game/states/game_state.py", "r", encoding="utf-8") as f:
