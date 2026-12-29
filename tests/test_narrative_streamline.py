@@ -81,7 +81,7 @@ class TestNarrativeStreamline(unittest.TestCase):
 
         mock_side = MockSideNotification()
         ws = WhispererSystem(bus, cm, config, side_notification=mock_side)
-        self.assertEqual(ws.COOLDOWN, 45.0)
+        self.assertEqual(ws.COOLDOWN, 55.0)
 
         # --- Disabled by default: no barks fire even for forced milestones ---
         self.assertFalse(WhispererSystem.ENABLED, "WhispererSystem must be disabled by default")
