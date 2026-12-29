@@ -31,7 +31,7 @@ class HitboxRegistry:
         "dark_ronin": HitboxMargins(left=20, right=20, top=15, bottom=0, ground_offset=111, scale=2.5),
         "boss:bloodzombie": HitboxMargins(left=65, right=189, top=136, bottom=28, ground_offset=65, scale=2.0),
         "boss:green_monster": HitboxMargins(left=216, right=210, top=101, bottom=39, ground_offset=127, scale=2.63),
-        "boss:wizard": HitboxMargins(left=259, right=281, top=208, bottom=192, ground_offset=127, scale=4.11),
+        "boss:wizard": HitboxMargins(left=222, right=222, top=190, bottom=186, ground_offset=127, scale=3.8),
     }
 
     _cached_config: dict[str, HitboxMargins] = {}
