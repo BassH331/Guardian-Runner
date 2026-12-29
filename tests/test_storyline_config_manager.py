@@ -45,4 +45,4 @@ def test_boss_hierarchy_config():
     manager = StorylineConfigManager.get_instance()
     hierarchy = manager.get_boss_hierarchy()
 
-    assert hierarchy == ["green_monster", "gatekeeper", "necromancer", "fire_wizard", "dark_ronin"]
+    assert hierarchy == ["BloodZombie", "Gatekeeper", "FireWizard", "DarkRonin"]
