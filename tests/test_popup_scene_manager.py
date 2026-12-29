@@ -31,7 +31,7 @@ def test_popup_scene_manager_load_and_lookup():
     # Check lookup by ID
     prologue = mgr.get_popup("event_prologue_awakening")
     assert prologue is not None
-    assert prologue["title"] in ("The Awakening", "The Dark Forest")
+    assert prologue["title"] == "The Search Begins"
     assert prologue["theme"] == "gothic_gold"
     assert prologue["enabled"] is True
 
