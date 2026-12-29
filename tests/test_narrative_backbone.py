@@ -58,6 +58,42 @@ def test_boss_relic_drops_match_canonical_binding_relics():
         assert actual_ids == expected_ids, f"{boss} relic drops do not match the canonical story"
 
 
+def test_final_ending_is_player_choice_not_corruption_threshold():
+    """The player's decision overrides corruption; thresholds remain legacy fallback only."""
+    from src.game.systems.ending_manager import EndingManager
+
+    assert EndingManager.select_ending_key(100.0, "light") == "light"
+    assert EndingManager.select_ending_key(0.0, "dark") == "dark"
+    assert EndingManager.select_ending_key(100.0, "ambiguous") == "ambiguous"
+    assert EndingManager.select_ending_key(100.0) == "dark"
+    assert EndingManager.select_ending_key(0.0) == "light"
+    assert EndingManager.select_ending_key(50.0) == "ambiguous"
+
+
+def test_final_boss_prompts_all_three_story_endings():
+    """Final boss completion offers restore, become the Warden, or release Andras."""
+    from unittest.mock import MagicMock
+    from src.game.states.game_state import GameState
+
+    state = GameState.__new__(GameState)
+    state.cinematic_narrative_overlay = MagicMock()
+    state.ending_manager = MagicMock()
+    event = object()
+
+    state._on_final_boss_defeated(event)
+    first_prompt, first_callback = state.cinematic_narrative_overlay.activate.call_args.args
+    assert first_prompt["option_1_buff"]["ending_choice"] == "light"
+    assert first_prompt["option_2_buff"]["ending_choice"] == "continue"
+
+    first_callback({"ending_choice": "continue"})
+    second_prompt, second_callback = state.cinematic_narrative_overlay.activate.call_args.args
+    assert second_prompt["option_1_buff"]["ending_choice"] == "ambiguous"
+    assert second_prompt["option_2_buff"]["ending_choice"] == "dark"
+
+    second_callback({"ending_choice": "ambiguous"})
+    state.ending_manager.resolve.assert_called_once_with(event, "ambiguous")
+
+
 def test_renamed_boss_titles_resolve_to_canonical_story_keys():
     """Renamed Level 1 encounter titles must still resolve dialogue and relic bindings."""
     from src.game.states.game_state import GameState
