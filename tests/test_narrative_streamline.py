@@ -60,7 +60,7 @@ class TestNarrativeStreamline(unittest.TestCase):
         ui._draw_corruption_bar(surf, 0)
 
     def test_whisperer_system_cooldown_and_priority_milestones(self):
-        """Verify WhispererSystem is ENABLED=False by default; re-enable to verify cooldown + milestones."""
+        """Verify enabled Andras/book barks obey cooldown and forced milestone priority."""
         bus = EventBus()
         config = {
             "whisperer_barks": {
@@ -72,45 +72,30 @@ class TestNarrativeStreamline(unittest.TestCase):
             }
         }
         cm = CorruptionManager(bus, {})
-        cm.add(75.0)  # Andras dominant
+        cm.add(75.0)
 
         fired_barks = []
         class MockSideNotification:
             def show(self, text, title=None, icon=None, hold=8.0):
                 fired_barks.append((title, text))
 
-        mock_side = MockSideNotification()
-        ws = WhispererSystem(bus, cm, config, side_notification=mock_side)
+        ws = WhispererSystem(bus, cm, config, side_notification=MockSideNotification())
         self.assertEqual(ws.COOLDOWN, 55.0)
+        self.assertTrue(WhispererSystem.ENABLED)
 
-        # --- Disabled by default: no barks fire even for forced milestones ---
-        self.assertFalse(WhispererSystem.ENABLED, "WhispererSystem must be disabled by default")
+        # First contextual bark fires; repeated ambient bark is cooled down.
+        ws._cooldown_remaining = 0.0
         ws._try_bark("on_kill", force=False)
+        self.assertEqual(len(fired_barks), 1)
+        self.assertEqual(fired_barks[-1][1], "First kill.")
+
+        ws._try_bark("on_kill", force=False)
+        self.assertEqual(len(fired_barks), 1)
+
+        # High-impact narrative milestones bypass the cooldown.
         ws._try_bark("on_threshold_crossed", force=True)
-        self.assertEqual(len(fired_barks), 0, "No barks should appear when ENABLED=False")
-
-        # --- Re-enable and verify cooldown + force-bypass semantics ---
-        WhispererSystem.ENABLED = True
-        try:
-            fired_barks.clear()
-            ws._cooldown_remaining = 0.0
-
-            # 1. First ambient bark fires
-            ws._try_bark("on_kill", force=False)
-            self.assertEqual(len(fired_barks), 1)
-            self.assertEqual(fired_barks[-1][1], "First kill.")
-
-            # 2. Second ambient bark within cooldown is blocked
-            ws._try_bark("on_kill", force=False)
-            self.assertEqual(len(fired_barks), 1)  # blocked by 45s cooldown
-
-            # 3. High-impact narrative milestone forces past cooldown
-            ws._try_bark("on_threshold_crossed", force=True)
-            self.assertEqual(len(fired_barks), 2)
-            self.assertEqual(fired_barks[-1][1], "Seal broken.")
-        finally:
-            # Restore default so other tests are unaffected
-            WhispererSystem.ENABLED = False
+        self.assertEqual(len(fired_barks), 2)
+        self.assertEqual(fired_barks[-1][1], "Seal broken.")
 
 
     def test_npc_corruption_mirror_dialogue(self):
