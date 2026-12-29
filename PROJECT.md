@@ -1,4 +1,4 @@
-# Project: Pixel-Runner Pop-up Appearance & Editor Plugin JSON Parity
+# Project: Guardian Runner Pop-up Appearance & Editor Plugin JSON Parity
 
 ## Architecture
 - **Runtime Pop-up System**:
