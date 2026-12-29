@@ -31,7 +31,7 @@ def test_relic_discovery_triggers_flashback():
 
 def test_flashback_timer_decay():
     system = ItemLoreSystem.get_instance()
-    system.discover_relic("candoras_tear")
+    system.discover_relic("the_heart")
     assert system.active_flashback is not None
 
     system.update(2.0)
