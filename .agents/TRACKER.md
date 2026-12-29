@@ -160,4 +160,4 @@ This document provides persistent context tracking, component mappings, active d
 - Canonical Level 1 relic IDs: `the_sight`, `the_grasp`, `the_veil`, `the_heart`, `the_crown`.
 - Canonical Level 1 boss keys: `BloodZombie`, `Gatekeeper`, `FireWizard`, `DarkRonin`.
 - Updated stale relic, boss-hierarchy, save/continue, HUD, and popup regression expectations.
-- Added a headless GitHub Actions pytest workflow. Verification is pending its first run; do not mark this milestone complete until the workflow passes.
+- Added a headless GitHub Actions pytest workflow. Its first run failed during collection because the external `v3x_zulfiqar_gideon` package was absent from the clean runner; CI and `setup_env.py` now install it from `BassH331/v3x-zulfiqar-gideon`. A clean rerun is still pending, so do not mark this milestone complete until the full workflow passes.
