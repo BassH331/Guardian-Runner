@@ -141,7 +141,7 @@ class TestGameStatePopupTriggers:
         # Enabled check
         assert isinstance(popup.get("enabled", True), bool)
 
-    def test_prologue_awakening_content_not_fabricator(self, popup_manager):
+    def test_prologue_establishes_search_motivation(self, popup_manager):
         """
         Verify that event_prologue_awakening contains title 'The Awakening' and
         body text specific to the prologue awakening, NOT the Fabricator's Enforcer.
@@ -348,7 +348,7 @@ class TestGameStatePopupTriggers:
                 "lookup": lambda mgr: mgr.get_popup_by_entity(3),
                 "expected_id": "event_hollowed_warden",
             },
-            # The Gatekeeper entity interaction @ 12500m (GameState:1070, 1112)
+            # The Gatekeeper entity interaction @ 13500m (GameState:1070, 1112)
             {
                 "name": "Gatekeeper Interaction",
                 "lookup": lambda mgr: mgr.get_popup_by_entity(1),
