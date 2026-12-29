@@ -169,13 +169,13 @@ def test_spawn_zone_enemy_variants_and_ai_modes():
     assert len(imp.animations[SkeletonState.DEATH]) == 6
 
     # Demon Eye stays airborne and enters fuse windup on proximity
-    eye = loaded["Flying Demon Eye"]
+    eye = loaded["Flying Rift Demon Eye"]
     assert eye.is_flying is True
     assert eye.explode_on_proximity is True
     assert eye.rect.bottom <= 520
 
     # Bloated Damned chases, triggers swell-windup within trigger range, emits centered AoE blast, then dies
-    bloated = loaded["Bloated Blight-Bomber"]
+    bloated = loaded["Bloated Rift-Bomber"]
     grp = pg.sprite.Group(bloated)
     bloated.rect.midbottom = (player.rect.right + 40, 568)
     bloated._update_ai(0.016)
@@ -273,13 +273,13 @@ def test_enemy_orientations_uncropped_bounds_and_no_moonwalking():
 
     # 1. Native-left detection & proportional body hurtboxes + uncropped swoop frames
     expected_native_left = [
-        "Risen Vanguard Husk",
+        "Risen Root Husk",
         "Plague Flies",
         "Shrouded Damned",
-        "Bloated Blight-Bomber",
+        "Bloated Rift-Bomber",
         "Burning Damned",
         "Ashen Imp",
-        "Flying Demon Eye",
+        "Flying Rift Demon Eye",
         "Twisted Damned",
     ]
     for name in expected_native_left:
