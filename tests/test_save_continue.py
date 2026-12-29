@@ -39,7 +39,7 @@ def test_save_slot_roundtrip_v2(tmp_path: Path, monkeypatch) -> None:
     assert loaded.demonic_pact_offered is True
     assert loaded.corruption == 20.0
     assert loaded.boss_defeat_count == 3
-    assert loaded.relics_collected == ["bark_of_the_great_one", "the_eye", "candoras_tear"]
+    assert loaded.relics_collected == ["the_sight", "the_grasp", "the_veil"]
     assert loaded.health_relic_charges == 2
 
 
@@ -79,5 +79,5 @@ def test_auto_save_on_death_restores_full_health(tmp_path: Path, monkeypatch) ->
     assert loaded.player_health == 200.0
     assert loaded.player_max_health == 200.0
     assert loaded.is_enhanced is True
-    assert loaded.relics_collected == ["bark_of_the_great_one", "the_eye"]
+    assert loaded.relics_collected == ["the_sight", "the_grasp"]
 
