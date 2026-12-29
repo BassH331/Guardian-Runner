@@ -24,7 +24,7 @@ def test_save_slot_roundtrip_v2(tmp_path: Path, monkeypatch) -> None:
         corruption=20.0,
         boss_defeat_count=3,
         bosses_defeated=["BloodZombie", "Gatekeeper", "FireWizard"],
-        relics_collected=["bark_of_the_great_one", "the_eye", "candoras_tear"],
+        relics_collected=["the_sight", "the_grasp", "the_veil"],
         health_relic_charges=2,
         level_path="game_data/level_1.json",
     )
@@ -54,7 +54,7 @@ def test_auto_save_on_death_restores_full_health(tmp_path: Path, monkeypatch) ->
         is_enhanced=True,
     )
     relic_mgr = MagicMock()
-    relic_mgr.collected_ids.return_value = ["bark_of_the_great_one", "the_eye"]
+    relic_mgr.collected_ids.return_value = ["the_sight", "the_grasp"]
     game_state = SimpleNamespace(
         player=SimpleNamespace(sprite=player),
         world_distance=26900.0,
