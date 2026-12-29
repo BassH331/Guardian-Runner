@@ -1706,8 +1706,54 @@ class GameState(PlayingState):
                   f"(boss={class_name}, title='{boss_title}')")
 
     def _on_final_boss_defeated(self, event) -> None:
-        """Delegate to EndingManager when all final boss relics have been revealed."""
-        self.ending_manager.resolve(event)
+        """Ask Dain to choose the fate of Andras after all five relics are revealed."""
+        if not getattr(self, "cinematic_narrative_overlay", None):
+            # Defensive fallback for headless/legacy integrations without the choice UI.
+            self.ending_manager.resolve(event)
+            return
+
+        choice_event = {
+            "dialogue_text": (
+                "The five relics are in place. The Ancient Book has shown you how the first "
+                "binding was made. Andras waits beneath the Great Tree. The next choice is yours."
+            ),
+            "speaker_name": "THE ANCIENT BOOK",
+            "option_1_label": "Restore the original binding",
+            "option_2_label": "Choose another fate",
+            "option_1_buff": {"ending_choice": "light"},
+            "option_2_buff": {"ending_choice": "continue"},
+        }
+        self.cinematic_narrative_overlay.activate(
+            choice_event,
+            lambda selection: self._handle_final_ending_choice(event, selection),
+        )
+
+    def _handle_final_ending_choice(self, event, selection: dict) -> None:
+        """Resolve the three-way ending choice through two clear two-option prompts."""
+        choice = (selection or {}).get("ending_choice")
+        if choice == "continue":
+            second_choice_event = {
+                "dialogue_text": (
+                    "The old binding cannot be restored by stone alone. A living custodian "
+                    "can take its place — or you can break the prison and release Andras."
+                ),
+                "speaker_name": "THE ANCIENT BOOK",
+                "option_1_label": "Become the Last Warden",
+                "option_2_label": "Release Andras",
+                "option_1_buff": {"ending_choice": "ambiguous"},
+                "option_2_buff": {"ending_choice": "dark"},
+            }
+            self.cinematic_narrative_overlay.activate(
+                second_choice_event,
+                lambda final_selection: self._handle_final_ending_choice(event, final_selection),
+            )
+            return
+
+        if choice in {"light", "ambiguous", "dark"}:
+            self.ending_manager.resolve(event, choice)
+        else:
+            # Unknown or interrupted selection should not strand the player.
+            self.ending_manager.resolve(event)
 
     def _is_boss_active(self) -> bool:
         """Check if any boss is currently active and alive in the scene."""
