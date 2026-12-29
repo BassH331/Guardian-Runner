@@ -58,6 +58,22 @@ def test_boss_relic_drops_match_canonical_binding_relics():
         assert actual_ids == expected_ids, f"{boss} relic drops do not match the canonical story"
 
 
+def test_renamed_boss_titles_resolve_to_canonical_story_keys():
+    """Renamed Level 1 encounter titles must still resolve dialogue and relic bindings."""
+    from src.game.states.game_state import GameState
+
+    with open("game_data/storyline_config.json", "r", encoding="utf-8") as handle:
+        config = json.load(handle)
+
+    state = GameState.__new__(GameState)
+    state._storyline_cfg = config
+
+    assert state._resolve_boss_story_key("Sap-Drowned Vessel", "BloodZombie") == "BloodZombie"
+    assert state._resolve_boss_story_key("Stone-Root Guardian", "GreenMonster") == "Gatekeeper"
+    assert state._resolve_boss_story_key("Ember Custodian", "FireWizard") == "FireWizard"
+    assert state._resolve_boss_story_key("The Hollowed Warden", "DarkRonin") == "DarkRonin"
+
+
 def test_demon_time_system_unlock_and_activation():
     """Verify Demon Time slows enemies to 0.20x while player remains at 1.0x."""
     dts = DemonTimeSystem()
