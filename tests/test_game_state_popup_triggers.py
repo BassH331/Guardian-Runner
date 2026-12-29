@@ -212,15 +212,16 @@ class TestGameStatePopupTriggers:
 
         assert "last_level" in data, f"{default_ptr_path} missing 'last_level' key"
         target_level = data["last_level"]
+        normalized_target = os.path.normpath(target_level)
 
         # Ensure it does not point to non-existent level_2.json
-        assert target_level != "game_data/level_2.json", (
+        assert normalized_target != os.path.normpath("game_data/level_2.json"), (
             "Default level pointer must not point to non-existent 'level_2.json'"
         )
 
-        # Ensure the pointed file exists on disk and is a valid JSON level file
-        assert os.path.exists(target_level), f"Target level file '{target_level}' does not exist on disk"
-        with open(target_level, "r", encoding="utf-8") as f:
+        # Windows-authored paths must remain portable on Linux/macOS.
+        assert os.path.exists(normalized_target), f"Target level file '{normalized_target}' does not exist on disk"
+        with open(normalized_target, "r", encoding="utf-8") as f:
             lvl_content = json.load(f)
 
         assert "world_events" in lvl_content, f"Level file '{target_level}' missing 'world_events'"
