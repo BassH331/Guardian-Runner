@@ -151,3 +151,13 @@ This document provides persistent context tracking, component mappings, active d
 - [ ] Active Feature / Next Objective: *(Ready for new development tasks)*
 
 
+
+
+## Root Below Narrative Alignment (2026-12-29)
+
+- **IN PROGRESS** — Align runtime notification data, relic identifiers, boss progression metadata, and regression tests with `storyline/STORY_BIBLE.md` (The Root Below).
+- Restored the missing `event_prologue_awakening` scene used by `GameState`; the opening notification now establishes Dain's search for his missing adoptive father.
+- Canonical Level 1 relic IDs: `the_sight`, `the_grasp`, `the_veil`, `the_heart`, `the_crown`.
+- Canonical Level 1 boss keys: `BloodZombie`, `Gatekeeper`, `FireWizard`, `DarkRonin`.
+- Updated stale relic, boss-hierarchy, save/continue, HUD, and popup regression expectations.
+- Added a headless GitHub Actions pytest workflow. Verification is pending its first run; do not mark this milestone complete until the workflow passes.
