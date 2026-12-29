@@ -1,6 +1,6 @@
 # Guardian Runner — Narrative & Technical Architecture Bible (`The Root Below`)
 
-> **Canonical Lore Source:** [storyline/STORY_BIBLE.md](file:///C:/Users/Chosen033/Documents/Guardian-Runner/storyline/STORY_BIBLE.md) (**The Root Below**).  
+> **Canonical Lore Source:** [storyline/STORY_BIBLE.md](storyline/STORY_BIBLE.md) (**The Root Below**).  
 > **Central Theme:** The difference between having power and being controlled by it.  
 > **One-Sentence Premise:** Dain enters Elderwood Forest to find his missing adoptive father, only to discover that his bloodline holds the key to an ancient prison beneath the Great Tree — and that Andras wants him to set it free.
 
@@ -59,6 +59,8 @@ Corruption tracks Andras's growing influence over Dain without automatically rem
 1. **`light` — Unbound:** Dain rejects Andras, restores the original binding using the knowledge recovered from the Ancient Book, and survives as Elderwood begins to heal.
 2. **`ambiguous` — The Last Warden:** The fractured prison cannot hold on its own; Dain becomes the living replacement anchor beneath the Great Tree, sacrificing his freedom to keep Andras trapped.
 3. **`dark` — The Vessel:** Dain accepts Andras's final offer and willingly breaks the binding. After a brief trembling struggle, Andras takes control and escapes into the world.
+
+**Player agency rule:** Once the five relics have been revealed, the Ancient Book presents the final decision. Dain can restore the original binding, become the Last Warden, or release Andras. Corruption changes the pressure, dialogue and presentation around that decision; it does not select the ending.
 
 ---
 

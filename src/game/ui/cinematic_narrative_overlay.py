@@ -442,7 +442,7 @@ class CinematicNarrativeOverlay:
                 tint.fill((60, 0, 10, 160))
                 surface.blit(self._vignette_surface, (0, 0))
                 surface.blit(tint, (0, 0))
-            elif self._speaker is Speaker.MOON_KNIGHT:
+            elif self._speaker is Speaker.ANCIENT_BOOK:
                 tint = pg.Surface((self._width, self._height), pg.SRCALPHA)
                 tint.fill((10, 20, 60, 140))
                 surface.blit(self._vignette_surface, (0, 0))

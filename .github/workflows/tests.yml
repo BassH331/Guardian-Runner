@@ -1,0 +1,42 @@
+name: Python test suite
+
+on:
+  push:
+    branches: ["main", "fix/narrative-schema-alignment"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check out V3X engine
+        uses: actions/checkout@v4
+        with:
+          repository: BassH331/v3x-zulfiqar-gideon
+          ref: main
+          path: V3X-Zulfiqar-Gideon
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          # The project uses pygame-ce as its pygame-compatible runtime.
+          # Install the engine without dependencies to avoid replacing pygame-ce.
+          python -m pip install --no-deps -e ./V3X-Zulfiqar-Gideon
+      - name: Install V3X engine
+        run: python -m pip install --no-deps git+https://github.com/BassH331/v3x-zulfiqar-gideon.git
+      - name: Run test suite
+        run: python -m pytest -q

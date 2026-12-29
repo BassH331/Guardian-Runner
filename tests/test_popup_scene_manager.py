@@ -18,7 +18,7 @@ from src.game.systems.notification_config_manager import THEME_PRESETS
 def setup_pg():
     pg.init()
     yield
-    pg.quit()
+    # Avoid pg.quit() here: it destroys the shared display surface for later tests.
 
 
 def test_popup_scene_manager_load_and_lookup():
@@ -31,7 +31,7 @@ def test_popup_scene_manager_load_and_lookup():
     # Check lookup by ID
     prologue = mgr.get_popup("event_prologue_awakening")
     assert prologue is not None
-    assert prologue["title"] in ("The Awakening", "The Dark Forest")
+    assert prologue["title"] == "The Search Begins"
     assert prologue["theme"] == "gothic_gold"
     assert prologue["enabled"] is True
 

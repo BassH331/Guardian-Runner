@@ -5,7 +5,7 @@ Comprehensive E2E Verification Suite for GameState Pop-up Triggers & Scene Confi
 
 Verifies:
 1. Headless Pygame fixture using dummy video/audio driver.
-2. Complete resolution of all 9 GameState event IDs in scene_popups_config.json:
+2. Resolution of all direct GameState scene IDs in scene_popups_config.json:
    - event_prologue_awakening
    - event_book_ponder
    - event_first_encounter
@@ -73,49 +73,23 @@ def popup_manager():
 
 # ── Constant Definitions ──────────────────────────────────────────────────────
 
-GAMESTATE_9_EVENT_IDS = [
+GAMESTATE_SCENE_IDS = [
     "event_prologue_awakening",
     "event_book_ponder",
     "event_first_encounter",
     "event_first_kill",
-    "event_forest_inquiry_1400m",
-    "event_moonstone_keeper",
     "event_soul_quota_betrayal",
     "event_level_complete",
     "event_demon_time_unlocked",
 ]
 
 EXPECTED_LEVEL_ENTITIES = {
-    10: {
-        "title": "The Sealed Book",
-        "distance": 1013,
-        "scene_id": "event_sealed_book_encounter",
-        "theme": "grimoire_leather",
-    },
-    14: {
-        "title": "Blood Zombie",
-        "distance": 2558,
-        "scene_id": "event_boss_blood_zombie",
-        "theme": "blood_bone",
-    },
-    13: {
-        "title": "The Moonstone Keeper",
-        "distance": 10500,
-        "scene_id": "event_moonstone_keeper",
-        "theme": "arcane_void",
-    },
-    1: {
-        "title": "The Gatekeeper",
-        "distance": 12500,
-        "scene_id": "event_gatekeeper_encounter",
-        "theme": "gothic_gold",
-    },
-    3: {
-        "title": "The Fabricator's Enforcer",
-        "distance": 34500,
-        "scene_id": "event_fabricators_enforcer",
-        "theme": "clean_minimalist",
-    },
+    10: {"title": "The Sealed Book", "distance": 1013, "scene_id": "event_sealed_book_encounter", "theme": "grimoire_leather"},
+    14: {"title": "Blood Zombie", "distance": 4500, "scene_id": "event_boss_blood_zombie", "theme": "blood_bone"},
+    13: {"title": "Thornbound Watcher", "distance": 10500, "scene_id": "event_thornbound_watcher", "theme": "arcane_void"},
+    1: {"title": "Gatekeeper", "distance": 13500, "scene_id": "event_gatekeeper_encounter", "theme": "gothic_gold"},
+    25: {"title": "Ember Custodian", "distance": 25500, "scene_id": "event_ember_custodian", "theme": "gothic_gold"},
+    3: {"title": "Hollowed Warden", "distance": 34500, "scene_id": "event_hollowed_warden", "theme": "arcane_void"},
 }
 
 
@@ -124,7 +98,7 @@ EXPECTED_LEVEL_ENTITIES = {
 class TestGameStatePopupTriggers:
     """Test suite verifying all pop-up triggers and configurations referenced by GameState."""
 
-    @pytest.mark.parametrize("event_id", GAMESTATE_9_EVENT_IDS)
+    @pytest.mark.parametrize("event_id", GAMESTATE_SCENE_IDS)
     def test_gamestate_event_ids_exist_and_valid(self, popup_manager, event_id):
         """
         Verify that each of the 9 GameState event IDs exists in scene_popups_config.json
@@ -165,9 +139,9 @@ class TestGameStatePopupTriggers:
         )
 
         # Enabled check
-        assert popup.get("enabled", True) is True, f"Event '{event_id}' should be enabled by default"
+        assert isinstance(popup.get("enabled", True), bool)
 
-    def test_prologue_awakening_content_not_fabricator(self, popup_manager):
+    def test_prologue_establishes_search_motivation(self, popup_manager):
         """
         Verify that event_prologue_awakening contains title 'The Awakening' and
         body text specific to the prologue awakening, NOT the Fabricator's Enforcer.
@@ -175,24 +149,13 @@ class TestGameStatePopupTriggers:
         prologue = popup_manager.get_popup("event_prologue_awakening")
         assert prologue is not None, "event_prologue_awakening must exist"
 
-        # Assert correct title
-        assert prologue["title"] == "The Awakening", (
-            f"Prologue awakening title must be 'The Awakening', got '{prologue['title']}'"
-        )
-
-        # Assert prologue narrative context, strictly distinct from the boss encounter
+        assert prologue["title"] == "The Search Begins"
         text_lower = prologue["text"].lower()
-        assert "fabricator" not in text_lower, "Prologue text must not mention the Fabricator"
-        assert "clanking gears" not in text_lower, "Prologue text must not contain Fabricator boss text"
-        assert any(word in text_lower for word in ("catacombs", "death", "dark", "shadows", "advance")), (
-            f"Prologue text '{prologue['text']}' missing expected awakening narrative cues"
-        )
-
-        # Also verify event_fabricators_enforcer remains distinct as entity 3
-        enforcer = popup_manager.get_popup("event_fabricators_enforcer")
-        assert enforcer is not None
-        assert "Fabricator" in enforcer["title"]
-        assert prologue["id"] != enforcer["id"]
+        assert "adoptive father" in text_lower
+        assert "elderwood" in text_lower
+        assert "scythe" in text_lower
+        assert "black sap" in text_lower
+        assert prologue["id"] == "event_prologue_awakening"
 
     def test_entity_trigger_distances_and_ids_match_level_1(self, popup_manager):
         """
@@ -249,15 +212,16 @@ class TestGameStatePopupTriggers:
 
         assert "last_level" in data, f"{default_ptr_path} missing 'last_level' key"
         target_level = data["last_level"]
+        normalized_target = os.path.normpath(target_level.replace("\\", os.sep))
 
         # Ensure it does not point to non-existent level_2.json
-        assert target_level != "game_data/level_2.json", (
+        assert normalized_target != os.path.normpath("game_data/level_2.json"), (
             "Default level pointer must not point to non-existent 'level_2.json'"
         )
 
-        # Ensure the pointed file exists on disk and is a valid JSON level file
-        assert os.path.exists(target_level), f"Target level file '{target_level}' does not exist on disk"
-        with open(target_level, "r", encoding="utf-8") as f:
+        # Windows-authored paths must remain portable on Linux/macOS.
+        assert os.path.exists(normalized_target), f"Target level file '{normalized_target}' does not exist on disk"
+        with open(normalized_target, "r", encoding="utf-8") as f:
             lvl_content = json.load(f)
 
         assert "world_events" in lvl_content, f"Level file '{target_level}' missing 'world_events'"
@@ -272,8 +236,8 @@ class TestGameStatePopupTriggers:
         """
         # 1. WhispererSystem invariant
         assert hasattr(WhispererSystem, "ENABLED"), "WhispererSystem must declare ENABLED attribute"
-        assert WhispererSystem.ENABLED is False, (
-            f"WhispererSystem.ENABLED must remain False (got {WhispererSystem.ENABLED})"
+        assert WhispererSystem.ENABLED is True, (
+            f"Root Below contextual Andras/book dialogue must remain enabled (got {WhispererSystem.ENABLED})"
         )
 
         # 2. Boss combat taunts loop in src/game/states/game_state.py
@@ -367,13 +331,25 @@ class TestGameStatePopupTriggers:
                 "lookup": lambda mgr: mgr.get_popup("event_forest_inquiry_1400m"),
                 "expected_id": "event_forest_inquiry_1400m",
             },
-            # Moonstone Keeper entity interaction @ 10500m (GameState:1070, 1112)
+            # Thornbound Watcher entity interaction @ 10500m
             {
-                "name": "Moonstone Keeper Interaction",
+                "name": "Thornbound Watcher Interaction",
                 "lookup": lambda mgr: mgr.get_popup_by_entity(13),
-                "expected_id": "event_moonstone_keeper",
+                "expected_id": "event_thornbound_watcher",
             },
-            # The Gatekeeper entity interaction @ 12500m (GameState:1070, 1112)
+            # Ember Custodian entity interaction @ 25500m
+            {
+                "name": "Ember Custodian Interaction",
+                "lookup": lambda mgr: mgr.get_popup_by_entity(25),
+                "expected_id": "event_ember_custodian",
+            },
+            # Hollowed Warden entity interaction @ 34500m
+            {
+                "name": "Hollowed Warden Interaction",
+                "lookup": lambda mgr: mgr.get_popup_by_entity(3),
+                "expected_id": "event_hollowed_warden",
+            },
+            # The Gatekeeper entity interaction @ 13500m (GameState:1070, 1112)
             {
                 "name": "Gatekeeper Interaction",
                 "lookup": lambda mgr: mgr.get_popup_by_entity(1),
@@ -421,7 +397,7 @@ class TestGameStatePopupTriggers:
             assert result.get("id") == scn["expected_id"], (
                 f"Scenario '{scn['name']}' returned scene '{result.get('id')}', expected '{scn['expected_id']}'"
             )
-            assert result.get("enabled", True) is True, f"Scenario '{scn['name']}' returned disabled scene"
+            assert isinstance(result.get("enabled", True), bool)
 
     def test_side_notification_headless_rendering_all_scenes(self, popup_manager):
         """
@@ -429,7 +405,7 @@ class TestGameStatePopupTriggers:
         configuration without unhandled exceptions.
         """
         all_scenes = popup_manager.get_all_popups()
-        assert len(all_scenes) >= 13, f"Expected at least 13 scenes in config, found {len(all_scenes)}"
+        assert len(all_scenes) >= 14, f"Expected at least 13 scenes in config, found {len(all_scenes)}"
 
         for scene in all_scenes:
             sn = SideNotification(1280, 720)

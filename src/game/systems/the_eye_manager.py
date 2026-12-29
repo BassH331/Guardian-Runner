@@ -1,5 +1,5 @@
 """
-the_eye_manager.py — Perception Data Engine & Unity-Style Story Tree Model for Pixel-Runner.
+the_eye_manager.py — Perception Data Engine & Unity-Style Story Tree Model for Guardian Runner.
 
 Manages the dual-mapped hierarchical story tree of the player's journey:
 1. Timeline Perspective: Act -> Distance Milestone -> Entity -> Speech / Taunt Lines
@@ -1167,7 +1167,7 @@ class TheEyePerceptionManager:
         """
         root = TreeItem(
             item_id="tree_root_timeline",
-            label="Pixel Runner Narrative Timeline",
+            label="Guardian Runner Narrative Timeline",
             node_type="root",
             icon="🌐",
         )
@@ -1229,7 +1229,7 @@ class TheEyePerceptionManager:
         """
         root = TreeItem(
             item_id="tree_root_entity",
-            label="Pixel Runner Entity Roster",
+            label="Guardian Runner Entity Roster",
             node_type="root",
             icon="👤",
         )

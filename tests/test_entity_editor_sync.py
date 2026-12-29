@@ -80,12 +80,12 @@ class TestEntityEditorConsistency(unittest.TestCase):
         # 5. Boss: Wizard
         self.assertIn("boss:wizard", data)
         wiz_cfg = data["boss:wizard"]
-        self.assertEqual(wiz_cfg["left"], 259)
-        self.assertEqual(wiz_cfg["right"], 281)
-        self.assertEqual(wiz_cfg["top"], 208)
-        self.assertEqual(wiz_cfg["bottom"], 192)
+        self.assertEqual(wiz_cfg["left"], 222)
+        self.assertEqual(wiz_cfg["right"], 222)
+        self.assertEqual(wiz_cfg["top"], 190)
+        self.assertEqual(wiz_cfg["bottom"], 186)
         self.assertEqual(wiz_cfg["ground_offset"], 127)
-        self.assertEqual(wiz_cfg["scale"], 4.11)
+        self.assertEqual(wiz_cfg["scale"], 3.8)
 
     def test_hitbox_registry_defaults_integral(self):
         """Ensure HitboxRegistry fallback baseline defaults mirror the tuned entity dimensions."""
@@ -94,7 +94,7 @@ class TestEntityEditorConsistency(unittest.TestCase):
         self.assertEqual(defaults["enemy"], HitboxMargins(75, 75, 75, 75, 0, 1.34))
         self.assertEqual(defaults["boss:bloodzombie"], HitboxMargins(65, 189, 136, 28, 65, 2.0))
         self.assertEqual(defaults["boss:green_monster"], HitboxMargins(216, 210, 101, 39, 127, 2.63))
-        self.assertEqual(defaults["boss:wizard"], HitboxMargins(259, 281, 208, 192, 127, 4.11))
+        self.assertEqual(defaults["boss:wizard"], HitboxMargins(222, 222, 190, 186, 127, 3.8))
 
     def test_level_1_boss_scales_match_registry(self):
         """Ensure level_1.json world_events scales for bosses match HitboxRegistry values exactly."""
@@ -103,17 +103,17 @@ class TestEntityEditorConsistency(unittest.TestCase):
 
         events = {e.get("params", {}).get("title"): e.get("params", {}) for e in lvl.get("world_events", []) if e.get("type") == "boss"}
 
-        # Blood Zombie
-        self.assertIn("Blood Zombie", events)
-        self.assertEqual(events["Blood Zombie"]["scale"], HitboxRegistry.get_margins("boss:bloodzombie").scale)
+        # Sap-Drowned Vessel (formerly Blood Zombie)
+        self.assertIn("Sap-Drowned Vessel", events)
+        self.assertEqual(events["Sap-Drowned Vessel"]["scale"], HitboxRegistry.get_margins("boss:bloodzombie").scale)
 
-        # Gatekeeper (Green Monster)
-        self.assertIn("The Gatekeeper", events)
-        self.assertEqual(events["The Gatekeeper"]["scale"], HitboxRegistry.get_margins("boss:green_monster").scale)
+        # Stone-Root Guardian (formerly Gatekeeper)
+        self.assertIn("Stone-Root Guardian", events)
+        self.assertEqual(events["Stone-Root Guardian"]["scale"], HitboxRegistry.get_margins("boss:green_monster").scale)
 
-        # Wizard
-        self.assertIn("The Fabricator's Enforcer", events)
-        self.assertEqual(events["The Fabricator's Enforcer"]["scale"], HitboxRegistry.get_margins("boss:wizard").scale)
+        # Ember Custodian
+        self.assertIn("Ember Custodian", events)
+        self.assertEqual(events["Ember Custodian"]["scale"], HitboxRegistry.get_margins("boss:wizard").scale)
 
     def test_blood_zombie_config_client_scale_parity(self):
         """Ensure enemy_blood_zombie_config.json scale aligns with HitboxRegistry scale (2.0)."""

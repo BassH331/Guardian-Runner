@@ -3,6 +3,20 @@
   "description": "Canonical Scene, Zone, and Entity Pop-up Notification Configuration for Guardian Runner (The Root Below)",
   "scenes": [
     {
+      "id": "event_prologue_awakening",
+      "trigger_type": "distance",
+      "distance": 0,
+      "entity_id": null,
+      "flag": null,
+      "title": "The Search Begins",
+      "text": "Your adoptive father is missing. With your scythe in hand, you follow the trail into Elderwood, where black sap stains the trees.",
+      "theme": "gothic_gold",
+      "icon": "assets/graphics/UI/PNG/Exclamation_Yellow.png",
+      "hold": 6,
+      "enabled": true,
+      "description": "Opening Level 1 notification: Dain enters Elderwood to search for his missing adoptive father."
+    },
+    {
       "id": "event_first_kill",
       "trigger_type": "flag",
       "distance": 850,
@@ -12,7 +26,7 @@
       "text": "Even beasts that fled the deeper forest strike out in panic as black sap spreads.",
       "theme": "blood_bone",
       "icon": "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon1.png",
-      "hold": 5.0,
+      "hold": 5,
       "enabled": true,
       "description": "First kill confirmation in Elderwood outskirts"
     },
@@ -40,7 +54,7 @@
       "text": "A weathered record older than the settlement reacts to your blood — and a patient voice answers from within.",
       "theme": "grimoire_leather",
       "icon": "assets/graphics/magic_book_single/magic_book.png",
-      "hold": 5.0,
+      "hold": 5,
       "enabled": true,
       "description": "Encounter with the Ancient Book (Entity 10)"
     },
@@ -68,7 +82,7 @@
       "text": "Animals have abandoned this stretch of the trail. Only tracks of one traveler lead inward.",
       "theme": "clean_minimalist",
       "icon": "assets/graphics/UI/PNG/Exclamation_Yellow.png",
-      "hold": 5.0,
+      "hold": 5,
       "enabled": false,
       "description": "Disabled redundant distance inquiry to prevent popup overload"
     },
@@ -166,7 +180,7 @@
       "text": "Beneath the Great Tree, a broken custodian draws his blade to test whether power owns you!",
       "theme": "arcane_void",
       "icon": "assets/free-undead-loot-pixel-art-icons (2)/PNG/Transperent/Icon1.png",
-      "hold": 6.0,
+      "hold": 6,
       "enabled": true,
       "description": "The Hollowed Warden / DarkRonin Final Boss (Entity 3 @ 34,500px)"
     },

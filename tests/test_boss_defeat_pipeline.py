@@ -81,7 +81,7 @@ class TestBossDefeatPipeline(unittest.TestCase):
         boss = GreenMonster(x=500, y=500, player=game_state.player.sprite)
         boss.tier = "mini_boss"
         boss.is_boss = True
-        boss.boss_title = "The Green Monster"
+        boss.boss_title = "Gatekeeper"
         game_state.obstacle_group.add(boss)
 
         death_event = EntityDied(
@@ -99,7 +99,7 @@ class TestBossDefeatPipeline(unittest.TestCase):
 
         # Check relic was queued
         self.assertTrue(len(game_state.relic_manager._pending_drops) > 0 or
-                        "shattered_gauntlet" in game_state.relic_manager._collected)
+                        any(relic_id in game_state.relic_manager._collected for relic_id in ("the_sight", "the_grasp", "the_veil", "the_heart", "the_crown")))
 
         # Step 5 frames of update & draw to ensure no state machine or overlay crashes
         screen = pg.display.get_surface()
@@ -134,7 +134,7 @@ class TestBossDefeatPipeline(unittest.TestCase):
         game_state.on_enter()
 
         # Collect a relic directly
-        game_state.relic_manager._collect_relic("vial_of_void_blood", 12.0)
+        game_state.relic_manager._collect_relic("the_sight", 10.0)
         self.assertIsNotNone(game_state.relic_reveal_overlay)
         self.assertTrue(game_state.relic_reveal_overlay.is_active)
 
@@ -147,19 +147,25 @@ class TestBossDefeatPipeline(unittest.TestCase):
         game_state.draw(screen)
 
         # 1. Test gamepad button dismissal (A button / button 0)
+        game_state.relic_reveal_overlay.update(0.9)  # allow the intentional reading grace period to expire
         joy_event = pg.event.Event(pg.JOYBUTTONDOWN, button=0, instance_id=0)
         game_state.handle_event(joy_event)
+        if game_state.relic_reveal_overlay is not None and game_state.relic_reveal_overlay.is_active:
+            game_state.handle_event(joy_event)  # first confirm may only finish the typewriter
 
         # Must be cleanly dismissed
         self.assertTrue(game_state.relic_reveal_overlay is None or not game_state.relic_reveal_overlay.is_active)
 
         # 2. Collect second relic and test keyboard dismissal ([SPACE])
-        game_state.relic_manager._collect_relic("hollowed_ledger_page", 6.0)
+        game_state.relic_manager._collect_relic("the_grasp", 12.0)
         self.assertIsNotNone(game_state.relic_reveal_overlay)
         self.assertTrue(game_state.relic_reveal_overlay.is_active)
 
+        game_state.relic_reveal_overlay.update(0.9)
         key_event = pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE, mod=0)
         game_state.handle_event(key_event)
+        if game_state.relic_reveal_overlay is not None and game_state.relic_reveal_overlay.is_active:
+            game_state.handle_event(key_event)
 
         # Must be cleanly dismissed
         self.assertTrue(game_state.relic_reveal_overlay is None or not game_state.relic_reveal_overlay.is_active)

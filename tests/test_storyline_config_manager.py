@@ -21,10 +21,15 @@ def test_relics_config_content():
     manager = StorylineConfigManager.get_instance()
     relics = manager.get_relics()
 
-    assert "shattered_gauntlet" in relics
-    assert "voragis_inkwell" in relics
-    assert relics["shattered_gauntlet"]["title"] == "Shattered Gauntlet"
-    assert "fell on the battlefield" in relics["shattered_gauntlet"]["memory_text"]
+    canonical_relics = {"the_sight", "the_grasp", "the_veil", "the_heart", "the_crown"}
+    assert set(relics) == canonical_relics
+    for relic_id in canonical_relics:
+        relic = relics[relic_id]
+        assert relic["id"] == relic_id
+        assert relic["title"]
+        assert relic["memory_text"]
+        assert relic["lore"]
+        assert set(relic["corruption_variants"]) == {"low", "mid", "high"}
 
 
 def test_corruption_config_values():
@@ -40,4 +45,4 @@ def test_boss_hierarchy_config():
     manager = StorylineConfigManager.get_instance()
     hierarchy = manager.get_boss_hierarchy()
 
-    assert hierarchy == ["green_monster", "gatekeeper", "necromancer", "fire_wizard", "dark_ronin"]
+    assert hierarchy == ["BloodZombie", "Gatekeeper", "FireWizard", "DarkRonin"]

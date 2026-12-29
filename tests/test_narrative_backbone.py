@@ -38,19 +38,76 @@ def test_skeleton_kills_give_zero_corruption():
     assert cm.value == 10.0, "Skeleton kill should give 0 corruption"
 
 
-def test_blood_zombie_relic_drops_canonical():
-    """Verify storyline_config.json drops canonical Bark of Great One and The EYE."""
+def test_boss_relic_drops_match_canonical_binding_relics():
+    """Every Level 1 boss awards only its assigned Root Below binding relics."""
     with open("game_data/storyline_config.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    bz_drops = data.get("relic_boss_map", {}).get("BloodZombie", [])
-    relic_ids = [d["relic_id"] if isinstance(d, dict) else d for d in bz_drops]
-    assert "bark_of_the_great_one" in relic_ids
-    assert "the_eye" in relic_ids
-
+    expected = {
+        "BloodZombie": {"the_sight"},
+        "Gatekeeper": {"the_grasp"},
+        "FireWizard": {"the_veil", "the_heart"},
+        "DarkRonin": {"the_crown"},
+    }
     relics = data.get("relics", {})
-    assert "bark_of_the_great_one" in relics
-    assert "the_eye" in relics
+    assert set(relics) == {"the_sight", "the_grasp", "the_veil", "the_heart", "the_crown"}
+
+    for boss, expected_ids in expected.items():
+        drops = data.get("relic_boss_map", {}).get(boss, [])
+        actual_ids = {drop["relic_id"] if isinstance(drop, dict) else drop for drop in drops}
+        assert actual_ids == expected_ids, f"{boss} relic drops do not match the canonical story"
+
+
+def test_final_ending_is_player_choice_not_corruption_threshold():
+    """The player's decision overrides corruption; thresholds remain legacy fallback only."""
+    from src.game.systems.ending_manager import EndingManager
+
+    assert EndingManager.select_ending_key(100.0, "light") == "light"
+    assert EndingManager.select_ending_key(0.0, "dark") == "dark"
+    assert EndingManager.select_ending_key(100.0, "ambiguous") == "ambiguous"
+    assert EndingManager.select_ending_key(100.0) == "dark"
+    assert EndingManager.select_ending_key(0.0) == "light"
+    assert EndingManager.select_ending_key(50.0) == "ambiguous"
+
+
+def test_final_boss_prompts_all_three_story_endings():
+    """Final boss completion offers restore, become the Warden, or release Andras."""
+    from unittest.mock import MagicMock
+    from src.game.states.game_state import GameState
+
+    state = GameState.__new__(GameState)
+    state.cinematic_narrative_overlay = MagicMock()
+    state.ending_manager = MagicMock()
+    event = object()
+
+    state._on_final_boss_defeated(event)
+    first_prompt, first_callback = state.cinematic_narrative_overlay.activate.call_args.args
+    assert first_prompt["option_1_buff"]["ending_choice"] == "light"
+    assert first_prompt["option_2_buff"]["ending_choice"] == "continue"
+
+    first_callback({"ending_choice": "continue"})
+    second_prompt, second_callback = state.cinematic_narrative_overlay.activate.call_args.args
+    assert second_prompt["option_1_buff"]["ending_choice"] == "ambiguous"
+    assert second_prompt["option_2_buff"]["ending_choice"] == "dark"
+
+    second_callback({"ending_choice": "ambiguous"})
+    state.ending_manager.resolve.assert_called_once_with(event, "ambiguous")
+
+
+def test_renamed_boss_titles_resolve_to_canonical_story_keys():
+    """Renamed Level 1 encounter titles must still resolve dialogue and relic bindings."""
+    from src.game.states.game_state import GameState
+
+    with open("game_data/storyline_config.json", "r", encoding="utf-8") as handle:
+        config = json.load(handle)
+
+    state = GameState.__new__(GameState)
+    state._storyline_cfg = config
+
+    assert state._resolve_boss_story_key("Sap-Drowned Vessel", "BloodZombie") == "BloodZombie"
+    assert state._resolve_boss_story_key("Stone-Root Guardian", "GreenMonster") == "Gatekeeper"
+    assert state._resolve_boss_story_key("Ember Custodian", "FireWizard") == "FireWizard"
+    assert state._resolve_boss_story_key("The Hollowed Warden", "DarkRonin") == "DarkRonin"
 
 
 def test_demon_time_system_unlock_and_activation():

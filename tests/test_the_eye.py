@@ -79,7 +79,7 @@ def test_the_eye_unity_timeline_and_entity_trees():
     # 1. Timeline Tree: Root -> Acts -> Milestones -> Entities -> Speeches
     t_root = mgr.build_timeline_tree()
     assert t_root.node_type == "root"
-    assert len(t_root.children) == 4  # 4 Acts
+    assert len(t_root.children) == 7  # Prologue plus six story chapters
 
     act1 = t_root.children[0]
     assert act1.node_type == "act"

@@ -142,11 +142,10 @@
     ]
   },
   "boss_hierarchy": [
-    "green_monster",
-    "gatekeeper",
-    "necromancer",
-    "fire_wizard",
-    "dark_ronin"
+    "BloodZombie",
+    "Gatekeeper",
+    "FireWizard",
+    "DarkRonin"
   ],
   "whisperers": {
     "andras": {

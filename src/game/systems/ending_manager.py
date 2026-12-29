@@ -1,6 +1,6 @@
 """
-EndingManager — resolves the game's ending based on final corruption value
-and pushes the correct EndingState onto the state stack.
+EndingManager — resolves the player's final choice and pushes the matching EndingState.
+Corruption remains part of the run result; it does not choose the ending for the player.
 
 Subscribed to the FinalBossDefeated event by GameState.__init__.
 """
@@ -12,7 +12,7 @@ from src.game.systems.custom_events import FinalBossDefeated
 
 
 class EndingManager:
-    """Reads corruption on final boss death, selects an ending, and pushes EndingState.
+    """Resolves the final choice, then pushes the selected EndingState.
 
     Args:
         state_manager: The V3X StateManager instance.
@@ -27,19 +27,26 @@ class EndingManager:
 
     # ── Public API ────────────────────────────────────────────────────────────
 
-    def resolve(self, event: FinalBossDefeated) -> None:
-        """Select and push the appropriate ending state for *event*."""
-        corruption = event.corruption_value
-
+    @staticmethod
+    def select_ending_key(corruption: float, ending_choice: str | None = None) -> str:
+        """Honor an explicit player choice; retain corruption fallback for legacy callers."""
+        if ending_choice in {"light", "ambiguous", "dark"}:
+            return ending_choice
         if corruption >= 75:
-            ending_type = EndingType.DARK
-            ending_key  = "dark"
-        elif corruption <= 25:
-            ending_type = EndingType.LIGHT
-            ending_key  = "light"
-        else:
-            ending_type = EndingType.AMBIGUOUS
-            ending_key  = "ambiguous"
+            return "dark"
+        if corruption <= 25:
+            return "light"
+        return "ambiguous"
+
+    def resolve(self, event: FinalBossDefeated, ending_choice: str | None = None) -> None:
+        """Select the player's chosen ending and push its state."""
+        corruption = event.corruption_value
+        ending_key = self.select_ending_key(corruption, ending_choice)
+        ending_type = {
+            "light": EndingType.LIGHT,
+            "ambiguous": EndingType.AMBIGUOUS,
+            "dark": EndingType.DARK,
+        }[ending_key]
 
         ending_data = self._config.get("endings", {}).get(ending_key, {})
 
@@ -54,7 +61,7 @@ class EndingManager:
         )
         print(
             f"[EndingManager] Ending resolved: {ending_key.upper()} "
-            f"(corruption={corruption:.1f}%)"
+            f"(player_choice={ending_choice or 'legacy-corruption-fallback'}, corruption={corruption:.1f}%)"
         )
 
     # ── Private helpers ───────────────────────────────────────────────────────
