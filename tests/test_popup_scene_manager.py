@@ -18,7 +18,7 @@ from src.game.systems.notification_config_manager import THEME_PRESETS
 def setup_pg():
     pg.init()
     yield
-    pg.quit()
+    # Avoid pg.quit() here: it destroys the shared display surface for later tests.
 
 
 def test_popup_scene_manager_load_and_lookup():
