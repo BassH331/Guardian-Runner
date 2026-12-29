@@ -119,7 +119,7 @@ def test_popup_controller_entity_catalog_and_linking():
     assert app.catalog is not None
     bz = app.catalog.get_entity(14)
     assert bz is not None
-    assert "blood zombie" in bz["title"].lower()
+    assert bz["title"].lower() == "sap-drowned vessel"
 
     # Verify avatar surface generation
     avatar = app.catalog.get_avatar_surface(14)
