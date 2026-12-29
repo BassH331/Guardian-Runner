@@ -212,7 +212,7 @@ class TestGameStatePopupTriggers:
 
         assert "last_level" in data, f"{default_ptr_path} missing 'last_level' key"
         target_level = data["last_level"]
-        normalized_target = os.path.normpath(target_level)
+        normalized_target = os.path.normpath(target_level.replace("\\", os.sep))
 
         # Ensure it does not point to non-existent level_2.json
         assert normalized_target != os.path.normpath("game_data/level_2.json"), (
