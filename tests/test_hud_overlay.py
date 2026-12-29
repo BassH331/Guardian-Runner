@@ -95,9 +95,9 @@ def test_top_right_relic_strip_shows_eye_and_ruby_elixir_low_hp_hint():
     bus = EventBus()
     cfg = {
         "relics": {
-            "the_eye": {
-                "title": "The Eye of Andras",
-                "subtitle": "Ocular Prism",
+            "the_sight": {
+                "title": "The Sight",
+                "subtitle": "Binding Relic of Vision",
                 "icon_path": "assets/graphics/eye monster single frame.png",
             }
         }
