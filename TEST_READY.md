@@ -118,7 +118,7 @@ Automated round-trip and atomic persistence verification module covering all 16 
   - `boss_editor.py` + `enemy_skeleton_minion_config.json` AI parameter synchronization.
   - `SideNotification` + `PopupSceneManager` + `NotificationConfigManager` 5-theme rendering pipeline.
 - **Tier 4 (Real-World Application Scenarios)**:
-  1. Full Level 1 Progression Pop-up Sequence (`Prologue Awakening` $\to$ `Sealed Book` $\to$ `First Encounter` $\to$ `First Kill` $\to$ `1400m Inquiry` $\to$ `Blood Zombie` $\to$ `Demon Time` $\to$ `Moonstone Keeper` $\to$ `Gatekeeper` $\to$ `Soul Quota` $\to$ `Enforcer` $\to$ `Level Complete`).
+  1. Full Level 1 Progression Pop-up Sequence (`Prologue` $\to$ `First Kill` $\to$ `Ancient Book` $\to$ `Sap-Drowned Vessel` $\to$ `The Sight` $\to$ `Thornbound Watcher` $\to$ `Stone-Root Guardian` $\to$ `Buried Truth` $\to$ `Ember Custodian` $\to$ `Hollowed Warden` $\to$ `Level Complete`).
   2. Multi-Plugin Interleaved Edit & Commit (Concurrent saves by LevelEditor, WaveEditor, TheEye, and PlayerEditor on shared configs).
   3. Corrupt/Missing Config Recovery & Resilient Fallback Gracefulness.
   4. Headless CI Runner Compatibility (`dummy` drivers, no interactive display dependency).
