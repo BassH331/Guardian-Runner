@@ -36,7 +36,7 @@ def setup_pygame():
         body_font_path="assets/graphics/Darinia/Darinia.ttf",
     )
     yield
-    pg.quit()
+    # Preserve pygame's shared display; shutting it down breaks later UI smoke tests.
 
 
 def test_cinematic_narrative_overlay_initial_state():
