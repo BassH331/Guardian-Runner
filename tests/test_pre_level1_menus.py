@@ -3,6 +3,7 @@
 import os
 import sys
 import pygame as pg
+import pytest
 from unittest.mock import MagicMock
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -13,6 +14,18 @@ if not pg.get_init():
     pg.init()
 if not pg.display.get_surface():
     pg.display.set_mode((1280, 720), pg.NOFRAME)
+
+@pytest.fixture(autouse=True)
+def _restore_pygame_display():
+    """Keep these UI smoke tests independent of other modules' pygame teardown."""
+    if not pg.get_init():
+        pg.init()
+    if not pg.display.get_init():
+        pg.display.init()
+    if pg.display.get_surface() is None:
+        pg.display.set_mode((1280, 720), pg.NOFRAME)
+    yield
+
 
 from v3x_zulfiqar_gideon import UITheme
 from src.game.states.splash_state import SplashState
