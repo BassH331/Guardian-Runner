@@ -111,6 +111,6 @@ class StorylineConfigManager:
                 "vignette_alpha": 180,
                 "instability_enabled": True
             },
-            "boss_hierarchy": ["green_monster", "gatekeeper", "necromancer", "fire_wizard", "dark_ronin"],
+            "boss_hierarchy": ["BloodZombie", "Gatekeeper", "FireWizard", "DarkRonin"],
             "whisperers": {}
         }
