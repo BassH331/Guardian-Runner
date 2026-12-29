@@ -20,12 +20,12 @@ def test_relic_discovery_triggers_flashback():
     system = ItemLoreSystem.get_instance()
     assert system.active_flashback is None
 
-    result = system.discover_relic("shattered_gauntlet")
+    result = system.discover_relic("the_grasp")
     assert result is True
     assert system.active_flashback is not None
-    assert system.active_flashback.id == "shattered_gauntlet"
+    assert system.active_flashback.id == "the_grasp"
     assert system.active_flashback.discovered is True
-    assert "fell on the battlefield" in system.active_flashback.memory_text
+    assert "ordinary scythe" in system.active_flashback.memory_text
     assert system.flashback_timer == 3.5
 
 
