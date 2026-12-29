@@ -161,3 +161,13 @@ This document provides persistent context tracking, component mappings, active d
 - Canonical Level 1 boss keys: `BloodZombie`, `Gatekeeper`, `FireWizard`, `DarkRonin`.
 - Updated stale relic, boss-hierarchy, save/continue, HUD, and popup regression expectations.
 - Added a headless GitHub Actions pytest workflow. Its first run failed during collection because the external `v3x_zulfiqar_gideon` package was absent from the clean runner; CI and `setup_env.py` now install it from `BassH331/v3x-zulfiqar-gideon`. A clean rerun is still pending, so do not mark this milestone complete until the full workflow passes.
+
+
+## Root Below Runtime Alignment — Follow-up (2026-12-29)
+
+- Added canonical boss-key resolution so the renamed Stone-Root Guardian (GreenMonster) still resolves to the Gatekeeper dialogue and The Grasp relic mapping. The other three renamed boss encounters resolve through their class keys.
+- Added regression coverage for the four boss-title mappings.
+- Replaced corruption-only ending selection with a final player-choice sequence: Restore the original binding (Unbound), Become the Last Warden, or Release Andras (The Vessel). Corruption remains recorded and can shape the experience, but no longer decides the ending by itself.
+- Added tests proving explicit ending choices override corruption thresholds and that the final choice UI presents all three outcomes.
+- Corrected the ending credits title to GUARDIAN RUNNER.
+- Latest full-suite run before these follow-up changes: 527 passed, 13 failed. A new GitHub Actions run is in progress; remaining failures must be reviewed before merging.
