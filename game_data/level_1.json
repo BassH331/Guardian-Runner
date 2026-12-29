@@ -1,5 +1,5 @@
 {
-    "level_name": "Act I - The Elderwood & The Fallen Watch",
+    "level_name": "Act I - Elderwood Outskirts",
     "level_end_distance": 36000,
     "spawn_rate_min": 5000,
     "spawn_rate_max": 15000,
@@ -191,9 +191,9 @@
                 "collision_offset_y": 0.0,
                 "in_front": false,
                 "lore_id": "prop_fallen_wyvern_1",
-                "lore_title": "Carcass of the Sky-Drake",
-                "lore_text": "Kaelen's Opening Charge: Your Commander felled this rift-drake to clear the vanguard's path.",
-                "corruption_low": "Its scales still bear the clean silver scorch of Kaelen's blade.",
+                "lore_title": "Carcass of the Forest Drake",
+                "lore_text": "Corrupted Beast: Fleeing wildlife struck down even great winged beasts as Elderwood turned hostile.",
+                "corruption_low": "Black sap pools beneath its torn wings — not every creature here bows to one master.",
                 "corruption_high": "Black flies hum over the drake's ribs, drawn to the mark on your hand.",
                 "glow_color": [
                     210,
@@ -301,10 +301,10 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_vane_watch_torch",
-                "lore_title": "Corporal Vane's Perimeter Torch",
-                "lore_text": "Vane's Watch-Torch: Corporal Vane stood triple-watch here when the supply road was severed.",
-                "corruption_low": "The warm flame steadies your breathing against the forest chill.",
+                "lore_id": "prop_outer_trail_torch",
+                "lore_title": "Abandoned Trail Torch",
+                "lore_text": "Father's Trail Torch: Fresh oil lingers inside the sconce — Dain's adoptive father passed this way recently.",
+                "corruption_low": "The carving on the iron bracket matches the woodland sign your father taught you.",
                 "corruption_high": "The flame bends away from your shadow as you pass.",
                 "glow_color": [
                     255,
@@ -373,10 +373,10 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_vanguard_campfire_1",
-                "lore_title": "Ashes of the Vanguard Bivouac",
-                "lore_text": "Last Squad Watchfire: Four cold bedrolls ring a dead kettle — your last night together.",
-                "corruption_low": "You can almost hear Garrick's deep laugh and Solen's quiet hymn over the crackling wood.",
+                "lore_id": "prop_elderwood_camp_1",
+                "lore_title": "Cold Hunter's Campfire",
+                "lore_text": "Cold Hearth: Damp ash and a dropped woodcutter's sharpening stone mark where a traveler rested before vanishing inward.",
+                "corruption_low": "Plain survival gear sits untouched beside the coals — practical, ordinary, unmistakably like your upbringing.",
                 "corruption_high": "The hearth fire sputters low, chilled by the demonic aura clinging to your cloak.",
                 "glow_color": [
                     255,
@@ -522,10 +522,10 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_zone2_cairn",
-                "lore_title": "Cairn of the Shield-Brethren",
-                "lore_text": "Garrick's Cairn: Stacked river stones and a dented helm mark where Garrick stalled the horde.",
-                "corruption_low": "You place a small stone atop the pile in silent salute.",
+                "lore_id": "prop_zone2_guardian_cairn",
+                "lore_title": "Cairn of the Outer Ward",
+                "lore_text": "Guardian Cairn: Ancient mossy stones stacked across the forest path by wardens bound to watch the prison.",
+                "corruption_low": "Chiseled roots along the cairn pulse faintly at your bloodline's approach.",
                 "corruption_high": "The silver star on the helmet tarnishes as your shadow crosses it.",
                 "glow_color": [
                     160,
@@ -593,9 +593,9 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_zone2_scribe_fire",
-                "lore_title": "Scribe Orin's Watchfire",
-                "lore_text": "Orin's Scorched Pages: Charred muster rolls stir beside embers ahead of Scribe Orin's vigil.",
+                "lore_id": "prop_zone2_archivist_fire",
+                "lore_title": "Buried Archivist's Brazier",
+                "lore_text": "Charred Marginalia: Old custodian notes tremble beside dying embers near the ruined boundary stones.",
                 "corruption_low": "A few unburned pages still preserve the oaths of your company.",
                 "corruption_high": "The embers flare violet as your corrupted shadow falls across the ledger.",
                 "glow_color": [
@@ -645,10 +645,10 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_zone3_moon_shrine_1",
-                "lore_title": "Candora's Weeping Moon-Shrine",
-                "lore_text": "Candora's Moon-Shrine: Pale moonlight resists the ash, while Demon Eyes swoop past the altar.",
-                "corruption_low": "A cool, Merciful breeze washes over your brow - Candora still walks with you.",
+                "lore_id": "prop_zone3_binding_shrine_1",
+                "lore_title": "Weeping Sanctuary Shrine",
+                "lore_text": "Ancient Shrine: Overgrown stonework from the buried civilisation still resists the black sap creeping uphill.",
+                "corruption_low": "Clean rain-scented air lingers over the altar steps — Elderwood before corruption took root.",
                 "corruption_high": "The statue's silver eyes weep pale light, pleading for you to cast off Andras's hold.",
                 "glow_color": [
                     125,
@@ -743,11 +743,11 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_zone3_solen_hearth",
-                "lore_title": "Pyromancer Solen's Sanctuary Hearth",
-                "lore_text": "Solen's Sacred Hearth: Solen kept this brazier burning seven nights before his flame twisted.",
+                "lore_id": "prop_zone3_settlement_hearth",
+                "lore_title": "Buried Settlement Hearth",
+                "lore_text": "Settlement Hearth: The founders lit this forge in awe of Andras's gifts — long before they realised the price.",
                 "corruption_low": "Golden sparks rise gently from the hearth, recognizing an uncorrupted brother.",
-                "corruption_high": "The brazier crackles with urgent warning: Solen awaits ahead, consumed by the ash.",
+                "corruption_high": "Embers hiss inside the stonework as relic resonance tugs toward the Great Tree ahead.",
                 "glow_color": [
                     255,
                     190,
@@ -775,11 +775,11 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_zone3_altar_of_tears",
-                "lore_title": "Altar of the Silver Tear",
-                "lore_text": "Altar of Tears: Prayer beads litter the steps — Solen waits in wildfire just ahead.",
-                "corruption_low": "May your blade grant Solen the peaceful rest he earned.",
-                "corruption_high": "Claim Candora's Tear from Solen - it may be your last chance to cleanse the demon's brand!",
+                "lore_id": "prop_zone3_altar_of_seals",
+                "lore_title": "Altar of the Broken Pact",
+                "lore_text": "Pact Altar: Chipped vows circle the steps where rebellious custodians sealed what they could no longer trust.",
+                "corruption_low": "The inscriptions warn descendants: strength given without cost never existed here.",
+                "corruption_high": "The Ember Custodian waits ahead among ashes of the buried town.",
                 "glow_color": [
                     140,
                     210,
@@ -807,9 +807,9 @@
                 "collision_type": "deco",
                 "collision_offset_y": 0.0,
                 "in_front": false,
-                "lore_id": "prop_zone4_kaelen_vigil",
-                "lore_title": "Commander Kaelen's Final Vigil",
-                "lore_text": "Kaelen's Scabbard: 'If the Marquis claims me, send my student to finish the watch.'",
+                "lore_id": "prop_zone4_custodian_vigil",
+                "lore_title": "Hollowed Warden's Vigil",
+                "lore_text": "Warden's Scabbard: 'Any descendant who reaches the Great Tree with all five keys must choose for themselves.'",
                 "corruption_low": "Your hand steadies on your hilt. You will not let your mentor remain a puppet.",
                 "corruption_high": "The brand on your palm throbs violently - Andras is eager to see student and master collide.",
                 "glow_color": [
@@ -1075,9 +1075,9 @@
                 "collision_type": "platform",
                 "collision_offset_y": 134.0,
                 "in_front": false,
-                "lore_id": "prop_zone1_watch_cabin",
-                "lore_title": "Abandoned Elderwood Watch-Cabin",
-                "lore_text": "Watch Outpost Cabin: Scouts kept vigil by this roof before the Elderwood mist closed in.",
+                "lore_id": "prop_zone1_woodcutter_cabin",
+                "lore_title": "Abandoned Woodland Cabin",
+                "lore_text": "Abandoned Cabin: Empty timber walls near Elderwood's edge — blackened sap smears the porch steps.",
                 "glow_color": [
                     90,
                     215,
@@ -1377,9 +1377,9 @@
                 "collision_type": "platform",
                 "collision_offset_y": 47.0,
                 "in_front": false,
-                "lore_id": "prop_zone2_cursed_wagon",
-                "lore_title": "Shattered Watch Supply Wagon",
-                "lore_text": "Cursed Siege Wagon: Skulls lock its wheels in mud — vault the chests to clear ground mines.",
+                "lore_id": "prop_zone2_ruined_cart",
+                "lore_title": "Shattered Timber Wagon",
+                "lore_text": "Shattered Cart: Root-tangled oak wheels locked in black mud — leap the chest to cross safely.",
                 "cast_shadow": true,
                 "shadow_color": [
                     34,
@@ -1759,9 +1759,9 @@
                 "collision_type": "platform",
                 "collision_offset_y": 180.0,
                 "in_front": false,
-                "lore_id": "prop_zone3_collapsed_outpost",
-                "lore_title": "Collapsed Two-Story Watch-Outpost",
-                "lore_text": "Collapsed Watchtower: Sprint through the skull arch or leap upstairs to strike Demon Eyes.",
+                "lore_id": "prop_zone3_buried_gate",
+                "lore_title": "Collapsed Stone Settlement Arch",
+                "lore_text": "Buried Settlement Ruin: Vault across the crumbling upper floor to strike flying beasts above.",
                 "glow_color": [
                     110,
                     210,
@@ -2629,7 +2629,7 @@
                 },
                 {
                     "weight": 2,
-                    "enemy_name": "Risen Vanguard Husk",
+                    "enemy_name": "Risen Root Husk",
                     "tier": "minion",
                     "sprite_root": "assets/graphics/SkeletonZombie",
                     "behaviour_map": {
@@ -2747,7 +2747,7 @@
                 },
                 {
                     "weight": 2,
-                    "enemy_name": "Risen Vanguard Husk",
+                    "enemy_name": "Risen Root Husk",
                     "tier": "minion",
                     "sprite_root": "assets/graphics/SkeletonZombie",
                     "behaviour_map": {
@@ -3323,8 +3323,8 @@
             "type": "npc",
             "params": {
                 "npc_type": "generic",
-                "title": "Chronicle of the Fourth Vanguard",
-                "text": "A cold Watch ledger pulses with ember light. Inside, every vanguard name smells of ash.",
+                "title": "The Ancient Book",
+                "text": "An ancient volume from the buried civilisation answers Dain's touch. Inside, a calm patient voice speaks.",
                 "radius": 90,
                 "sprite_dir": "assets/graphics/magic_book_single",
                 "scale": 1.12,
@@ -3332,16 +3332,16 @@
                 "is_intro_npc": false,
                 "voice_line_id": "",
                 "combat_taunts": [
-                    "Read the names of the Fourth Vanguard before the ash claims them!",
-                    "Four officers marched ahead of you into the Elderwood - none have returned."
+                    "Read what lies beneath Elderwood before the trail vanishes.",
+                    "Every answer you need about your father waits deeper under the canopy."
                 ],
-                "death_line": "Carry our names to the end of the woods...",
+                "death_line": "Knowledge cannot be unread...",
                 "dialogue": {
-                    "default": "The field ledger of your fallen company pulses with a faint ember. Every page smells of pine-smoke and iron.",
+                    "default": "Its bindings are older than any ink your father ever owned. One page mirrors your voice; older pages warn against trusting what speaks.",
                     "corruption_variants": {
-                        "low": "The silver Watch ink shimmers warmly - your comrades' memories still anchor your humanity.",
-                        "mid": "Ash smudges the margins where Andras's sigil touched the parchment.",
-                        "high": "At the bottom of the casualty roll, your own name is already being written in shadow."
+                        "low": "You hold the leather cautiously — practical hands, untouched by borrowed power.",
+                        "mid": "Black sap beads faintly along the spine whenever Andras answers your questions.",
+                        "high": "The margins shift to highlight every relic you carry, urging you toward the Great Tree."
                     }
                 }
             }
@@ -3351,7 +3351,7 @@
             "distance": 3900,
             "type": "ambient_lore",
             "params": {
-                "text": "Vane's Distress Cipher|Seven knife-marks score the Watch post ahead — Corporal Vane never got relief."
+                "text": "Sap-Stained Bark|Thick black sap bleeds down living trunks ahead while animals flee the inner forest."
             }
         },
         {
@@ -3359,7 +3359,7 @@
             "distance": 4500,
             "type": "boss",
             "params": {
-                "title": "Corporal Vane, The Weeping Husk",
+                "title": "Sap-Drowned Vessel",
                 "scale": 2.0,
                 "health": 120.0,
                 "tier": "boss",
@@ -3379,7 +3379,7 @@
             "distance": 7150,
             "type": "ambient_lore",
             "params": {
-                "text": "The Shattered Rearguard|Star-Fire shields line the ditch. Garrick held this narrow pass alone."
+                "text": "Ancient Boundary Stones|Moss-covered wards mark where Elderwood's guardians keep watch over the deep prison."
             }
         },
         {
@@ -3388,23 +3388,23 @@
             "type": "npc",
             "params": {
                 "npc_type": "generic",
-                "title": "The Moonstone Keeper",
-                "text": "Garrick guarded the Obsidian Gate until his heart stopped — then Andras welded him inside it.",
+                "title": "Thornbound Watcher",
+                "text": "You carry the bloodline mark — and the trace of the prisoner below. Prove whether you come to heal the seal or tear it open!",
                 "radius": 160,
                 "sprite_dir": "assets/graphics/Moonstone_Keeper Eldermoon_Grove - By SUCART/Idle-MoonstoneKeeper-SUCART/No BG",
                 "scale": 2.0,
                 "voice_line_id": "moonstone_keeper_warning",
                 "combat_taunts": [
-                    "Steel yourself, Guardian. Freeing a brother-in-arms requires a steady heart.",
-                    "Candora's moonlight judges all who step across these graves."
+                    "The Ancient Guardians were built to keep Andras caged!",
+                    "Why step deeper into Elderwood bearing darkness from the book?"
                 ],
-                "death_line": "May silver grace guide your blade...",
+                "death_line": "Forgive the stones... they only sought to hold the root...",
                 "dialogue": {
-                    "default": "Garrick stood at the Obsidian Gate just ahead until his mortal heart gave out - and Andras locked him inside his own armor.",
+                    "default": "An Ancient Guardian watches the inner approach. We sense your biological parents' bloodline upon you — yet also Andras's calm whisper.",
                     "corruption_variants": {
-                        "low": "Your heart still beats in human cadence. Grant Garrick the honorable release of a Watchman.",
-                        "mid": "Shadow clouds your sword-arm, yet your eyes still grieve for your squad. Hold onto that grief.",
-                        "high": "Only cold void remains in your chest. If you strike Garrick down in hatred, you only feed the Marquis."
+                        "low": "You carry plain survival steel and honest purpose. Tread carefully — not every stone guardian ahead will pause to listen.",
+                        "mid": "The relics awaken on your belt. Every guardian you break weakens what still holds beneath the Great Tree.",
+                        "high": "You smell wholly of Andras's bargain! Turn back before your blood opens his door!"
                     }
                 }
             }
@@ -3414,7 +3414,7 @@
             "distance": 13500,
             "type": "boss",
             "params": {
-                "title": "Garrick, The Iron Bulwark",
+                "title": "Stone-Root Guardian",
                 "scale": 2.63,
                 "health": 260.0,
                 "tier": "elite",
@@ -3437,17 +3437,17 @@
             "type": "npc",
             "params": {
                 "npc_type": "wizard",
-                "title": "Scribe Orin of the Watch",
-                "text": "I inked every Watchman's fate in blood and soot. Take this ledger page — remember our company.",
+                "title": "Elderwood Archivist",
+                "text": "Do not let Andras edit history inside those pages. Read what our civilisation learned when gifts turned into chains.",
                 "radius": 160,
                 "sprite_dir": "assets/graphics/Wizard_NPC",
                 "scale": 1.15,
                 "dialogue": {
-                    "default": "I am Scribe Orin of the Fourth Vanguard. Even in the dark, I keep the roll of our fallen brothers so their names are not swallowed by the rift.",
+                    "default": "Our founders once begged Andras for power to survive their enemies. Every blessing tightened his grip until rebellion was the only road left.",
                     "corruption_variants": {
-                        "low": "Your name is still unstained on my parchment, Guardian. Keep your blade clean.",
-                        "mid": "Soot is gathering around your entry in the ledger. Seek Candora's Moon-Shrines ahead to cleanse it.",
-                        "high": "The Marquis is already dictating your final title across the bottom of the page."
+                        "low": "Your adoptive father raised you outside this madness so you would know life without an inherited debt.",
+                        "mid": "Wait until you walk the Buried Settlement ahead — there is more to your father's past than silence.",
+                        "high": "He never forces a custodian to kneel. He makes kneeling feel like the only clever way to save someone you love."
                     }
                 }
             }
@@ -3458,17 +3458,17 @@
             "type": "npc",
             "params": {
                 "npc_type": "generic",
-                "title": "Candora's Envoy",
-                "text": "Solen weeps inside his own wildfire. Free him and claim Candora's Silver Tear to purge Andras's mark.",
+                "title": "Grove Echo",
+                "text": "The forest did not turn evil by nature. Even guardians attack you only because they cannot tell protector from prisoner.",
                 "radius": 160,
                 "sprite_dir": "assets/graphics/Fairy/Fairy 1_frames",
                 "scale": 3.0,
                 "dialogue": {
-                    "default": "Candora sent me to find the last Guardian of the Fourth Vanguard. Pyromancer Solen awaits at the ruined altar ahead, fighting to keep one last Silver Tear pure for you.",
+                    "default": "Animals fled days before you stepped off the road. A traveler matching your adoptive father passed through searching the buried ruins for how to strengthen the seal.",
                     "corruption_variants": {
-                        "low": "She still sees her starlight in you, Guardian. Solen's gift will make your spirit unbreakable.",
-                        "mid": "She grieves for the shadow creeping up your arm, but Solen's Silver Tear will wash the brand away.",
-                        "high": "You are nearly lost to the Marquis - only Solen's Tear can pull you back from the abyss now!"
+                        "low": "Elderwood recognizes ordinary courage cleanly. Hurry toward the settlement hearth.",
+                        "mid": "Careful what relics weigh down your coat — power to survive the path also pulls at the chain below.",
+                        "high": "Darkness gathers at your footsteps, and the guardians ahead will show zero mercy!"
                     }
                 },
                 "play_death_on_interact": false
@@ -3479,7 +3479,7 @@
             "distance": 23550,
             "type": "ambient_lore",
             "params": {
-                "text": "Ashen Ember Woods|Candora's white lilies curl under black soot ahead, where Solen's flame turned wild."
+                "text": "The Buried Settlement|Crumbled arches of the ancient civilisation emerge from creeping black roots ahead."
             }
         },
         {
@@ -3487,7 +3487,7 @@
             "distance": 25500,
             "type": "boss",
             "params": {
-                "title": "Pyromancer Solen, The Ash Keeper",
+                "title": "Ember Custodian",
                 "scale": 3.8,
                 "health": 220.0,
                 "tier": "elite",
@@ -3507,7 +3507,7 @@
             "distance": 28450,
             "type": "ambient_lore",
             "params": {
-                "text": "Trail of the First Vessel|Clean razor cuts cleave the ironwood ahead — only Commander Kaelen strikes that fast."
+                "text": "Roots of the Inheritance|Deep beneath Elderwood, carvings show the bloodline that raised you—and hid everything to spare you."
             }
         },
         {
@@ -3516,17 +3516,17 @@
             "type": "npc",
             "params": {
                 "npc_type": "generic",
-                "title": "Echo of Lieutenant Marek",
-                "text": "Kaelen marched to the Bleeding Tree alone and took the full curse for us. Go — set him free!",
+                "title": "Fallen Custodian Shade",
+                "text": "Your adoptive father knew every page of this history and kept it from you so you might grow up free.",
                 "radius": 160,
                 "sprite_dir": "assets/graphics/Hero Knight 2/Sprites/Idle.png",
                 "scale": 2.2,
                 "dialogue": {
-                    "default": "I was Kaelen's second-in-command. He knew Andras needed a master swordsman as his vessel, so he offered himself at the Bleeding Tree to spare you.",
+                    "default": "I walked under the Great Tree believing I could wield the five relics without yielding control. Power does not ask permission twice once you rely on it.",
                     "corruption_variants": {
-                        "low": "You fought through the entire forest without losing your heart - just as Kaelen believed you would.",
-                        "mid": "This is the mile where the curse is heaviest. Remember Kaelen's teachings, not the demon's fury.",
-                        "high": "If you strike our Commander down while drunk on Andras's power, you will become the new Dark Ronin in his stead!"
+                        "low": "Your mind remains your own. Even with relics in hand, only your final choice beneath the tree matters.",
+                        "mid": "Andras does not lie through empty bluster. He offers real power and leaves out the price.",
+                        "high": "You have leaned hard on the binding's gifts. Beneath the Great Tree, resisting him will test everything you are."
                     }
                 },
                 "play_death_on_interact": false
@@ -3537,7 +3537,7 @@
             "distance": 33050,
             "type": "ambient_lore",
             "params": {
-                "text": "The Bleeding Great Tree|The wind dies completely. Beneath crimson boughs ahead, Commander Kaelen draws steel."
+                "text": "The Great Tree|Wind stops altogether. Beneath colossal blackened roots ahead awaits the final prison."
             }
         },
         {
@@ -3545,7 +3545,7 @@
             "distance": 34500,
             "type": "boss",
             "params": {
-                "title": "Commander Kaelen, The Hollowed Mentor",
+                "title": "The Hollowed Warden",
                 "scale": 4.6,
                 "health": 260.0,
                 "tier": "boss",

@@ -22,8 +22,8 @@ class PlayerUI:
 
         # ── Soul Harvest System ──────────────────────────────────────────────
         self.souls_collected = 0          # Souls gained *this level* (added on top of starting)
-        self.soul_harvest_start = 9000    # Pre-existing souls from Kaelen's past hunts
-        self.soul_harvest_target = 10000  # The contract's quota
+        self.soul_harvest_start = 9000    # Initial resonance progress prior to deeper Elderwood
+        self.soul_harvest_target = 10000  # Threshold milestone triggering mid-run truth reveal
         self._soul_pulse_timer: float = 0.0   # Countdown for glow pulse on soul gain
         self._soul_pulse_scale: float = 1.0   # Current pulse scale multiplier
         self._soul_last_total: int = 9000     # Track changes for pulse trigger

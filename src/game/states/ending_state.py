@@ -71,11 +71,11 @@ class EndingState(State):
         self._lines: list[str] = list(ending_data.get("lines", []))
 
         # Determine outro speaker + text
-        if "moon_knight_outro" in ending_data:
-            self._outro_speaker = "MOON KNIGHT"
-            self._outro_text    = ending_data["moon_knight_outro"]
+        if "book_outro" in ending_data:
+            self._outro_speaker = str(ending_data.get("outro_speaker", "THE ANCIENT BOOK"))
+            self._outro_text    = ending_data["book_outro"]
         else:
-            self._outro_speaker = "ANDRAS"
+            self._outro_speaker = str(ending_data.get("outro_speaker", "ANDRAS"))
             self._outro_text    = ending_data.get("andras_outro", "")
 
         # Background tint colour (very dark)

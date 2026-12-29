@@ -33,7 +33,7 @@ Guardian Runner is a complete 2D action platformer with production-grade systems
 
 | Title Screen | The Demonic Pact |
 | :---: | :---: |
-| ![Title screen — The Unpaid Debt](docs/screenshots/01_title_screen.png) | ![Story prologue — The Demonic Pact](docs/screenshots/02_story_prologue.png) |
+| ![Title screen — The Root Below](docs/screenshots/01_title_screen.png) | ![Story prologue — The Root Below](docs/screenshots/02_story_prologue.png) |
 | **Level 1 — The Dark Forest** | **Into the Forest** |
 | ![Level 1 intro banner with the white dragon](docs/screenshots/03_level_intro.png) | ![Runner leaping through the forest past a ruined shrine](docs/screenshots/04_forest_jump.png) |
 

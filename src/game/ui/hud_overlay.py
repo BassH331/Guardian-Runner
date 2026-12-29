@@ -32,31 +32,29 @@ _RELIC_BORDER_COLOUR = (78, 66, 98)
 _HEALTH_RELIC_ICON_PATH = "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon29.png"
 
 _RELIC_SLOT_ORDER = [
-    "the_eye",
-    "bark_of_the_great_one",
-    "shattered_gauntlet",
-    "candoras_tear",
-    "amalgam_core",
+    "the_sight",
+    "the_grasp",
+    "the_veil",
+    "the_heart",
+    "the_crown",
 ]
 
 # Theme colours: (border/primary RGB, wind ribbon RGB, sparkle highlight RGB)
 _RELIC_THEMES: Dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
     "ruby_elixir": ((240, 55, 85), (255, 110, 145), (255, 225, 235)),
-    "the_eye": ((190, 85, 255), (150, 115, 255), (240, 215, 255)),
-    "bark_of_the_great_one": ((235, 100, 60), (255, 155, 75), (255, 225, 165)),
-    "shattered_gauntlet": ((110, 185, 255), (170, 225, 255), (245, 250, 255)),
-    "tainted_sigil": ((220, 65, 105), (185, 55, 145), (255, 195, 215)),
-    "candoras_tear": ((100, 225, 255), (175, 245, 255), (255, 255, 255)),
-    "amalgam_core": ((255, 195, 65), (255, 225, 125), (255, 250, 215)),
+    "the_sight": ((190, 85, 255), (150, 115, 255), (240, 215, 255)),
+    "the_grasp": ((235, 100, 60), (255, 155, 75), (255, 225, 165)),
+    "the_veil": ((110, 185, 255), (170, 225, 255), (245, 250, 255)),
+    "the_heart": ((100, 225, 255), (175, 245, 255), (255, 255, 255)),
+    "the_crown": ((255, 195, 65), (255, 225, 125), (255, 250, 215)),
 }
 _DEFAULT_RELIC_ICON_PATHS: Dict[str, str] = {
     "ruby_elixir": _HEALTH_RELIC_ICON_PATH,
-    "the_eye": "assets/graphics/eye monster single frame.png",
-    "bark_of_the_great_one": "assets/Free-Undead-Skill-Pixel-Art-Icons/PNG/Icon24.png",
-    "shattered_gauntlet": "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon1.png",
-    "tainted_sigil": "assets/graphics/ui/relic_icon.png",
-    "candoras_tear": "assets/graphics/ui/powerup_invincible.png",
-    "amalgam_core": "assets/graphics/ui/powerup_speed.png",
+    "the_sight": "assets/graphics/eye monster single frame.png",
+    "the_grasp": "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon12.png",
+    "the_veil": "assets/Free-Undead-Skill-Pixel-Art-Icons/PNG/Icon24.png",
+    "the_heart": "assets/graphics/ui/powerup_invincible.png",
+    "the_crown": "assets/graphics/ui/relic_icon.png",
 }
 
 
@@ -241,7 +239,7 @@ class HUDOverlay:
         collected_set = set(collected_ordered)
         slots: list[tuple[str, bool]] = [("ruby_elixir", self.health_relic_charges > 0)]
 
-        # Include canonical ordered relics + any extras (e.g. tainted_sigil) so nothing collected stays hidden
+        # Include canonical ordered relics + any extras so nothing collected stays hidden
         candidates = list(_RELIC_SLOT_ORDER)
         for cid in collected_ordered:
             if cid not in candidates:

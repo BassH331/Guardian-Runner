@@ -18,12 +18,15 @@ SPEAKER_AVATAR_MAP: Dict[str, str] = {
     "the iron gatekeeper": "assets/graphics/green_monster/idle",
     "greenmonster": "assets/graphics/green_monster/idle",
     "blood zombie": "assets/graphics/bloodZombie/Idle",
+    "sap-drowned vessel": "assets/graphics/bloodZombie/Idle",
     "bloodzombie": "assets/graphics/bloodZombie/Idle",
-    "the fabricator's enforcer": "assets/wizard/Idle",
+    "stone-root guardian": "assets/graphics/green_monster/idle",
+    "ember custodian": "assets/wizard/Idle",
     "fire wizard": "assets/wizard/Idle",
     "firewizard": "assets/wizard/Idle",
     "wizard": "assets/wizard/Idle",
     "dark ronin": "assets/graphics/Ronin/spr_RoninIdle_strip8.png",
+    "the hollowed warden": "assets/graphics/Ronin/spr_RoninIdle_strip8.png",
     "darkronin": "assets/graphics/Ronin/spr_RoninIdle_strip8.png",
     "ronin": "assets/graphics/Ronin/spr_RoninIdle_strip8.png",
     "skeleton": "assets/skeleton/Skeleton_01_White_Idle",
@@ -541,9 +544,9 @@ class CinematicNarrativeOverlay:
         if self._speaker is Speaker.ANDRAS:
             speaker_label = "ANDRAS"
             speaker_colour = (200, 30, 30)
-        elif self._speaker is Speaker.MOON_KNIGHT:
-            speaker_label = "MOON KNIGHT"
-            speaker_colour = (120, 160, 220)
+        elif self._speaker is Speaker.ANCIENT_BOOK:
+            speaker_label = "THE ANCIENT BOOK"
+            speaker_colour = (210, 195, 140)
         else:
             speaker_label = str(self._current_event.get("speaker_name", "Kimi Narrative Director"))
             speaker_colour = (255, 220, 100)

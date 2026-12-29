@@ -1,5 +1,5 @@
 """
-WhispererSystem  -  Reactive bark dialogue for Andras and Moon Knight.
+WhispererSystem  -  Reactive bark dialogue for Andras and The Ancient Book.
 
 Subscribes to EntityDied, DamageReceived, and RelicDropped events.
 Selects the appropriate speaker and bark based on the player's current
@@ -22,9 +22,9 @@ if TYPE_CHECKING:
 
 
 class WhispererSystem:
-    """Selects and fires contextual bark lines from Andras and Moon Knight."""
+    """Selects and fires contextual bark lines from Andras and The Ancient Book."""
 
-    # Enabled so Andras and the Moon Knight react to psychological milestones
+    # Enabled so Andras and the Ancient Book react to psychological milestones
     # via non-blocking SideNotification cards.
     ENABLED: bool = True
 
@@ -168,13 +168,13 @@ class WhispererSystem:
         if corruption > 60:
             return Speaker.ANDRAS
         if corruption < 40:
-            return Speaker.MOON_KNIGHT
+            return Speaker.ANCIENT_BOOK
         andras_weight = (corruption - 40) / 20.0
-        return Speaker.ANDRAS if random.random() < andras_weight else Speaker.MOON_KNIGHT
+        return Speaker.ANDRAS if random.random() < andras_weight else Speaker.ANCIENT_BOOK
 
     def _pick_bark(self, speaker: Speaker, trigger: str, corruption: float) -> Optional[str]:
         """Select a random valid bark text from the pool."""
-        speaker_key = "andras" if speaker == Speaker.ANDRAS else "moon_knight"
+        speaker_key = "andras" if speaker == Speaker.ANDRAS else "ancient_book"
         pool: list[dict] = self._barks.get(speaker_key, {}).get(trigger, [])
         valid = [
             b["text"]
@@ -193,7 +193,7 @@ class WhispererSystem:
         if not self.ENABLED:
             return
         if getattr(self, "_side_notification", None) is not None:
-            speaker_label = "Andras, Marquis of Discord" if speaker == Speaker.ANDRAS else "The Moon Knight (Candora's Envoy)"
+            speaker_label = "Andras" if speaker == Speaker.ANDRAS else "The Ancient Book"
             icon = (
                 "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon1.png"
                 if speaker == Speaker.ANDRAS

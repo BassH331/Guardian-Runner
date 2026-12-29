@@ -1,7 +1,7 @@
 """
 Prologue Story State  -  Atmospheric scene with NPC-style dialogue presentation.
 
-Presents the core story premise ("The Cycle of Vessels") using the established
+Presents the core story premise ("The Root Below") using the established
 in-game dialogue aesthetic: dark translucent slate, luminous gold typography,
 atmospheric backdrop, multi-beat narrative progression, and pulsing continue prompt.
 """
@@ -22,34 +22,33 @@ class StoryState(State):
     """Atmospheric prologue state displaying the core pitch in NPC-dialogue style."""
 
     _PROLOGUE_TEXT = (
-        "Beneath the Elderwood lies the Oathstone - the prison holding Andras, "
-        "Marquis of Discord, behind the Watch's Star-Fire Seal. When the seal cracked, "
-        "the Fourth Vanguard marched in. Only young Dain survived when Garrick shoved him "
-        "clear - and Andras burned a mark into his palm. Dain reached the Citadel to warn "
-        "the Watch, then turned right back around alone."
+        "Black sap bleeds from trees along Elderwood's edge, animals flee the deeper trails, "
+        "and Dain's adoptive father has vanished without a word. Taking only his ordinary scythe "
+        "and the survival skills his father taught him, Dain steps beneath the canopy — unaware "
+        "his bloodline holds the key to an ancient prison beneath the Great Tree."
     )
 
     _PROLOGUE_CHAPTERS = [
         (
-            "I. THE CITADEL & THE WOUND",
-            "Beneath the Elderwood lies the Oathstone - the prison holding Andras, "
-            "Marquis of Discord, behind the Watch's Star-Fire Seal. When the seal cracked, "
-            "the Fourth Vanguard marched in. With them rode young Dain, already hollowed by "
-            "a quiet betrayal at home - carrying a note he was never meant to find.",
+            "I. THE DISAPPEARANCE",
+            "Dain grew up knowing he was adopted, raised by a father who loved him and "
+            "deliberately kept his biological parents' past hidden. Then strange signs stir "
+            "around the settlement: animals flee Elderwood in silence, black sap weeps down "
+            "living bark, and Dain's father vanishes into the trees.",
         ),
         (
-            "II. THE FOUR GATES",
-            "Four captains - Vane, Garrick, Solen, and Commander Kaelen - spread along "
-            "the road to hold the four Watch-gates. In the ambush, Garrick shoved Dain "
-            "clear and bought his breath. Andras let the boy escape, burning his mark "
-            "into Dain's palm - knowing only a bitter Watchman can open the Oathstone.",
+            "II. AN ORDINARY SCYTHE",
+            "Dain was never trained to fight demons or fulfil a prophecy. His father taught him "
+            "practical survival skills — how to read tracks, recognize danger, and handle an "
+            "ordinary scythe in the woods. Now he steps into Elderwood with nothing more than "
+            "determination to bring his father home.",
         ),
         (
-            "III. THE RETURN ALONE",
-            "Dain reached the Citadel to warn the Watch of what fell in the dark - "
-            "then turned right back around alone. Why he walks back into the Elderwood "
-            "with his scythe is yours to uncover: out of anger at everything he lost, "
-            "or to save his brothers and his people.",
+            "III. THE ROOT BELOW",
+            "Beneath the Great Tree at Elderwood's heart waits Andras — bound generations ago "
+            "by an ancient civilisation that grew dependent on his gifts. Only a descendant of "
+            "that custodian bloodline can release the final binding. Something beneath the "
+            "forest has been waiting for Dain to come looking.",
         ),
     ]
 
@@ -58,7 +57,7 @@ class StoryState(State):
         manager,
         *args,
         text: Optional[str] = None,
-        title: str = "THE CYCLE OF VESSELS",
+        title: str = "THE ROOT BELOW",
         **kwargs,
     ):
         super().__init__(manager)

@@ -126,8 +126,8 @@ BEND_PRESETS: Dict[str, Dict[str, Any]] = {
         "gain": 1.1,
     },
     "crisp_ethereal_relic": {
-        "name": "Sacred Star-Fire Shimmer",
-        "feeling": "Lifts pitch (+3 st), clears low mud, and adds an airy shimmer tail for Moon Knight / Candora / light relics.",
+        "name": "Ancient Binding Shimmer",
+        "feeling": "Lifts pitch (+3 st), clears low mud, and adds an airy shimmer tail for the Ancient Book, Elderwood sanctuary, and light relics.",
         "pitch_semitones": 3.0,
         "lowpass_hz": 16000.0,
         "highpass_hz": 220.0,

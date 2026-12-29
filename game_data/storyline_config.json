@@ -1,453 +1,145 @@
 {
   "version": "2.0.0",
+  "story_title": "The Root Below",
   "relics": {
-    "shattered_gauntlet": {
-      "id": "shattered_gauntlet",
-      "title": "Garrick's Shattered Gauntlet",
-      "name": "Garrick's Shattered Gauntlet",
-      "subtitle": "The Bulwark's Vow",
-      "category": "The Bulwark's Vow",
-      "memory_text": "When the treeline collapsed, Shield-Brother Garrick shoved you behind him and took the crushing blow meant for your heart.",
-      "lore": "The heavy iron fingers are still locked in a guard stance. Engraved inside the wrist-plate are the words Garrick shouted over the roar of the ambush: 'Run, kid. Tell the Watch we held the line.' He never left the gate.",
-      "icon_path": "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon1.png",
-      "flashback_duration": 4.0,
-      "primary": "When the treeline collapsed, Shield-Brother Garrick shoved you behind him and took the crushing blow meant for your heart.",
-      "combat_taunts": [
-        "Hold the line! Do not let the dark through!"
-      ],
-      "death_line": "You stood your ground, little brother...",
-      "corruption_variants": {
-        "low": "The cold iron warms in your palm, as if Garrick's steady hand still steadies your guard.",
-        "mid": "Black veins creep across the steel, warring with the Star-Fire engraving.",
-        "high": "The gauntlet's jagged plates bite into your wrist, fusing with Andras's shadow."
-      }
-    },
-    "herbalists_satchel": {
-      "id": "herbalists_satchel",
-      "title": "Lyra's Field Satchel",
-      "name": "Lyra's Field Satchel",
-      "subtitle": "The Healer's Mercy",
-      "category": "The Healer's Mercy",
-      "memory_text": "Medic Lyra bound your wounds under a hail of ash, whispering prayers to Candora until the shadows dragged her into the roots.",
-      "lore": "Dried silver-leaf and bloodstained linen remain inside. Even in the rot of the Elderwood, the satchel carries the faint scent of winter mint and a healer's stubborn refusal to let her company die.",
-      "icon_path": "assets/graphics/ui/relic_icon.png",
-      "flashback_duration": 4.0,
-      "corruption_variants": {
-        "low": "The silver-leaf still glows with a faint, comforting warmth.",
-        "mid": "The herbs crumble to grey ash between your fingers.",
-        "high": "Only thorns and dried blood remain where medicine once rested."
-      }
-    },
-    "tainted_sigil": {
-      "id": "tainted_sigil",
-      "title": "Tainted Star-Fire Crest",
-      "name": "Tainted Star-Fire Crest",
-      "subtitle": "The Iron Toll",
-      "category": "The Iron Toll",
-      "memory_text": "Garrick's silver Watch badge, twisted into the cloven sigil of Andras the night he begged for the strength to keep standing.",
-      "lore": "He did not take the pact out of greed. Bleeding out beside the obsidian arch, Garrick swore his soul to Andras on one condition: that nothing would pass the gate to harm the survivors behind him. Andras kept the bargain - by turning Garrick into the gate's eternal monster.",
-      "icon_path": "assets/graphics/ui/relic_icon.png",
-      "flashback_duration": 4.0,
-      "corruption_variants": {
-        "low": "Beneath the demonic soot, the silver star of your old company still catches the moonlight.",
-        "mid": "The badge pulses in rhythm with the brand burning on your own palm.",
-        "high": "The Star-Fire crest is gone; only Andras's eye stares back from the metal."
-      }
-    },
-    "voragis_inkwell": {
-      "id": "voragis_inkwell",
-      "title": "Orin's Brass Inkwell",
-      "name": "Orin's Brass Inkwell",
-      "subtitle": "The Scribe's Witness",
-      "category": "The Scribe's Witness",
-      "memory_text": "Company Scribe Orin swore to record every fallen name so their families would know where they rested.",
-      "lore": "The brass is dented by a blade strike, and the ink inside has turned to liquid shadow. Orin kept writing even after his fingers turned to bone.",
-      "icon_path": "assets/Free-Undead-Skill-Pixel-Art-Icons/PNG/Icon24.png",
-      "flashback_duration": 4.0,
-      "corruption_variants": {
-        "low": "The ink smells faintly of cedar and old parchment.",
-        "mid": "The dark fluid swirls on its own when you bring it near your chest.",
-        "high": "It whispers the names of the dead in Andras's voice."
-      }
-    },
-    "vial_of_void_blood": {
-      "id": "vial_of_void_blood",
-      "title": "Vane's Cinder Phial",
-      "name": "Vane's Cinder Phial",
-      "subtitle": "The Scout's Thirst",
-      "category": "The Scout's Thirst",
-      "memory_text": "Corporal Vane always shared his flask around the watchfire, laughing loudest when the nights grew freezing.",
-      "lore": "When the vanguard was cut off from supply lines, Vane drank the crimson sap of the Elderwood to stay awake on triple-watch. Hour by hour, the sap replaced his blood until he could no longer recognize the friends he was guarding.",
-      "icon_path": "assets/Free-Undead-Skill-Pixel-Art-Icons/PNG/Icon24.png",
-      "flashback_duration": 4.0,
-      "corruption_variants": {
-        "low": "You remember Vane's crooked grin by the campfire, before the forest hollowed him.",
-        "mid": "The crimson liquid pulls toward your veins like a tide.",
-        "high": "Your throat burns with the same unholy thirst that consumed Vane."
-      }
-    },
-    "hollowed_ledger_page": {
-      "id": "hollowed_ledger_page",
-      "title": "Muster Roll of the Fourth Vanguard",
-      "name": "Muster Roll of the Fourth Vanguard",
-      "subtitle": "The Hollowed Company",
-      "category": "The Hollowed Company",
-      "memory_text": "A bloodstained page torn from the Watch's muster book. Every name on it belongs to someone who marched beside you.",
-      "lore": "Corporal Vane  -  Claimed at the Verge. Shield-Brother Garrick  -  Bound to the Gate. Pyromancer Solen  -  Consumed at the Shrine. Commander Kaelen  -  Hollowed at the Great Tree. At the very bottom, written in fresh ink, is your name - followed by the words: 'Vessel in progress.'",
-      "icon_path": "assets/MAGE ICONS BIG PACk (by Batareya)/179.png",
-      "flashback_duration": 4.5,
-      "corruption_variants": {
-        "low": "The ink beside your name is faint and smudged - your fate is not yet sealed.",
-        "mid": "The letters of your name glow like dying embers on the parchment.",
-        "high": "The words 'Vessel in progress' shift before your eyes to read: 'Almost Home.'"
-      }
-    },
-    "candoras_tear": {
-      "id": "candoras_tear",
-      "title": "Candora's Silver Tear",
-      "name": "Candora's Silver Tear",
-      "subtitle": "Solen's Last Prayer",
-      "category": "Solen's Last Prayer",
-      "memory_text": "A warm moonstone clutched in Pyromancer Solen's burned hand - the last ember of grace he protected from the dark.",
-      "lore": "Even as Andras twisted Solen's sacred hearth-fire into a storm of madness, Solen hid this crystallised tear of Candora beneath his robes for you. It hums with a quiet, stubborn warmth that pushes back the demon's hold on your heart.",
-      "icon_path": "assets/graphics/ui/powerup_invincible.png",
-      "flashback_duration": 4.5,
-      "corruption_variants": {
-        "low": "Pure silver light washes through your chest, steadying your human heartbeat.",
-        "mid": "The tear sears against your darkened palm, burning away a layer of Andras's ash.",
-        "high": "Even through the thick void around your soul, Solen's final gift refuses to go dark."
-      }
-    },
-    "amalgam_core": {
-      "id": "amalgam_core",
-      "title": "Kaelen's Broken Medallion",
-      "name": "Kaelen's Broken Medallion",
-      "subtitle": "The Mentor's Burden",
-      "category": "The Mentor's Burden",
-      "memory_text": "Commander Kaelen's Star-Fire medallion, split in two the night he marched ahead alone to challenge Andras.",
-      "lore": "Kaelen knew the pact was a trap. He took the heaviest share of the curse upon himself and walked into the heart of the Bleeding Tree hoping to slay the Marquis from within. Even hollowed into the Dark Ronin, he waited at the threshold for the one student he believed could finish what he started.",
-      "icon_path": "assets/graphics/ui/powerup_speed.png",
-      "flashback_duration": 4.5,
-      "corruption_variants": {
-        "low": "The medallion's fractured halves click together - Kaelen's pride in you outlasted the demon.",
-        "mid": "Shadow and starlight twine around the metal, echoing your mentor's final warning.",
-        "high": "The core throbs with Kaelen's sorrow: in defeating him with demonic fury, you have taken his place."
-      }
-    },
-    "bark_of_the_great_one": {
-      "id": "bark_of_the_great_one",
-      "title": "Bark of the Weeping Heartwood",
-      "name": "Bark of the Weeping Heartwood",
-      "subtitle": "Corporal Vane's Tally",
-      "category": "Corporal Vane's Tally",
-      "memory_text": "A shard of crimson-sap bark clutched in Corporal Vane's claws, scored with seven hash-marks for the days he waited for rescue.",
-      "lore": "Before his mind broke completely, Vane carved his sister's name and the Watch's distress cipher into this living bark. The tree drank his grief and gave him monstrous endurance in return.",
-      "icon_path": "assets/Free-Undead-Skill-Pixel-Art-Icons/PNG/Icon24.png",
-      "flashback_duration": 4.0,
-      "corruption_variants": {
-        "low": "You trace the carved letters gently, vowing to carry Vane's memory out of the woods.",
-        "mid": "Crimson sap seeps from the grooves, pulsing against your scarred palm.",
-        "high": "The bark fuses to your gauntlet, feeding your strikes with Vane's dying rage."
-      }
-    },
-    "the_eye": {
-      "id": "the_eye",
-      "title": "The Eye of Andras",
-      "name": "The Eye of Andras",
-      "subtitle": "Ocular Prism of the Fallen",
-      "category": "The Eye",
-      "memory_text": "An ancient prism torn from Vane's chest. It slows demon time and reveals the ghostly echoes of every comrade who fell before you.",
-      "lore": "Forged by Andras to watch his vessels struggle, yet bound to the memories of your fallen squad. Press [V] when its resonance is full to fracture time itself - seeing the forest as the spirit realm sees it.",
+    "the_sight": {
+      "id": "the_sight",
+      "title": "The Sight",
+      "subtitle": "Binding Relic of Vision",
+      "category": "Ancient Binding Relic",
+      "corruption_delta": 10.0,
       "icon_path": "assets/graphics/eye monster single frame.png",
-      "flashback_duration": 4.0,
-      "corruption_variants": {
-        "low": "Through the lens, you see the silver footprints of your comrades guiding you forward.",
-        "mid": "The pupil dilates on its own, whispering where the next vessel waits.",
-        "high": "You and the Eye share a single pulse; time bends to your hunger."
-      }
-    }
-  },
-  "relic_boss_map": {
-    "GreenMonster": [
-      {
-        "relic_id": "shattered_gauntlet",
-        "corruption_delta": 8
-      }
-    ],
-    "Gatekeeper": [
-      {
-        "relic_id": "shattered_gauntlet",
-        "corruption_delta": 8
-      },
-      {
-        "relic_id": "tainted_sigil",
-        "corruption_delta": 10
-      }
-    ],
-    "Garrick, The Iron Bulwark": [
-      {
-        "relic_id": "shattered_gauntlet",
-        "corruption_delta": 8
-      },
-      {
-        "relic_id": "tainted_sigil",
-        "corruption_delta": 10
-      }
-    ],
-    "BloodZombie": [
-      {
-        "relic_id": "bark_of_the_great_one",
-        "corruption_delta": 10
-      },
-      {
-        "relic_id": "the_eye",
-        "corruption_delta": 12
-      }
-    ],
-    "Corporal Vane, The Weeping Husk": [
-      {
-        "relic_id": "bark_of_the_great_one",
-        "corruption_delta": 10
-      },
-      {
-        "relic_id": "the_eye",
-        "corruption_delta": 12
-      }
-    ],
-    "FireWizard": [
-      {
-        "relic_id": "candoras_tear",
-        "corruption_delta": -20
-      }
-    ],
-    "Pyromancer Solen, The Ash Keeper": [
-      {
-        "relic_id": "candoras_tear",
-        "corruption_delta": -20
-      }
-    ],
-    "DarkRonin": [
-      {
-        "relic_id": "amalgam_core",
-        "corruption_delta": 15
-      },
-      {
-        "relic_id": "candoras_tear",
-        "corruption_delta": -20
-      }
-    ],
-    "Commander Kaelen, The Hollowed Mentor": [
-      {
-        "relic_id": "amalgam_core",
-        "corruption_delta": 15
-      },
-      {
-        "relic_id": "candoras_tear",
-        "corruption_delta": -20
-      }
-    ]
-  },
-  "boss_dialogue": {
-    "GreenMonster": {
-      "role": "soldier",
-      "pre_fight": [
-        "Halt — give your cipher! Wait... I know that Star-Fire stance!",
-        "Andras welded me across this gate. Break the seal, brother — hold the line!"
-      ],
-      "death_line": "My oath... passes to you, kid. Keep the 10,000-soul tithe out of his hands... free Kaelen...",
-      "corruption_variants": {
-        "low": "Your steel still shines with Watch silver. Thank the stars... he hasn't turned your oath into his key.",
-        "mid": "Wait - the Marquis's brand is glowing on your palm! Stop feeding his scythe before he uses you to crack the gate!",
-        "high": "No... you reek of the 10,000-soul tithe. He didn't send you to rescue us - he sent you to unlock his cage!"
-      },
+      "flashback_duration": 3.5,
+      "memory_text": "Through fractured amber and dark root-glass, hidden paths sharpen into focus. Knowledge without restraint — Andras lets you see what the forest tried to bury.",
+      "lore": "Forged by the ancient civilisation as one of five seals beneath Elderwood. Reveals concealed paths, echoes in time ([V] Demon Time), and the prison's cracks while whispering that truth belongs only to those strong enough to bear it.",
       "combat_taunts": [
-        "Keep your shield up! My claws don't obey me anymore!",
-        "Shatter this cursed armor, Watchman - before the Gate fractures!",
-        "A Guardian never yields a ward!"
+        "Open your eyes, Dain. Look past the leaves to what your father hid.",
+        "Knowledge only wounds those too weak to use what they find."
       ],
-      "is_final": false,
-      "watsonx_taunt": false
+      "death_line": "",
+      "corruption_variants": {
+        "low": "A sharp clarity settles behind your eyes; shadows along the roots separate cleanly.",
+        "mid": "Hidden trails glow faintly before you step, though every contour pulses like an open vein.",
+        "high": "The prism warms against your ribs. Through it, Andras's prison looks less like a shield and more like a wound."
+      }
     },
-    "Gatekeeper": {
-      "role": "soldier",
-      "pre_fight": [
-        "Halt — give your cipher! Wait... I know that Star-Fire stance!",
-        "Andras welded me across this gate. Break the seal, brother — hold the line!"
-      ],
-      "death_line": "The iron chain... snaps at last. Reach Solen before Andras takes the flame... keep the Citadel safe...",
-      "corruption_variants": {
-        "low": "You still fight like one of Kaelen's own! Break this shell while your oath is still yours!",
-        "mid": "That brand on your hand is glowing hot. Guard your soul - Solen still carries Candora's Silver Tear ahead!",
-        "high": "Why do your eyes burn with the Marquis's fire?! Did you really strike a deal with our jailer?!"
-      },
-      "is_final": false,
-      "watsonx_taunt": false,
+    "the_grasp": {
+      "id": "the_grasp",
+      "title": "The Grasp",
+      "subtitle": "Binding Relic of Strength",
+      "category": "Ancient Binding Relic",
+      "corruption_delta": 12.0,
+      "icon_path": "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon12.png",
+      "flashback_duration": 3.5,
+      "memory_text": "Carved stone settles over your knuckles as the guardian falls. Your ordinary scythe strikes like iron twice its weight — power over others made simple.",
+      "lore": "An anchor-gauntlet that held the outer binding stones in place. Grants destructive combat force, tempting its bearer to believe only superior strength keeps loved ones safe.",
       "combat_taunts": [
-        "Keep your guard raised! I cannot hold back my own strikes!",
-        "Is that the footing Commander Kaelen taught you?!",
-        "Break this stone shell, brother - do not let him break the Citadel's gate!"
+        "Freedom without strength is only permission for someone stronger to decide your fate.",
+        "Feel how effortlessly stone yields when power finally meets will."
       ],
-      "primary": "I refused to open the Citadel's seal - so Andras welded me to the stone."
+      "death_line": "",
+      "corruption_variants": {
+        "low": "Your grip tightens around the worn wooden shaft — heavy, practical, and controlled.",
+        "mid": "Blackened root-fibres wind beneath your wrist-wraps each time the scythe connects.",
+        "high": "Your knuckles ache for heavier targets. Even guardians of the tree feel small against this weight."
+      }
     },
-    "Garrick, The Iron Bulwark": {
-      "role": "soldier",
-      "pre_fight": [
-        "Halt — give your cipher! Wait... I know that Star-Fire stance!",
-        "Andras welded me across this gate. Break the seal, brother — hold the line!"
-      ],
-      "death_line": "The iron chain... snaps at last. Reach Solen before Andras takes the flame... keep the Citadel safe...",
-      "corruption_variants": {
-        "low": "You still fight like one of Kaelen's own! Break this shell while your oath is still yours!",
-        "mid": "That brand on your hand is glowing hot. Guard your soul - Solen still carries Candora's Silver Tear ahead!",
-        "high": "Why do your eyes burn with the Marquis's fire?! Did you really strike a deal with our jailer?!"
-      },
-      "is_final": false,
-      "watsonx_taunt": false,
+    "the_veil": {
+      "id": "the_veil",
+      "title": "The Veil",
+      "subtitle": "Binding Relic of Evasion",
+      "category": "Ancient Binding Relic",
+      "corruption_delta": 10.0,
+      "icon_path": "assets/Free-Undead-Skill-Pixel-Art-Icons/PNG/Icon24.png",
+      "flashback_duration": 3.5,
+      "memory_text": "Ash-spun silk lifts from the buried settlement's stones. Blows part around your shoulders like mist — escaping consequences is only one step away.",
+      "lore": "Worn by early custodians who moved between corruptions unnoticed. Sharpens concealment and evasion, tempting its keeper to slip away rather than confront what they have broken.",
       "combat_taunts": [
-        "Keep your guard raised! I cannot hold back my own strikes!",
-        "Is that the footing Commander Kaelen taught you?!",
-        "Break this stone shell, brother - do not let him break the Citadel's gate!"
+        "Why pay the price of a battle when you can step unseen between the roots?",
+        "Your ancestors hid the truth for generations. Now the mist hides you."
       ],
-      "primary": "I refused to open the Citadel's seal - so Andras welded me to the stone."
+      "death_line": "",
+      "corruption_variants": {
+        "low": "Mist curls lightly at your boots, parting just in time to avoid clumsy strikes.",
+        "mid": "Your outline blurs whenever you dash, leaving only pale smoke across the trail.",
+        "high": "Footsteps make almost no sound now. Even the forest struggles to tell where you belong."
+      }
     },
-    "BloodZombie": {
-      "role": "corrupted_soul",
-      "pre_fight": [
-        "Wait... that Watch cloak! You actually woke up?",
-        "Andras turned my blood to starvation — end me before I tear another brother apart!"
-      ],
-      "death_line": "Free at last... Take my prism, kid - use it to see through the forest's lies, NOT to feed his cage...",
-      "corruption_variants": {
-        "low": "Your eyes are still clear... Cut me loose while the Watcher's oath is still clean in your chest.",
-        "mid": "You carry his sigil too! Listen to me - every soul his scythe reaps weakens the Great Tree's seal!",
-        "high": "No... you drank deep from his power already. He is turning you into the key that sets him free!"
-      },
-      "is_final": false,
-      "watsonx_taunt": false,
+    "the_heart": {
+      "id": "the_heart",
+      "title": "The Heart",
+      "subtitle": "Binding Relic of Endurance",
+      "category": "Ancient Binding Relic",
+      "corruption_delta": 12.0,
+      "icon_path": "assets/graphics/ui/powerup_invincible.png",
+      "flashback_duration": 3.5,
+      "memory_text": "A warm amber core beats steadily within dark bark. Exhaustion recedes, tempting you to refuse vulnerability at any cost until you find your father.",
+      "lore": "Held the vital rhythm of the prison's living wardens. Accelerates recovery and endurance, coaxing the bearer to seal off grief and weakness beneath borrowed resilience.",
       "combat_taunts": [
-        "Run! My claws are starving for Watch blood - I can't stop them!",
-        "Why does he want a Watchman's hand on the final gate?!",
-        "The sap burns! Cut it out of me, brother!"
+        "Pain is only a reminder of what mortals cannot protect on their own.",
+        "Stand again, Dain. Let the root carry what flesh cannot."
       ],
-      "primary": "Wait... that cloak... End me before Andras turns my hunger on the Citadel!"
+      "death_line": "",
+      "corruption_variants": {
+        "low": "Warmth steadies your breathing without drowning out your pulse.",
+        "mid": "Scratches close with a dull throb that echoes the tremor deep beneath Elderwood.",
+        "high": "Cold strength replaces fatigue. You hardly feel the black sap soaking your boots."
+      }
     },
-    "Corporal Vane, The Weeping Husk": {
-      "role": "corrupted_soul",
-      "pre_fight": [
-        "Wait... that Watch cloak! You actually woke up?",
-        "Andras turned my blood to starvation — end me before I tear another brother apart!"
-      ],
-      "death_line": "Andras used me. Hollowed my blood, turned my hunger against my own. Garrick... Solen... Kaelen... they are all his vessels now. The gate ahead — he is waiting.",
-      "corruption_variants": {
-        "low": "Your eyes are still clear... Cut me loose while the Watcher's oath is still clean in your chest.",
-        "mid": "You carry his sigil too! Listen to me - every soul his scythe reaps weakens the Great Tree's seal!",
-        "high": "No... you drank deep from his power already. He is turning you into the key that sets him free!"
-      },
-      "is_final": false,
-      "watsonx_taunt": false,
+    "the_crown": {
+      "id": "the_crown",
+      "title": "The Crown",
+      "subtitle": "Fifth Keystone of the Seal",
+      "category": "Ancient Binding Relic",
+      "corruption_delta": 15.0,
+      "icon_path": "assets/graphics/ui/relic_icon.png",
+      "flashback_duration": 3.5,
+      "memory_text": "Heartwood braided with ancient gold opens the chamber beneath the Great Tree. Dominion and ownership await — restore the binding, replace it, or shatter it forever.",
+      "lore": "The final relic of the original seal beneath the Great Tree. Only one of the custodian bloodline can bring all five components to the threshold, where Andras waits for a willing hand.",
       "combat_taunts": [
-        "Run! My claws are starving for Watch blood - I can't stop them!",
-        "Why does he want a Watchman's hand on the final gate?!",
-        "The sap burns! Cut it out of me, brother!"
+        "Five keys, one bloodline, and an open chamber beneath the tree.",
+        "They built a cage and called it duty. Decide for yourself who owns this power."
       ],
-      "primary": "Wait... that cloak... End me before Andras turns my hunger on the Citadel!"
-    },
-    "FireWizard": {
-      "role": "corrupted_paragon",
-      "pre_fight": [
-        "Stay back! Andras hijacked my flame to melt the Silver Roots below!",
-        "Cut me down and claim Candora's Tear from my robes before you face Kaelen!"
-      ],
-      "death_line": "The wildfire dies... Wash the Marquis's brand clean with Candora's Tear... collapse the Rift for good!",
+      "death_line": "",
       "corruption_variants": {
-        "low": "You kept your heart clean of his hunger. Take Candora's Tear - it will steel you for Kaelen's final seal!",
-        "mid": "Your scythe drips with stolen souls. Let Candora's Tear burn Andras's claim out of your veins before it's too late!",
-        "high": "That black flame around you... Andras didn't send you to save us. You're carrying his unlocking tithe straight to Kaelen!"
-      },
-      "is_final": false,
-      "watsonx_taunt": false,
-      "combat_taunts": [
-        "A Pyromancer's flame will not fuel a demon's prison break!",
-        "Endure the fire, Guardian - claim Candora's Tear!",
-        "Quench my wildfire with your steel!"
-      ],
-      "primary": "Take Candora's Tear from my robes and burn Andras's key off your hand!"
-    },
-    "Pyromancer Solen, The Ash Keeper": {
-      "role": "corrupted_paragon",
-      "pre_fight": [
-        "Stay back! Andras hijacked my flame to melt the Silver Roots below!",
-        "Cut me down and claim Candora's Tear from my robes before you face Kaelen!"
-      ],
-      "death_line": "The wildfire dies... Wash the Marquis's brand clean with Candora's Tear... collapse the Rift for good!",
-      "corruption_variants": {
-        "low": "You kept your heart clean of his hunger. Take Candora's Tear - it will steel you for Kaelen's final seal!",
-        "mid": "Your scythe drips with stolen souls. Let Candora's Tear burn Andras's claim out of your veins before it's too late!",
-        "high": "That black flame around you... Andras didn't send you to save us. You're carrying his unlocking tithe straight to Kaelen!"
-      },
-      "is_final": false,
-      "watsonx_taunt": false,
-      "combat_taunts": [
-        "A Pyromancer's flame will not fuel a demon's prison break!",
-        "Endure the fire, Guardian - claim Candora's Tear!",
-        "Quench my wildfire with your steel!"
-      ],
-      "primary": "Take Candora's Tear from my robes and burn Andras's key off your hand!"
-    },
-    "DarkRonin": {
-      "role": "corrupted_paragon",
-      "pre_fight": [
-        "So... you reached the Bleeding Tree at last, recruit.",
-        "I drove my own oath through this gate to stall Andras. Strike true — end the watch!"
-      ],
-      "death_line": "That final parry... pure Watch steel. Strike the roots now - seal the Marquis in the dark forever...",
-      "corruption_variants": {
-        "low": "You gathered your brothers' oaths and burned off the Marquis's brand. Together we seal this gate once and for all!",
-        "mid": "Your palm still smolders with his Harvest mark. Strike with everything I taught you - or the wrong side of this gate falls!",
-        "high": "Ten thousand souls screaming in your scythe... Andras fooled you cleanly, student. Only one blade leaves this tree - draw!"
-      },
-      "is_final": true,
-      "watsonx_taunt": true,
-      "combat_taunts": [
-        "A Guardian strikes to protect the living, never to feed a demon's cage!",
-        "Every strike tests who holds your oath!",
-        "Show me what the Fourth Vanguard died protecting!"
-      ],
-      "primary": "Did you march here to bury Andras's Rift forever... or unlock it for him?!"
-    },
-    "Commander Kaelen, The Hollowed Mentor": {
-      "role": "corrupted_paragon",
-      "pre_fight": [
-        "So... you reached the Bleeding Tree at last, recruit.",
-        "I drove my own oath through this gate to stall Andras. Strike true — end the watch!"
-      ],
-      "death_line": "That final parry... pure Watch steel. Strike the roots now - seal the Marquis in the dark forever...",
-      "corruption_variants": {
-        "low": "You gathered your brothers' oaths and burned off the Marquis's brand. Together we seal this gate once and for all!",
-        "mid": "Your palm still smolders with his Harvest mark. Strike with everything I taught you - or the wrong side of this gate falls!",
-        "high": "Ten thousand souls screaming in your scythe... Andras fooled you cleanly, student. Only one blade leaves this tree - draw!"
-      },
-      "is_final": true,
-      "watsonx_taunt": true,
-      "combat_taunts": [
-        "A Guardian strikes to protect the living, never to feed a demon's cage!",
-        "Every strike tests who holds your oath!",
-        "Show me what the Fourth Vanguard died protecting!"
-      ],
-      "primary": "Did you march here to bury Andras's Rift forever... or unlock it for him?!"
+        "low": "The circlet feels heavy with old promises — a tool to repair what time wore thin.",
+        "mid": "Golden filaments glint like roots catching firelight as the Great Tree groans overhead.",
+        "high": "The seal's final lock recognises your bloodline at last — and hums in perfect unison with Andras's voice."
+      }
     }
   },
   "corruption": {
     "dash_speed_multiplier": 1.5,
     "damage_multiplier": 1.5,
     "vignette_alpha": 180,
-    "instability_enabled": true
-  },
-  "corruption_events": {
-    "enemy_kill": 0.5,
-    "player_damaged": 0.0,
-    "boss_defeated": 0.0,
-    "relic_collected": 0.0
+    "instability_enabled": true,
+    "stages": [
+      {
+        "min": 0,
+        "max": 20,
+        "name": "Unmarked"
+      },
+      {
+        "min": 21,
+        "max": 40,
+        "name": "Touched"
+      },
+      {
+        "min": 41,
+        "max": 60,
+        "name": "Influenced"
+      },
+      {
+        "min": 61,
+        "max": 80,
+        "name": "Consumed"
+      },
+      {
+        "min": 81,
+        "max": 100,
+        "name": "Bound"
+      }
+    ]
   },
   "boss_hierarchy": [
     "green_monster",
@@ -457,368 +149,349 @@
     "dark_ronin"
   ],
   "whisperers": {
-    "evil_eye": {
-      "name": "Andras (Marquis of Discord)",
-      "barks": [
-        "Your comrades begged for mercy too, runner. Only my shadow kept you breathing!",
-        "Drink deep of the rift! Why die a mortal soldier when you can reign as my vessel?",
-        "Every strike brings you closer to Kaelen's throne of ash. Do not hold back!"
+    "andras": {
+      "name": "Andras",
+      "tone": "Calm, patient, persuasive entity beneath the Great Tree",
+      "lines": [
+        "I am not your jailer's enemy, Dain. They used my gifts to build a world, then buried me when they grew afraid of their own debt.",
+        "Take the relics. You entered this forest for one man's life — survive first, and judge history after.",
+        "The guardians do not ask why you came. They only see your bloodline and raise stone against flesh.",
+        "Freedom without strength is an illusion. Use what belongs to your blood before the forest claims you both."
       ]
     },
-    "moon_knight": {
-      "name": "The Moon Knight (Candora's Envoy)",
-      "barks": [
-        "Remember the Star-Fire Watch, Guardian! Those you face were once your brothers-in-arms.",
-        "Stay human, runner. Candora's silver light still reaches into these ruined shrines.",
-        "Grant your fallen company peace with a clean blade - do not let Andras hollow your heart."
+    "ancient_book": {
+      "name": "The Ancient Book",
+      "tone": "Older custodian chronicle preserved beneath Elderwood",
+      "lines": [
+        "MARGIN NOTE: Do not mistake patience for honesty. He remembers their rebellion, never the leash he tightened first.",
+        "RECORD OF CUSTODIANS: Guardians were bound to defend the root, not to slaughter stray descendants.",
+        "THE FIVE RELICS: Forged to anchor the tree together — yet every bridge between keeper and prisoner can open both ways.",
+        "CUSTODIAN OATH: Your biological parents died divided over this forest. The man who raised you chose silence to spare you."
       ]
+    }
+  },
+  "relic_boss_map": {
+    "BloodZombie": [
+      {
+        "relic_id": "the_sight",
+        "corruption_delta": 10.0
+      }
+    ],
+    "Gatekeeper": [
+      {
+        "relic_id": "the_grasp",
+        "corruption_delta": 12.0
+      }
+    ],
+    "FireWizard": [
+      {
+        "relic_id": "the_veil",
+        "corruption_delta": 10.0
+      },
+      {
+        "relic_id": "the_heart",
+        "corruption_delta": 12.0
+      }
+    ],
+    "DarkRonin": [
+      {
+        "relic_id": "the_crown",
+        "corruption_delta": 15.0
+      }
+    ]
+  },
+  "corruption_events": {
+    "enemy_kill": 0.5,
+    "boss_defeated": 0.0,
+    "demonic_pact": 18.0
+  },
+  "boss_dialogue": {
+    "BloodZombie": {
+      "title": "Sap-Drowned Vessel",
+      "primary": "The black sap promised strength enough to crawl back home...",
+      "pre_fight": [
+        "The black sap promised strength enough to crawl back home...",
+        "Now only the hunger beneath the roots remembers my name."
+      ],
+      "death_line": "The noise in my skull... stopped. Do not trust the patient voice in those pages...",
+      "corruption_variants": {
+        "low": "A hunter from the outer ridge? Turn back before the sap finds your boots.",
+        "mid": "That book glows in your pack... you already took what broke my mind.",
+        "high": "His resonance pours off you! Even beasts of the forest know what he makes of vessels!"
+      },
+      "combat_taunts": [
+        "The trees bleed poison and call it a gift!",
+        "Run while your heartbeat still belongs to you!"
+      ],
+      "watsonx_taunt": false
+    },
+    "Gatekeeper": {
+      "title": "Stone-Root Guardian",
+      "primary": "Hold, child of the bloodline. State why you approach the inner root.",
+      "pre_fight": [
+        "We sense the mark of the custodians upon you — and the faint touch of the prisoner below.",
+        "We cannot tell whether you come to mend the binding or shatter it. None pass unproved!"
+      ],
+      "death_line": "You struck down a warden of the tree... Dain... whose voice guided your blade?",
+      "corruption_variants": {
+        "low": "Your scythe carries only ordinary iron and honest grit. Yet still I must guard the seal.",
+        "mid": "Two relics already answer your stride. Do you even know why we bar this road?",
+        "high": "You reek of Andras's persuasion! Better you fall here than reach the Great Tree!"
+      },
+      "combat_taunts": [
+        "Ancient bark and elder stone endure when ambition turns to rot!",
+        "We kept the root unbroken for ten lifetimes!"
+      ],
+      "watsonx_taunt": false
+    },
+    "FireWizard": {
+      "title": "Ember Custodian",
+      "primary": "These buried halls built his gifts — and bled to forge his prison.",
+      "pre_fight": [
+        "Look at the masonry beneath the roots, Dain. Our ancestors asked Andras for strength first.",
+        "When dependency became chains, they built a cage and left their children to watch it. Will your bloodline repeat both mistakes?"
+      ],
+      "death_line": "Your adoptive father kept your name off these walls... The Crown lies deeper beneath the trunk...",
+      "corruption_variants": {
+        "low": "You carry little of his weight. Perhaps you still remember the man who raised you outside these woods.",
+        "mid": "So quiet, how reasonable he sounds through the book. Every ruler here once thought they were in control too.",
+        "high": "Half the binding's keys hum inside your pack! You march down the exact road that doomed us!"
+      },
+      "combat_taunts": [
+        "Ember remembers what civilisation chose to forget!",
+        "If strength could free you, our founders would never have dug this vault!"
+      ],
+      "watsonx_taunt": false
+    },
+    "DarkRonin": {
+      "title": "The Hollowed Warden",
+      "primary": "Another descendant reaches the root beneath the Great Tree.",
+      "pre_fight": [
+        "I once stood where you stand, holding relics I believed were only tools.",
+        "Andras spoke calmly until the prison grew brittle under my feet — and the guardians died thinking me a traitor.",
+        "Before the final seal opens, show whether you still own your choices."
+      ],
+      "death_line": "The threshold is open, Dain. Restore the seal... take the anchor... or never pretend you were forced...",
+      "corruption_variants": {
+        "low": "So clean of his grip. Your adoptive father would have hated seeing you reach the root — yet you came anyway.",
+        "mid": "Relics in hand, bloodline awake. Andras needs only one willing step inside that chamber.",
+        "high": "You barely look like a man looking for his father anymore. His rhythm is in every swing."
+      },
+      "combat_taunts": [
+        "A tool in your hand is still a tether to the tree!",
+        "Protection that steals your freedom is only another cage!"
+      ],
+      "watsonx_taunt": false
     }
   },
   "whisperer_barks": {
     "andras": {
       "on_kill": [
         {
-          "text": "Yes. Feel that surge? That is not grief - that is the strength your squad lacked.",
-          "corruption_range": [
-            0,
-            100
-          ]
+          "text": "You fought with nothing more than a woodcutter's scythe. Imagine what you could protect with real strength.",
+          "corruption_range": [0, 30]
         },
         {
-          "text": "Another hollow bone returned to the mud. You are outgrowing your mortal vows.",
-          "corruption_range": [
-            33,
-            100
-          ]
+          "text": "The creatures ahead no longer fear ordinary steel. Take the power in the relics before your father's trail goes cold.",
+          "corruption_range": [20, 70]
         },
         {
-          "text": "Kaelen fought just like that before he kneeled. Keep swinging, my vessel.",
-          "corruption_range": [
-            66,
-            100
-          ]
+          "text": "Observe how cleanly they break. Those who cannot defend what they love are ruled by someone stronger.",
+          "corruption_range": [55, 100]
+        }
+      ],
+      "on_damage": [
+        {
+          "text": "Stubbornness will not mend broken ribs. Let the book show you how the binding's power works.",
+          "corruption_range": [0, 45]
         },
         {
-          "text": "They were already dead when we found them. You are merely clearing the road.",
-          "corruption_range": [
-            0,
-            50
-          ]
+          "text": "Why bleed for guardians who strike without asking why you entered Elderwood?",
+          "corruption_range": [40, 100]
         }
       ],
       "on_relic": [
         {
-          "text": "Good - claim another Captain's oath-relic. Every ward you tear down brings my Rift-Gate closer to opening.",
-          "corruption_range": [
-            0,
-            100
-          ]
+          "text": "Practical, isn't it? Your ancestors forged tools for their custodians — I merely help you use them.",
+          "corruption_range": [0, 50]
         },
         {
-          "text": "Another threshold cleared. Feed the 10,000-soul tithe, Harvester - my chains are groaning.",
-          "corruption_range": [
-            33,
-            100
-          ]
-        },
-        {
-          "text": "You think you are freeing them? Every oath you pry from their hands unlocks another bar of my prison.",
-          "corruption_range": [
-            66,
-            100
-          ]
-        }
-      ],
-      "on_near_death": [
-        {
-          "text": "Do not die in the dirt now, Harvester! Channel the sigil on your hand - only a Star-Fire oath can break Kaelen's gate!",
-          "corruption_range": [
-            0,
-            100
-          ]
+          "text": "Another piece of the old binding answers your blood. Soon we will stand beneath the Great Tree together.",
+          "corruption_range": [45, 100]
         }
       ],
       "on_boss_spawn": [
         {
-          "text": "Another stubborn officer guarding the Rift-Gate. Cut him out of my way, Harvester - ten thousand souls await.",
-          "corruption_range": [
-            0,
-            100
-          ]
+          "text": "That thing does not want to talk about your father. Survive first, Dain.",
+          "corruption_range": [0, 50]
+        },
+        {
+          "text": "Strike hard. Guardians confuse duty with mercy — show them neither.",
+          "corruption_range": [50, 100]
         }
       ],
       "on_threshold_crossed": [
         {
-          "text": "One third of the Watch seal has turned into my key. Keep reaping.",
-          "corruption_range": [
-            33,
-            34
-          ]
+          "text": "Our connection clears. Look closer at the roots — black sap reveals where your father walked.",
+          "corruption_range": [20, 60]
         },
         {
-          "text": "Half the tithe is paid. The human Citadel behind these trees will never know you swung the axe.",
-          "corruption_range": [
-            49,
-            51
-          ]
-        },
-        {
-          "text": "Two thirds mine. Your mortal vow belongs to the Rift now.",
-          "corruption_range": [
-            66,
-            67
-          ]
-        },
-        {
-          "text": "The Harvester's Key is forged! Now shatter Kaelen's final seal and let me out!",
-          "corruption_range": [
-            90,
-            100
-          ]
+          "text": "Almost bound, Dain. Power only scares people who never needed it to save someone.",
+          "corruption_range": [60, 100]
         }
       ]
     },
-    "moon_knight": {
+    "ancient_book": {
       "on_kill": [
         {
-          "text": "May the stars receive their restless bones. Keep your heart steady, Guardian.",
-          "corruption_range": [
-            0,
-            100
-          ]
-        },
+          "text": "PAGE MARGIN: Not every creature here serves Andras. Watch whether it bleeds black sap or defends the stones.",
+          "corruption_range": [0, 60]
+        }
+      ],
+      "on_damage": [
         {
-          "text": "Strike only to survive and free the fallen - never for the joy of the slaughter.",
-          "corruption_range": [
-            0,
-            50
-          ]
-        },
-        {
-          "text": "The silver light in your eyes grows dimmer with each furious swing. Breathe, runner.",
-          "corruption_range": [
-            33,
-            66
-          ]
-        },
-        {
-          "text": "Guardian, please - do not lose yourself to the bloodlust that took your squad!",
-          "corruption_range": [
-            66,
-            100
-          ]
+          "text": "OLD INK: Your adoptive father taught you how to survive without magic for a reason.",
+          "corruption_range": [0, 50]
         }
       ],
       "on_relic": [
         {
-          "text": "Hold your comrade's keepsake close. Remembering who they were is how you stay human.",
-          "corruption_range": [
-            0,
-            100
-          ]
-        },
-        {
-          "text": "Candora's grace lingers in the love you bear for your fallen company.",
-          "corruption_range": [
-            0,
-            33
-          ]
-        },
-        {
-          "text": "Let their memory anchor you. They gave their lives so you could walk free, not enslaved.",
-          "corruption_range": [
-            0,
-            66
-          ]
-        }
-      ],
-      "on_near_death": [
-        {
-          "text": "Stand fast, Guardian! Rely on the training Kaelen gave you, not the demon's poison!",
-          "corruption_range": [
-            0,
-            100
-          ]
-        },
-        {
-          "text": "Candora's moonlight shields the steadfast. Hold the line!",
-          "corruption_range": [
-            0,
-            50
-          ]
+          "text": "BINDING LEDGER: Each relic restores half a key — and leaves a finger-hold for the prisoner inside.",
+          "corruption_range": [0, 75]
         }
       ],
       "on_boss_spawn": [
         {
-          "text": "Look beneath the curse - that warrior once stood beside you at the watchfire.",
-          "corruption_range": [
-            0,
-            100
-          ]
-        },
-        {
-          "text": "Grant your fallen comrade a clean release, and carry their memory toward the dawn.",
-          "corruption_range": [
-            0,
-            66
-          ]
+          "text": "WARNING: Ancient Guardians strike at the custodian mark because they fear a descendant has come to break the seal.",
+          "corruption_range": [0, 65]
         }
       ],
       "on_threshold_crossed": [
         {
-          "text": "The sigil on your palm is spreading. Seek the Moon-Shrines and Solen's tear to cleanse it!",
-          "corruption_range": [
-            33,
-            34
-          ]
-        },
-        {
-          "text": "You stand at the precipice where Garrick and Vane lost their names. Turn back toward the light!",
-          "corruption_range": [
-            49,
-            51
-          ]
-        },
-        {
-          "text": "Even through the gathering void, I still hear your human heart beating. Do not surrender!",
-          "corruption_range": [
-            66,
-            67
-          ]
-        },
-        {
-          "text": "Kaelen awaits ahead... only a miracle of remembrance can save you now.",
-          "corruption_range": [
-            90,
-            100
-          ]
+          "text": "INK RECORD: He speaks calmly because force would trigger the binding against him. He needs you willing.",
+          "corruption_range": [0, 70]
         }
       ]
     }
   },
   "endings": {
-    "dark": {
-      "title": "THE BROKEN SEAL",
-      "lines": [
-        "Commander Kaelen falls against the Bleeding Tree as the 10,000-soul scythe plunges into the earth.",
-        "With your Watch oath hollowed by Discord, the four thresholds shatter from the Citadel's own side.",
-        "Andras steps free through the torn Rift-Gate wearing your shadow - while you take Kaelen's charred chains in the pit below.",
-        "On the horizon beyond the Elderwood, the warning bells of the human Citadel begin to ring."
-      ],
-      "andras_outro": "At last! The Fourth Vanguard locked my cage for a decade - and you just handed me the key.",
-      "background_tint": [
-        14,
-        0,
-        6
-      ]
-    },
     "light": {
-      "title": "THE SEAL RESTORED",
+      "title": "UNBOUND",
       "lines": [
-        "As Kaelen's blade comes to rest, Candora's Silver Tear blazes against the Harvester brand on your palm.",
-        "Purged of Discord, the four Star-Fire Oaths of Vane, Garrick, Solen, and Kaelen fuse into your steel - sealing the Rift from within.",
-        "Beneath the collapsing roots, Andras's bellowing roar is cut off forever as silver dawn pours through the canopy.",
-        "The Citadel behind the woods sleeps in safety. You walk out carrying your fallen brothers' medallions home."
+        "At the roots of the Great Tree, Andras offers power, answers, and command.",
+        "Instead, Dain lays the five relics into the worn stone channels recorded by the Ancient Book.",
+        "The original binding snaps shut around the chamber. Andras falls silent beneath dark timber.",
+        "Dain walks back toward the light of Elderwood — free, unbowed, and shaped by choice rather than blood."
       ],
-      "moon_knight_outro": "You bore their oaths without yielding your soul, Guardian - and buried the Marquis beneath his own snare.",
-      "background_tint": [
-        6,
-        14,
-        26
-      ]
+      "book_outro": "The binding holds. For the first time in generations, sap runs clear down Elderwood's bark.",
+      "outro_speaker": "THE ANCIENT BOOK",
+      "background_tint": [18, 28, 24],
+      "music_track": "light_ending"
     },
     "ambiguous": {
-      "title": "THE SCARRED GATEKEEPER",
+      "title": "THE LAST WARDEN",
       "lines": [
-        "Commander Kaelen breathes his last as the Rift-Gate slams shut - scarred, yet unbroken.",
-        "Andras remains trapped beneath the Bleeding Tree, though his Harvester brand still smolders faintly on your gauntlet.",
-        "You cannot return to the Citadel while the Marquis's mark lingers in your blood, nor will you yield him the key.",
-        "Drawing Kaelen's blade into the earth beside your own, you take the eternal watch at the Gate."
+        "The ancient channels beneath the Great Tree are too fractured to mend by stone alone.",
+        "To keep Andras from tearing Elderwood apart, a living custodian must anchor the seal from within.",
+        "Dain places his scythe beside the roots and steps into the circle in the dark.",
+        "The forest steadies above ground — while beneath the soil, Andras's patient voice still waits."
       ],
-      "andras_outro": "So close, Watchman... Stand your vigil at my door. One slip of your heart, and the gate opens.",
-      "background_tint": [
-        10,
-        6,
-        16
-      ]
+      "andras_outro": "You saved your trees, Dain. Yet we have endless quiet ahead down here to talk.",
+      "outro_speaker": "ANDRAS",
+      "background_tint": [20, 16, 26],
+      "music_track": "ambiguous_ending"
+    },
+    "dark": {
+      "title": "THE VESSEL",
+      "lines": [
+        "Convinced that only greater strength can protect what remains, Dain breaks the final binding willingly.",
+        "Power floods the chamber. For one brief second, Dain freezes — his hand trembling as he tries to pull back.",
+        "It is already too late. Andras rises behind his eyes and takes the breath he was promised.",
+        "Beneath the Great Tree, the prison stands empty as dark sap sweeps outward through Elderwood."
+      ],
+      "andras_outro": "Freedom is never given freely, Dain. Thank you for opening the door.",
+      "outro_speaker": "ANDRAS",
+      "background_tint": [24, 6, 12],
+      "music_track": "dark_ending"
     }
   },
   "enemy_taunts": {
     "skeleton_minion": {
-      "primary": "Risen bones of forgotten vanguards rattle from the roots to bar your march!",
+      "primary": "Old bones wake where black sap pools beneath the moss.",
       "combat_taunts": [
-        "Join our silent regiment in the mud!",
-        "The Marquis commands the fallen - surrender your flesh!",
-        "No Watchman leaves the Elderwood whole!"
+        "Turn back from the deep roots!",
+        "The earth claims every wanderer!"
       ],
-      "death_line": "At last... the drumbeat stops...",
+      "death_line": "Only dust returns to the soil...",
       "corruption_variants": {
-        "low": "Your Watch steel still cuts with mortal resolve.",
-        "mid": "You strike with the fury of one half-claimed by the rift.",
-        "high": "Why cut us down, brother, when we serve the same master?"
+        "low": "An outsider carrying a farm scythe dares walk Elderwood?",
+        "mid": "That old book smells of the prisoner below!",
+        "high": "His mark burns on your skin! Stay away from the roots!"
       }
     }
   },
   "narrative_nodes": {
     "node_03_void_scribe": {
-      "primary": "I am Scribe Orin of the Fourth Vanguard. Even in death, I keep the muster roll of those Andras hollowed.",
-      "combat_taunts": [],
-      "death_line": "Keep the roll safe... do not let the Citadel forget our names...",
-      "corruption_low": "Your name is still unstained on my parchment, Guardian. Keep your blade clean.",
-      "corruption_mid": "Soot is gathering around your entry in the ledger. Remember why we marched here.",
-      "corruption_high": "The Marquis is already dictating your final title across the bottom of the page.",
+      "title": "Elderwood Archivist",
+      "primary": "Wait... that mark on the leather book. A custodian's descendant walks these woods again.",
+      "combat_taunts": [
+        "Do not tread carelessly across buried records.",
+        "Read what the old stones say before you trust what whispers from below."
+      ],
+      "death_line": "Read the margins... not just his promises...",
+      "corruption_low": "You carry little of his taint. Your adoptive father hid our history well.",
+      "corruption_mid": "Your father entered this clearing looking desperate — and refused to carry any relic.",
+      "corruption_high": "Andras speaks so reasonably through that book... that is how our ancestors fell.",
       "relic_branch": {
-        "relic_id": "hollowed_ledger_page",
-        "text": "You carry the torn muster roll. Read Vane and Garrick's names aloud when the dark presses in."
+        "relic_id": "the_veil",
+        "text": "Hidden threads of the Veil linger in the buried settlement ahead."
       }
     },
     "node_04_void_bloom": {
-      "primary": "A Moon-Lily blooms beside a fallen Watchman's helm - silver petals drinking the ash to keep a single spark of light alive.",
-      "corruption_low": "The silver petals chime softly, recognizing a Guardian who still honors his oath.",
-      "corruption_mid": "The flower trembles between silver grace and crimson rot as your shadow passes.",
-      "corruption_high": "The petals curl into black cinders at the heat of your demonic brand."
+      "title": "Black-Sap Flora",
+      "primary": "Thick black sap weeps down split oak bark while unnatural pale blossoms track the breeze toward you.",
+      "corruption_low": "Even distorted blooms turn faintly away from plain iron.",
+      "corruption_mid": "Sap beads along the roots in time with your heartbeat.",
+      "corruption_high": "Blackened petals lean eagerly toward the relics pulsing at your hip."
     },
-    "node_06_candora_messenger": {
-      "primary": "I am Candora's Envoy. Pyromancer Solen prayed with his last human breath that I would intercept you before the shrine.",
+    "node_06_grove_echo": {
+      "title": "Elderwood Spirit",
+      "primary": "Animals fled this ridge days ago. An old man passed through bearing this same scythe-cut — searching for how to shore up the root.",
       "combat_taunts": [
-        "Hold onto your honor, Guardian!",
-        "Every time you unleash Andras's flame, your comrades' sacrifice fades."
+        "Do not confuse the forest's pain with malice!",
+        "The Guardians fear what your blood can unlock!"
       ],
-      "death_line": "Though my wings fade, Candora's moonlight still guides your blade...",
-      "corruption_low": "Solen would weep with relief to see your spirit still unbowed.",
-      "corruption_mid": "The rift's venom is in your veins, yet Solen hid a Tear of Candora ahead to cleanse you.",
-      "corruption_high": "You are nearly lost to the Marquis - seek Solen's Tear at once, or Kaelen is doomed!",
+      "death_line": "Remember... not all here serve him...",
+      "corruption_low": "The woods remember gentle hands. Hurry deeper, before the sap reaches the settlement.",
+      "corruption_mid": "Guardians are waking along the stones ahead. They cannot tell whether you bring repair or ruin.",
+      "corruption_high": "Even woodland spirits scatter when Andras's influence gathers in your wake.",
       "relic_branch": {
-        "relic_id": "candoras_tear",
-        "text": "You hold Solen's last gift. Let Candora's Tear cool the brand on your hand before you face Kaelen."
+        "relic_id": "the_heart",
+        "text": "The Heart of the binding beats within the settlement's ruined hearth."
       }
     },
     "node_07_mural": {
-      "primary": "An ancient Watch memorial stone carved by Commander Kaelen's own blade: 'Here the Fourth Vanguard stood against the night.'",
-      "corruption_low": "Running your fingers over Kaelen's carving fills your chest with quiet resolve.",
-      "corruption_mid": "Claw marks have gouged through the vows, leaving only Kaelen's warning beneath.",
-      "corruption_high": "Through your void-touched gaze, the memorial looks like an altar awaiting your sacrifice."
+      "title": "Carving of the Rebellion",
+      "primary": "A sunken stone frieze shows people kneeling for a towering shadow's gifts — then forging five seals to drag it beneath a great tree.",
+      "corruption_low": "A custodian chisel-mark matches the pattern your father taught you to carve on wood.",
+      "corruption_mid": "Andras's image was never chipped out — the founders wanted their descendants never to forget why they bound him.",
+      "corruption_high": "Only someone bearing the Crown beneath that tree can willingly undo all five seals."
     },
     "node_08_previous_runner": {
-      "primary": "I was Kaelen's second-in-command before the Bleeding Tree drank my voice. He waits just ahead at the final threshold.",
+      "title": "Wandering Custodian Shade",
+      "primary": "I entered Elderwood thinking power meant I could force the prison to obey me. Every relic made surviving easier — and resisting harder.",
       "combat_taunts": [
-        "Guard your flank, recruit!",
-        "Power without remembrance is just another chain!"
+        "Do not let urgency turn into surrender!",
+        "Strength without restraint only trades one master for another!"
       ],
-      "death_line": "Free the Commander... he held out longer than any of us...",
-      "corruption_low": "You carry the Watch's light just as Kaelen hoped. Go - give our Commander peace.",
-      "corruption_mid": "This is the very mile where I gave in to the sigil. Do not repeat my mistake at the threshold.",
-      "corruption_high": "If you strike Kaelen down with that much darkness in your heart, you will simply become the new Dark Ronin.",
+      "death_line": "Make your own choice beneath the tree...",
+      "corruption_low": "You kept your head clear. Remember why you entered — not what he offers.",
+      "corruption_mid": "You are right where I stopped questioning whether his help was free.",
+      "corruption_high": "Don't let your hand reach for his promise at the final chamber.",
       "relic_branch": {
-        "relic_id": "amalgam_core",
-        "text": "You have seen the broken medallion. Then you know Kaelen took the curse to shield you."
+        "relic_id": "the_crown",
+        "text": "The Hollowed Warden holds The Crown just before the Great Tree's chamber."
       }
-    },
-    "node_10_void_silence": {
-      "primary": "As the Bleeding Great Tree towers overhead, the forest falls dead silent. For three heartbeats, you hear the watchfire laughter of your lost company.",
-      "corruption_low": "Their voices steady your grip: you are fighting to set them free.",
-      "corruption_mid": "Beneath their laughter, Andras's low whisper urges you to claim the tree.",
-      "corruption_high": "The memory of their laughter burns like salt; only the pulse of the Great Tree feels real."
     }
   }
 }

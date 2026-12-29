@@ -43,7 +43,7 @@
       "id": "Sacred & Hopeful",
       "icon": "\ud83c\udf05",
       "color": "#eab308",
-      "desc": "Star-Fire light, Candora's grace, and heroic resolve."
+      "desc": "Custodian light, forest sanctuary, and unbroken resolve."
     }
   ],
   "environments": [
@@ -212,8 +212,8 @@
       "gain": 1.1
     },
     "crisp_ethereal_relic": {
-      "name": "Sacred Star-Fire Shimmer",
-      "feeling": "Lifts pitch (+3 st), clears low mud, and adds an airy shimmer tail for Moon Knight / Candora / light relics.",
+      "name": "Ancient Binding Shimmer",
+      "feeling": "Lifts pitch (+3 st), clears low mud, and adds an airy shimmer tail for the Ancient Book, Elderwood sanctuary, and light relics.",
       "pitch_semitones": 3.0,
       "lowpass_hz": 16000.0,
       "highpass_hz": 220.0,
@@ -4138,7 +4138,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 569.5
@@ -4160,7 +4160,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 635.0
@@ -4182,7 +4182,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 392.9
@@ -4204,7 +4204,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 238.3
@@ -4226,7 +4226,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 610.8
@@ -4248,7 +4248,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 666.7
@@ -4270,7 +4270,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 571.9
@@ -4292,7 +4292,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 199.5
@@ -4314,7 +4314,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 607.5
@@ -4336,7 +4336,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 348.7
@@ -4358,7 +4358,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 218.4
@@ -4380,7 +4380,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 569.7
@@ -4402,7 +4402,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 128.6
@@ -4424,7 +4424,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 205.4
@@ -4446,7 +4446,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 580.1
@@ -4468,7 +4468,7 @@
         "Catacombs & Ruin"
       ],
       "role": "UI / Narrative Stinger",
-      "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+      "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
       "recommended_preset": "abyssal_demonic_pact",
       "is_duplicate_format": false,
       "size_kb": 384.5
@@ -10973,7 +10973,7 @@
       "filename": "Ice Barrage 1.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Barrage 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -10993,7 +10993,7 @@
       "filename": "Ice Barrage 2.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Barrage 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -11013,7 +11013,7 @@
       "filename": "Ice Freeze 1.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Freeze 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -11033,7 +11033,7 @@
       "filename": "Ice Freeze 2.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Freeze 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -11053,7 +11053,7 @@
       "filename": "Ice Throw 1.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Throw 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -11073,7 +11073,7 @@
       "filename": "Ice Throw 2.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Throw 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -11093,7 +11093,7 @@
       "filename": "Ice Wall 1.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Wall 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -11113,7 +11113,7 @@
       "filename": "Ice Wall 2.ogg",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Wall 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -14939,7 +14939,7 @@
       "filename": "Ice Barrage 1.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Barrage 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -14959,7 +14959,7 @@
       "filename": "Ice Barrage 2.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Barrage 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -14979,7 +14979,7 @@
       "filename": "Ice Freeze 1.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Freeze 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -14999,7 +14999,7 @@
       "filename": "Ice Freeze 2.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Freeze 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -15019,7 +15019,7 @@
       "filename": "Ice Throw 1.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Throw 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -15039,7 +15039,7 @@
       "filename": "Ice Throw 2.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Throw 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -15059,7 +15059,7 @@
       "filename": "Ice Wall 1.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Wall 1) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -15079,7 +15079,7 @@
       "filename": "Ice Wall 2.wav",
       "pack": "TomMusic \u2014 Elemental Spells",
       "display_title": "Rime-Shard Shatter (Ice Wall 2) \u2014 Crystalline Frost Snap",
-      "feeling_summary": "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time.",
+      "feeling_summary": "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time.",
       "emotions": [
         "Arcane & Ethereal",
         "Heavy & Brutal"
@@ -15622,7 +15622,7 @@
       "size_kb": 114.6
     },
     "assets/audio/Magical Light Aura Sound Effect.mp3": {
-      "display_title": "Star-Fire Awakening \u2014 Celestial Resonance Hum",
+      "display_title": "Binding Resonance \u2014 Ancient Sanctuary Hum",
       "feeling_summary": "Warm, shimmering harmonic aura that feels protective, ancient, and transcendent.",
       "emotions": [
         "Sacred & Hopeful",
@@ -15633,7 +15633,7 @@
         "Demonic Void"
       ],
       "role": "Spell / Element",
-      "bend_tip": "Pitch +2 semitones for pure Star-Fire/Candora light, or pitch -6 semitones with drive for corrupted purple void power.",
+      "bend_tip": "Pitch +2 semitones for pure Elderwood binding light, or pitch -6 semitones with drive for corrupted root distortion.",
       "recommended_preset": "crisp_ethereal_relic",
       "path": "assets/audio/Magical Light Aura Sound Effect.mp3",
       "filename": "Magical Light Aura Sound Effect.mp3",

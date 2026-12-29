@@ -108,6 +108,20 @@ class CorruptionManager:
         return "pure"
 
     @property
+    def corruption_stage(self) -> str:
+        """Working corruption stage per The Root Below progression table."""
+        v = self._value
+        if v <= 20:
+            return "Unmarked"
+        if v <= 40:
+            return "Touched"
+        if v <= 60:
+            return "Influenced"
+        if v <= 80:
+            return "Consumed"
+        return "Bound"
+
+    @property
     def vignette_alpha(self) -> int:
         """Screen overlay alpha (0–220) mapped linearly from corruption value."""
         return _lerp_vignette_alpha(self._value)

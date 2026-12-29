@@ -13,7 +13,7 @@ from v3x_zulfiqar_gideon.event_bus import GameEvent
 class Speaker(Enum):
     """Identifies the whisperer voice shown via CinematicNarrativeOverlay."""
     ANDRAS = auto()
-    MOON_KNIGHT = auto()
+    ANCIENT_BOOK = auto()
 
 
 

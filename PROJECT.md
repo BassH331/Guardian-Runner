@@ -27,7 +27,7 @@
 | # | Feature | Description | Milestone | Source |
 |---|---------|-------------|-----------|--------|
 | F1 | Add Missing Event IDs | Add `event_book_ponder`, `event_first_encounter`, and `event_forest_inquiry_1400m` to `game_data/scene_popups_config.json`. | M1 | Survey (Explorer 1 & 3) |
-| F2 | Fix Prologue Awakening Text | Update `event_prologue_awakening` title to `"The Awakening"` and text to prologue narrative rather than Fabricator's Enforcer. | M1 | Survey (Explorer 1 & 3) |
+| F2 | Fix Prologue Awakening Text | Update `event_prologue_awakening` title to `"The Awakening"` and text to prologue narrative rather than Zone 3 boss encounter text. | M1 | Survey (Explorer 1 & 3) |
 | F3 | Align Entity Trigger Distances | Correct Entity 10 (Sealed Book) distance from 650m to 1013m in `game_data/scene_popups_config.json` to match `game_data/level_1.json`. | M1 | Survey (Explorer 1 & 2) |
 | F4 | Correct Default Level Pointer | Update `game_data/.level_default.json` to point to valid existing level (`"game_data/level_1.json"`). | M1 | Survey (Explorer 1 & 3) |
 | F5 | Silenced Systems Preservation | Ensure `WhispererSystem.ENABLED = False`, boss combat taunts remain commented out, and `ObjectiveDisplay`/`ItemLoreSystem` remain inactive. | M1 | Survey (Explorer 1 & 3) |

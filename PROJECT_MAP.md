@@ -217,7 +217,7 @@ Made by `make_map.py`. Re-run it after big changes.
 - `storyline_config_manager.py`: Storyline Config Manager for Pixel-Runner.
 - `the_eye_manager.py`: the_eye_manager.py — Perception Data Engine & Unity-Style Story Tree Model for Pixel-Runner.
 - `wave_manager.py`: WaveManager — Data-driven enemy wave spawner and minion zone manager.
-- `whisperer_system.py`: WhispererSystem  -  Reactive bark dialogue for Andras and Moon Knight.
+- `whisperer_system.py`: WhispererSystem  -  Reactive bark dialogue for Andras and The Ancient Book.
 - `world_manager.py`: WorldManager — Unified system managing background environment, parallax scrolling,
 
 ### `src/game/ui`
@@ -312,7 +312,7 @@ Made by `make_map.py`. Re-run it after big changes.
 - `test_skeleton_teleport_defense.py`
 - `test_sound_bender_and_catalog.py`: Automated tests for the Guardian Runner Audio Emotion Catalog, Scene Mood Recipes,
 - `test_spritesheet.py`
-- `test_story_props_and_music_zones.py`: Verification tests for the "Cycle of Vessels" Storyline Overhaul,
+- `test_story_props_and_music_zones.py`: Verification tests for the "The Root Below" Storyline Overhaul,
 - `test_storyline_config_manager.py`: Unit tests for StorylineConfigManager data-driven plugin architecture.
 - `test_telemetry_boss_integration.py`: Unit test verifying boss telemetry tracking and log parsing integration.
 - `test_telemetry_opt_out.py`: Unit test for SEC-04 telemetry opt-out logic.
@@ -1092,7 +1092,7 @@ Made by `make_map.py`. Re-run it after big changes.
 
 ### `src/game/systems/whisperer_system.py`
 - Size: 223 lines
-- About: WhispererSystem  -  Reactive bark dialogue for Andras and Moon Knight.
+- About: WhispererSystem  -  Reactive bark dialogue for Andras and The Ancient Book.
 - Class `WhispererSystem`: __init__, _get_current_threshold, _on_entity_died, _on_damage_received, _on_relic_dropped, update, notify_boss_spawn, _request_watsonx_bark, _try_bark, _pick_speaker, _pick_bark, _fire
 - Uses: `src/game/entities/player.py`, `src/game/services/watsonx_dialogue_client.py`, `src/game/systems/corruption_manager.py`, `src/game/systems/custom_events.py`, `src/game/ui/cinematic_narrative_overlay.py`
 - Used by: `src/game/states/game_state.py`, `tests/test_game_state_popup_triggers.py`, `tests/test_m1_challenger_verification.py`, `tests/test_narrative_streamline.py`, `tests/test_story_props_and_music_zones.py`
@@ -1412,7 +1412,7 @@ Made by `make_map.py`. Re-run it after big changes.
 ### `tests/test_game_state_popup_triggers.py`
 - Size: 472 lines
 - About: tests/test_game_state_popup_triggers.py
-- Class `TestGameStatePopupTriggers`: test_gamestate_event_ids_exist_and_valid, test_prologue_awakening_content_not_fabricator, test_entity_trigger_distances_and_ids_match_level_1, test_default_level_pointer_references_existing_level, test_silenced_systems_remain_disabled, test_programmatic_gamestate_trigger_resolution_without_fallback, test_side_notification_headless_rendering_all_scenes
+- Class `TestGameStatePopupTriggers`: test_gamestate_event_ids_exist_and_valid, test_prologue_awakening_content_distinct, test_entity_trigger_distances_and_ids_match_level_1, test_default_level_pointer_references_existing_level, test_silenced_systems_remain_disabled, test_programmatic_gamestate_trigger_resolution_without_fallback, test_side_notification_headless_rendering_all_scenes
 - Functions: headless_pygame_env, popup_manager
 - Uses: `src/game/systems/notification_config_manager.py`, `src/game/systems/popup_scene_manager.py`, `src/game/systems/whisperer_system.py`, `src/game/ui/objective_display.py`, `src/game/ui/side_notification.py`
 
@@ -1654,7 +1654,7 @@ Made by `make_map.py`. Re-run it after big changes.
 
 ### `tests/test_story_props_and_music_zones.py`
 - Size: 225 lines
-- About: Verification tests for the "Cycle of Vessels" Storyline Overhaul,
+- About: Verification tests for the "The Root Below" Storyline Overhaul,
 - Functions: test_storyline_and_popups_have_no_placeholders, test_four_story_zones_props_and_events_coverage, test_environment_prop_story_triggers_and_aura_draw, test_dark_ronin_boss_spawning_and_encounter_compatibility, test_story_state_chapters_and_relic_reveal_state, test_master_audio_config_lock_and_zone_tracks
 - Uses: `src/game/audio/audio_lock.py`, `src/game/entities/boss_manager.py`, `src/game/entities/dark_ronin.py`, `src/game/states/relic_reveal_state.py`, `src/game/states/story_state.py`, `src/game/systems/environment_manager.py`, `src/game/systems/whisperer_system.py`
 

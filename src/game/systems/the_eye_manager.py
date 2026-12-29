@@ -331,38 +331,38 @@ class TheEyePerceptionManager:
             if ent.get("params", {}).get("is_magic_book") or ent.get("is_magic_book") or str(e_id) == "10":
                 entity_dict["magic_book"] = ent
 
-        # ── 1. Node 1: Distance 0m — The Shattered Border (Prologue)
-        gauntlet_relic = relics.get("shattered_gauntlet", {})
-        gauntlet_corrupt = gauntlet_relic.get("corruption_variants", {})
+        # ── 1. Node 1: Distance 0px — Elderwood's Edge (Prologue)
+        first_relic = relics.get("the_sight", {})
+        sight_corrupt = first_relic.get("corruption_variants", {})
         self._add_node(
             StoryNode(
                 node_id="node_00_prologue",
-                title="Awakening at the Border Stone",
+                title="Elderwood's Edge",
                 distance=0,
-                act="Act I: The Forest Verge",
+                act="Act I: Elderwood Outskirts",
                 entity_type="RELIC",
-                character_name="Fallen Runner & Andras",
+                character_name="Dain & Andras",
                 sprite_path="assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon1.png",
-                summary="The mortal warrior awakens on the bloodied verge. The shattered gauntlet seals the demonic pact.",
+                summary="Dain enters Elderwood searching for his missing adoptive father, carrying an ordinary scythe.",
                 conversations={
-                    "primary": gauntlet_relic.get(
+                    "primary": first_relic.get(
                         "memory_text",
-                        "You fell on the battlefield. Your armor crushed. You were supposed to die here. Then, a voice offered you a second chance.",
+                        "Through fractured amber and dark root-glass, hidden paths sharpen into focus beneath the trees.",
                     ),
-                    "lore": gauntlet_relic.get(
+                    "lore": first_relic.get(
                         "lore",
-                        "A gauntlet crushed into pieces — the last thing you wore before death took you. Andras found you here, broken and forgotten.",
+                        "Forged by the ancient civilisation as one of five seals beneath Elderwood.",
                     ),
-                    "combat_taunts": gauntlet_relic.get("combat_taunts", [
-                        "Take my flame, warrior! Your death was meaningless; your vengeance will be eternal!",
+                    "combat_taunts": first_relic.get("combat_taunts", [
+                        "Open your eyes, Dain. Look past the leaves to what your father hid.",
                     ]),
-                    "death_line": gauntlet_relic.get("death_line", ""),
-                    "corruption_low": gauntlet_corrupt.get("low", "A faint heartbeat remains beneath the cold plate armor."),
-                    "corruption_mid": gauntlet_corrupt.get("mid", "The veins in your right arm blacken with demonic essence."),
-                    "corruption_high": gauntlet_corrupt.get("high", "The gauntlet fuses directly into your flesh."),
+                    "death_line": first_relic.get("death_line", ""),
+                    "corruption_low": sight_corrupt.get("low", "A sharp clarity settles behind your eyes; shadows along the roots separate cleanly."),
+                    "corruption_mid": sight_corrupt.get("mid", "Hidden trails glow faintly before you step, though every contour pulses like an open vein."),
+                    "corruption_high": sight_corrupt.get("high", "The prism warms against your ribs as Andras's prison draws closer."),
                 },
                 source_file="storyline",
-                source_key="relics.shattered_gauntlet",
+                source_key="relics.the_sight",
             )
         )
 
@@ -393,8 +393,8 @@ class TheEyePerceptionManager:
                     "corruption_mid": grim_corrupt.get("mid", "The ink flows thicker as you harvest the slain."),
                     "corruption_high": grim_corrupt.get("high", "We are bound together in the black ash of discord."),
                     "relic_branch": grim_dial.get("relic_branch", {
-                        "relic_id": "tainted_sigil",
-                        "text": "The sigil on your wrist pulses in harmony with my scripture.",
+                        "relic_id": "the_sight",
+                        "text": "The Ancient Book's margin aligns with the mark beneath your palm.",
                     }),
                 },
                 source_file="level_1",
@@ -460,8 +460,8 @@ class TheEyePerceptionManager:
                     "relic_branch": scribe_saved.get(
                         "relic_branch",
                         {
-                            "relic_id": "hollowed_ledger_page",
-                            "text": "You found a page. One of many. Did you read the names?",
+                            "relic_id": "the_veil",
+                            "text": "Hidden threads of The Veil wait inside the buried settlement ahead.",
                         },
                     ),
                 },
@@ -487,7 +487,7 @@ class TheEyePerceptionManager:
                         "primary",
                         "A flower grows from a crack in the earth ahead — black petals, silver centre. It turns toward you as you pass.",
                     ),
-                    "corruption_low": bloom_saved.get("corruption_low", "The silver centre glows faintly with Candora's residual grace."),
+                    "corruption_low": bloom_saved.get("corruption_low", "Clean sapless shoots still push upward beside the blackened bark."),
                     "corruption_mid": bloom_saved.get("corruption_mid", "The petals whisper as you sprint past."),
                     "corruption_high": bloom_saved.get("corruption_high", "The flower turns to ash in your wake, consumed by your void aura."),
                 },
@@ -531,41 +531,41 @@ class TheEyePerceptionManager:
             )
         )
 
-        # ── 7. Node 7: Distance 4,000m — Candora's Silver Beacon
-        cand_saved = narrative_nodes.get("node_06_candora_messenger", {})
+        # ── 7. Node 7: Distance 4,000px — Grove Echo
+        grove_saved = narrative_nodes.get("node_06_grove_echo", {})
         self._add_node(
             StoryNode(
-                node_id="node_06_candora_messenger",
-                title="Candora's Silver Beacon",
+                node_id="node_06_grove_echo",
+                title="Grove Echo",
                 distance=4000,
-                act="Act II: Whispering Woods",
+                act="Act II: The Ancient Guardians",
                 entity_type="NPC",
-                character_name=cand_saved.get("title", "Candora's Messenger"),
+                character_name=grove_saved.get("title", "Elderwood Spirit"),
                 sprite_path="assets/graphics/Wizard_NPC",
-                summary="An emissary of the Moon Knight warning the player against yielding to the demon's pact.",
+                summary="A forest spirit revealing that Elderwood is not inherently evil, and guardians act to hold the prison shut.",
                 conversations={
-                    "primary": cand_saved.get(
+                    "primary": grove_saved.get(
                         "primary",
-                        "Candora sent me to find the runner before he is lost. I may be too late. I am rarely early.",
+                        "Animals fled this ridge days ago. An old man passed through bearing this same scythe-cut — searching for how to shore up the root.",
                     ),
-                    "combat_taunts": cand_saved.get("combat_taunts", [
-                        "Hold onto your honor, warrior!",
-                        "Every time you summon his flame, your soul fades.",
+                    "combat_taunts": grove_saved.get("combat_taunts", [
+                        "Do not confuse the forest's pain with malice!",
+                        "The Guardians fear what your blood can unlock!",
                     ]),
-                    "death_line": cand_saved.get("death_line", "The light dims... but Candora never forgets..."),
-                    "corruption_low": cand_saved.get("corruption_low", "She still sees you. The light does not abandon the willing."),
-                    "corruption_mid": cand_saved.get("corruption_mid", "She grieves for what you are becoming. But she has not looked away."),
-                    "corruption_high": cand_saved.get("corruption_high", "I cannot reach you now. The void is too thick. But Candora... she still tries."),
-                    "relic_branch": cand_saved.get(
+                    "death_line": grove_saved.get("death_line", "Remember... not all here serve him..."),
+                    "corruption_low": grove_saved.get("corruption_low", "The woods remember gentle hands. Hurry deeper, before the sap reaches the settlement."),
+                    "corruption_mid": grove_saved.get("corruption_mid", "Guardians are waking along the stones ahead. They cannot tell whether you bring repair or ruin."),
+                    "corruption_high": grove_saved.get("corruption_high", "Even woodland spirits scatter when Andras's influence gathers in your wake."),
+                    "relic_branch": grove_saved.get(
                         "relic_branch",
                         {
-                            "relic_id": "candoras_tear",
-                            "text": "You carry her tear. She wept for you specifically. Do you understand what that means?",
+                            "relic_id": "the_heart",
+                            "text": "The Heart of the binding beats within the settlement's ruined hearth.",
                         },
                     ),
                 },
                 source_file="storyline",
-                source_key="narrative_nodes.node_06_candora_messenger",
+                source_key="narrative_nodes.node_06_grove_echo",
             )
         )
 
@@ -623,8 +623,8 @@ class TheEyePerceptionManager:
                     "relic_branch": ronin_saved.get(
                         "relic_branch",
                         {
-                            "relic_id": "amalgam_core",
-                            "text": "You found the core. Then you know what Andras intended both of us to become. Run. Or don't. It may not matter now.",
+                            "relic_id": "the_crown",
+                            "text": "The Hollowed Warden holds The Crown just before the Great Tree's chamber.",
                         },
                     ),
                 },
@@ -714,8 +714,8 @@ class TheEyePerceptionManager:
                         "The dark flame cuts deep. Look inside: do you still remember who you were before you accepted my power, or just the blood?",
                     ),
                     "combat_taunts": moon_params.get("combat_taunts", [
-                        "Steel yourself, runner. Truth is sharper than blades.",
-                        "Candora's light judges all who step across this grove.",
+                        "Steel yourself, descendant. The binding's truth cuts sharper than blades.",
+                        "Every guardian here watches to keep the root beneath Elderwood unbroken.",
                     ]),
                     "death_line": moon_params.get("death_line", "The grove falls dark... may mercy find you..."),
                     "corruption_low": moon_corrupt.get("low", "Your heart still beats in human cadence. Hold onto it."),
@@ -849,17 +849,17 @@ class TheEyePerceptionManager:
             )
         )
 
-        # ── 16. Node 16: Distance 34,500m — The Fabricator's Citadel (Final Boss: Dark Ronin)
+        # ── 16. Node 16: Distance 34,500px — Chamber Beneath the Great Tree (Final Boss: Dark Ronin)
         ronin_boss_dial = boss_dialogue.get("DarkRonin", {})
         ronin_boss_corrupt = ronin_boss_dial.get("corruption_variants", {})
         self._add_node(
             StoryNode(
                 node_id="node_15_dark_ronin",
-                title="The Fabricator's Citadel",
+                title="Chamber Beneath the Great Tree",
                 distance=34500,
-                act="Act IV: The Crimson Crucible",
+                act="Act IV: Beneath the Great Tree",
                 entity_type="BOSS",
-                character_name="Dark Ronin",
+                character_name="The Hollowed Warden",
                 sprite_path="assets/graphics/Ronin/spr_RoninIdle_strip8_frames",
                 summary="The ultimate corrupted paragon and previous runner. The final obstacle before the demonic throne.",
                 conversations={

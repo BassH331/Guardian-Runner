@@ -563,13 +563,13 @@ class GameState(PlayingState):
         self.player_ui.souls_collected = self.total_souls
         self.player_ui._soul_last_total = self.player_ui.current_soul_total
 
-        # Restore corruption & relics (including Demon Time unlock if The Eye was collected)
+        # Restore corruption & relics (including Demon Time unlock if The Sight was collected)
         if hasattr(self, "corruption_manager") and self.corruption_manager is not None:
             self.corruption_manager._value = max(0.0, min(100.0, float(getattr(slot, "corruption", 0.0))))
         saved_relics = list(getattr(slot, "relics_collected", []))
         if saved_relics and hasattr(self, "relic_manager") and self.relic_manager is not None:
             self.relic_manager._collected = list(saved_relics)
-            if "the_eye" in saved_relics and hasattr(self, "demon_time_system"):
+            if ("the_sight" in saved_relics or "the_eye" in saved_relics) and hasattr(self, "demon_time_system"):
                 self.demon_time_system.unlock()
 
         self._health_relic_charges = int(getattr(slot, "health_relic_charges", 3))
@@ -584,24 +584,22 @@ class GameState(PlayingState):
         )
     
     def _setup_triggers(self) -> None:
-        """Configure concise narrative triggers tied to Andras's Harvester Pact."""
-        # First kill trigger reveals Andras's true motive (10,000 soul tithe to shatter his Rift prison)
+        """Configure concise narrative triggers tied to Elderwood and Andras's influence."""
+        # First kill trigger notes spreading corruption and points toward the Ancient Book
         try:
             self.trigger_manager.add_trigger(
-                text="Every bone your scythe shatters feeds the 10,000-soul tithe. "
-                     "Carve through your fallen captains, Harvester - only a Star-Fire "
-                     "oath can break the seal on my cage beneath the Great Tree.",
-                title="Andras, Marquis of Discord",
+                text="Black sap clings to these trails while the animals flee deeper inward. "
+                     "Read the Ancient Book ahead — ordinary steel alone will not guide you to your father.",
+                title="Andras",
                 trigger_type="flag",
                 flag_name="first_kill",
                 icon_path="assets/graphics/magic_book_single/magic_book.png",
             )
         except TypeError:
             self.trigger_manager.add_trigger(
-                text="Every bone your scythe shatters feeds the 10,000-soul tithe. "
-                     "Carve through your fallen captains, Harvester - only a Star-Fire "
-                     "oath can break the seal on my cage beneath the Great Tree.",
-                title="Andras, Marquis of Discord",
+                text="Black sap clings to these trails while the animals flee deeper inward. "
+                     "Read the Ancient Book ahead — ordinary steel alone will not guide you to your father.",
+                title="Andras",
                 trigger_type="flag",
                 flag_name="first_kill",
             )
@@ -793,7 +791,7 @@ class GameState(PlayingState):
         # Wire up boss's in-game taunts directly to SideNotification & The Eye Live Bridge
         boss.taunt_callback = lambda text, t=title: self._dispatch_in_combat_taunt(text, t)
 
-        # Switch to high-stakes Boss Combat Music (or Final Boss Music for Commander Kaelen / DarkRonin)
+        # Switch to high-stakes Boss Combat Music (or Final Boss Music for The Hollowed Warden / DarkRonin)
         class_name = type(boss).__name__
         stripped_title = title.removeprefix("The ").strip()
         _enc_key = (
@@ -810,7 +808,7 @@ class GameState(PlayingState):
             self._current_bg_music_track = boss_track
             self.audio_manager.play_music(boss_track, loop=True)
 
-        # Notify whisperer system so Andras / Moon Knight can react
+        # Notify whisperer system so Andras / The Ancient Book can react
         self.whisperer_system.notify_boss_spawn(_enc_key)
 
         # Begin boss encounter sequence — pre-fight dialogue, corruption scaling, and AI freeze
@@ -937,10 +935,10 @@ class GameState(PlayingState):
             pass
 
     def _on_soul_quota_reached(self) -> None:
-        """Triggered when the soul harvest counter reaches 10,000.
+        """Triggered when the mid-run threshold is reached.
 
-        Mid-run narrative reveal of Andras's betrayal — amplifies urgency without
-        terminating music or blocking the 36,000px climax against Commander Kaelen.
+        Reveals the truth about Elderwood's guardians without stopping gameplay
+        before the final confrontation beneath the Great Tree.
         """
         self._soul_quota_reached = True
 
@@ -1036,9 +1034,9 @@ class GameState(PlayingState):
         if curr_zone != last_zone:
             self._active_story_zone = curr_zone
             zone_banners = {
-                1: ("ACT II: THE HOLLOWED GRAVES", "Look for the cairns of your fallen company."),
-                2: ("ACT III: CANDORA'S MOON-SHRINES", "Silver light lingers among the ruined altars."),
-                3: ("ACT IV: THE BLEEDING THRESHOLD", "Commander Kaelen awaits beneath the Great Tree."),
+                1: ("ACT II: THE ANCIENT GUARDIANS", "Wardens wake among mossy stones to bar your bloodline."),
+                2: ("ACT III: THE BURIED SETTLEMENT", "Ruins of the ancient civilisation stir beneath creeping roots."),
+                3: ("ACT IV: BENEATH THE GREAT TREE", "The final chamber and Andras's prison await ahead."),
             }
             if curr_zone in zone_banners:
                 banner_title, _ = zone_banners[curr_zone]
@@ -1599,7 +1597,7 @@ class GameState(PlayingState):
                         "avatar_sprite": _sprite_path,
                         "option_1_label": "[SPACE] Continue",
                     },
-                    self._on_vanes_death_complete,
+                    self._on_first_boss_death_complete,
                 )
             else:
                 self.boss_encounter_manager.on_boss_died(_death_key)
@@ -1929,26 +1927,26 @@ class GameState(PlayingState):
             enemy_dt = dt * (self.demon_time_system.get_enemy_time_scale() if hasattr(self, "demon_time_system") else 1.0)
             self.obstacle_group.update(enemy_dt, effective_scroll)
 
-        # Demon Time System & The EYE companion update
+        # Demon Time System & The Sight update
         if hasattr(self, "demon_time_system"):
             if not self.demon_time_system.is_unlocked and hasattr(self, "relic_manager"):
-                if self.relic_manager.is_collected("the_eye"):
+                if self.relic_manager.is_collected("the_sight") or self.relic_manager.is_collected("the_eye"):
                     self.demon_time_system.unlock()
                     if hasattr(self, "side_notification") and self.side_notification:
                         dt_popup = self.popup_scene_manager.get_popup("event_demon_time_unlocked") if hasattr(self, "popup_scene_manager") else None
                         if dt_popup:
                             if dt_popup.get("enabled", True):
                                 self.side_notification.show(
-                                    dt_popup.get("text", "The watching eye awakens in your soul. Press [V] to initiate Demon Time."),
-                                    dt_popup.get("title", "ANCIENT WEAPON: THE EYE OF ANDRAS"),
-                                    icon=dt_popup.get("icon", "assets/graphics/ui/relic_icon.png"),
+                                    dt_popup.get("text", "Press [V] to pierce the veil of time and reveal hidden paths across Elderwood."),
+                                    dt_popup.get("title", "THE SIGHT AWAKENS"),
+                                    icon=dt_popup.get("icon", "assets/graphics/eye monster single frame.png"),
                                     hold=dt_popup.get("hold", 7.5),
                                     theme=dt_popup.get("theme", "arcane_void"),
                                 )
                         else:
                             self.side_notification.show(
-                                "The watching eye awakens in your soul. Press [V] to initiate Demon Time.",
-                                "ANCIENT WEAPON: THE EYE OF ANDRAS",
+                                "Press [V] to pierce the veil of time and reveal hidden paths across Elderwood.",
+                                "THE SIGHT AWAKENS",
                             )
 
             p_face_right = not getattr(player_sprite, "facing_left", False) if player_sprite else True
@@ -2050,26 +2048,28 @@ class GameState(PlayingState):
                         book_ritual_event = {
                             "is_book_ritual": True,
                             "book_image_path": "assets/graphics/Magic Books interface/book interface7.png",
-                            "speaker_name": "ANCIENT GRIMOIRE [SEAL OF ANDRAS]",
-                            "runic_text": "— DAD'S MARKING —",
-                            "dialogue_text": "This carving... this book marking... it's the same one Dad gave me when I was learning these skills. Is there something I don't know about my past? About our past?",
-                            "option_1_label": "[SPACE] Read On",
+                            "speaker_name": "THE ANCIENT BOOK",
+                            "runic_text": "— THE CUSTODIAN SEAL —",
+                            "dialogue_text": (
+                                "Leather older than memory warms against your palm. Inside, a worn wood-carving matches "
+                                "the survival sign your adoptive father taught you — pressed beside a binding circle."
+                            ),
+                            "option_1_label": "[SPACE] Turn the Page",
                             "option_1_buff": {"book_ritual_complete": True},
                             "duration": 0.0,
                         }
 
                         def _on_ritual_complete(buff_data):
-                            # Transition directly to Andras' canonical introduction in the void
+                            # Transition directly to Andras's calm contact through the Ancient Book
                             pact_event = {
-                                "speaker_name": "Andras, Marquis of Discord",
+                                "speaker_name": "Andras",
                                 "avatar_sprite": "assets/Agis",
                                 "dialogue_text": (
-                                    "Your father's mark. He carved it into you before he knew what it would summon. "
-                                    "The darkness you feel rising in your chest — that is not fear. That is recognition. "
-                                    "I have waited longer than your bloodline remembers for a vessel this willing. "
-                                    "Keep the book. We will finish what your father started."
+                                    "Peace, Dain. I felt your bloodline step off the settlement road. "
+                                    "Your adoptive father came hunting a way to mend the weakening root before he vanished. "
+                                    "Carry these pages deeper into Elderwood — let me help you survive long enough to reach him."
                                 ),
-                                "option_1_label": "[SPACE] Continue",
+                                "option_1_label": "[SPACE] Keep Reading",
                                 "option_1_buff": {"close_overlay_only": True, "clear_magic_void": True, "book_ponder": True}
                             }
                             self.cinematic_narrative_overlay.activate(pact_event, self._on_pact_choice)
@@ -2418,44 +2418,35 @@ class GameState(PlayingState):
                 )
         # ─────────────────────────────────────────────────────────────────
 
-    def _on_vanes_death_complete(self, buff_data: dict) -> None:
-        """Chain: after Corporal Vane's death bark is dismissed, Andras offers the Eye."""
+    def _on_first_boss_death_complete(self, buff_data: dict) -> None:
+        """After Boss 1 falls, Andras calmly offers The Sight to trace hidden paths."""
         self.in_magic_void = True
         andras_event = {
-            "speaker_name": "Andras, Marquis of Discord",
+            "speaker_name": "Andras",
             "avatar_sprite": "assets/Agis",
             "dialogue_text": (
-                "First stage complete. You move to the next. "
-                "Here — take this Eye. Your father dreamt of obtaining it, "
-                "but he was never worthy. You are. "
-                "It will show you what lies beyond the veil. "
-                "The road ahead grows darker, little vessel. "
-                "You will need the power of your ancestors' dark past. "
-                "I am grooming you. My pet. "
-                "You will break the seal for me. "
-                "Your mother died screaming because she resisted me. "
-                "Your father broke before he could finish. "
-                "You will not fail where they did."
+                "An ordinary scythe carried you further than most, Dain. "
+                "Yet deeper in Elderwood wait things no farm blade will stop — including guardians who distrust your blood. "
+                "Take The Sight before your father's trail disappears."
             ),
-            "option_1_label": "Take the Eye",
-            "option_1_buff": {"accept_eye": True},
-            "option_2_label": "Refuse",
-            "option_2_buff": {"refuse_eye": True},
+            "option_1_label": "[1] Accept The Sight",
+            "option_1_buff": {"accept_sight": True},
+            "option_2_label": "[2] Refuse His Aid",
+            "option_2_buff": {"refuse_sight": True},
         }
-        self.cinematic_narrative_overlay.activate(andras_event, self._on_eye_choice_made)
+        self.cinematic_narrative_overlay.activate(andras_event, self._on_sight_choice_made)
 
-    def _on_eye_choice_made(self, buff_data: dict) -> None:
-        """Handle the player's choice on Andras's Eye offer."""
-        if buff_data.get("accept_eye"):
-            self._show_eye_binding_ritual()
+    def _on_sight_choice_made(self, buff_data: dict) -> None:
+        """Handle the player's response to Andras's offer of The Sight."""
+        if buff_data.get("accept_sight") or buff_data.get("accept_eye"):
+            self._show_sight_binding_ritual()
         else:
             self.in_magic_void = True
             refuse_event = {
-                "speaker_name": "THE GUARDIAN",
+                "speaker_name": "DAIN",
                 "dialogue_text": (
-                    "I won't fall for your tricks, Andras. "
-                    "I would rather die with honour than be your pet. "
-                    "I will find the truth on my own."
+                    "I don't need borrowed strength to find my father. "
+                    "Whatever rests beneath Elderwood can stay buried."
                 ),
                 "option_1_label": "[SPACE] Continue",
                 "option_1_buff": {"refuse_complete": True},
@@ -2466,30 +2457,27 @@ class GameState(PlayingState):
         """After the player's refusal cutscene, clear the void and resume gameplay."""
         self.in_magic_void = False
 
-    def _show_eye_binding_ritual(self) -> None:
-        """Book opens, incantation binds the Eye to the player, corruption rises."""
-        self.corruption_manager.add(15.0)
+    def _show_sight_binding_ritual(self) -> None:
+        """Book opens to reveal how The Sight strengthens perception and deepens connection."""
+        self.corruption_manager.add(10.0)
         ritual_event = {
             "is_book_ritual": True,
             "book_image_path": "assets/graphics/Magic Books interface/book interface7.png",
-            "speaker_name": "THE GRIMOIRE OPENS",
-            "runic_text": "— THE EYE BINDING —",
+            "speaker_name": "THE ANCIENT BOOK",
+            "runic_text": "— THE SIGHT —",
             "dialogue_text": (
-                "Open the page. "
-                "Let the Eye see through you. "
-                "The incantation binds it to your blood. "
-                "You will feel the weight — your ancestors' darkness, now yours. "
-                "It makes the path ahead survivable. "
-                "And heavier."
+                "Press [V] when danger closes in. "
+                "Hidden trails and fractures in time now sharpen before you — "
+                "binding your breath one step closer to the Great Tree."
             ),
-            "option_1_label": "[SPACE] Complete Binding",
+            "option_1_label": "[SPACE] Continue",
             "option_1_buff": {"binding_complete": True},
             "duration": 5.0,
         }
         self.cinematic_narrative_overlay.activate(ritual_event, self._on_binding_complete)
 
     def _on_binding_complete(self, buff_data: dict) -> None:
-        """After the Eye binding ritual, clear the void and resume gameplay."""
+        """After the binding ritual, clear the void and resume gameplay."""
         self.in_magic_void = False
 
     def _check_game_over(self) -> None:
@@ -2507,12 +2495,12 @@ class GameState(PlayingState):
             self._demonic_pact_offered = True
             
             pact_event = {
-                "speaker_name": "Andras, Marquis of Discord",
+                "speaker_name": "Andras",
                 "avatar_sprite": "assets/Agis",
-                "dialogue_text": "Your strength fails you, warrior. But I can offer you power... if you accept my vessel.",
-                "option_1_label": "[1] Embrace the Darkness",
+                "dialogue_text": "Ordinary grit brought you this far, Dain, yet it will not carry you to your father alone. Take what the binding offers.",
+                "option_1_label": "[1] Accept the Power",
                 "option_1_buff": {"trigger_transformation": True},
-                "option_2_label": "[2] Die with Honor",
+                "option_2_label": "[2] Refuse and Fall",
                 "option_2_buff": {"kill_player": True}
             }
             

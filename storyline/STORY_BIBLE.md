@@ -1,167 +1,456 @@
-# Story Bible — Guardian Runner: The Unpaid Debt
+# GUARDIAN RUNNER
+## Story Bible — The Root Below
 
-> **The 3-Second Hook:**  
-> *"Her hand slipped. You let her fall. Death didn't take her soul—a debt collector did. Borrow his dark power to climb down and tear her back. But every time you transform, you burn away the man she loved."*
+### 1. Game Overview
 
----
+**Genre:** Dark fantasy, psychological action-adventure  
+**Main character:** Dain  
+**Primary antagonist:** Andras  
+**Main setting:** Elderwood Forest  
+**Central theme:** The difference between having power and being controlled by it.
 
-## 1. The Core Game Loop & Ludonarrative Hook
+**The story in one sentence:**
 
-In **Guardian Runner**, story and gameplay are the exact same machine:
-
-```
-[Guilt of Failure] ──> [Take the Curse] ──> [Unstoppable Power (High Speed/Slashes)]
-                                │
-                                └──> [Cost: Humanity Drains / Memories Fade]
-                                          │
-                   ┌──────────────────────┴──────────────────────┐
-                   ▼                                             ▼
-           Ending A: PURIFIED                            Ending B: ASCENSION
-   (Pay the debt, lose the power,                (Keep the godhood, free her soul,
-    wake human by her side)                       become the next nightmare in the woods)
-```
-
-- **Speed is Survival:** You run because if you stop, the debt collects immediately.
-- **Power is Poison (Ludonarrative Tradeoff):** Transforming into the Shadow Demon lets you vaporize obstacles, but burns away your humanity:
-  - **Mechanical Risk/Reward:** High corruption grants **+50% dash distance & attack damage**, but narrows your field of vision with a encroaching shadow vignette and makes character control response slightly wild/unstable.
+A young man enters a corrupted forest to find his missing adoptive father, only to discover that his bloodline holds the key to an ancient prison and that something beneath the forest wants him to set it free.
 
 ---
 
-## 2. The Premise & The Accident
+### 2. The Story
 
-### The Cast at the Center
-- **The Protagonist: Kaelen.** A guardian knight whose pride was his unbreakable sword and his promise to keep his sister safe.
-- **The Lost One: Elysia.** Kaelen's younger sister. An herbalist whose laughter kept him grounded in a brutal world.
-- **The Accident (The Whispering Chasm):** While escorting Elysia across an ancient stone bridge, a sudden earth tremor split the arches. Kaelen lunged, catching her fingertips. His gauntlet slipped on the wet stone. She fell into the mist.
-- **The Divine Blindspot:** The gods of the Accord divided death into tidy departments—sickness, murder, old age. But a death caused by an *honest rescue attempt that failed* was never claimed by any god. That loophole opened the vault for **Voragis**.
+Long ago, an ancient civilisation discovered a powerful entity known as Andras beneath a great tree in the heart of Elderwood.
 
----
+The people sought his power to overcome their enemies and protect their civilisation. Andras granted them abilities beyond their understanding, but his gifts came with a price. The more they relied on him, the more control he gained over them.
 
-## 3. The Cosmology & The Debt Economy
+Eventually, the people realised that they were becoming dependent on the very being they had trusted.
 
-### Voragis — The Broker of Unfinished Grief
-Voragis is not a cackling demon; he is an impeccably polite cosmic loanshark. He governs unpaid debts, broken vows, and lingering regret.
-- He offers Kaelen a fragment of his own primordial shadow—an advance on power.
-- **His Profit:** Whether Kaelen wins or loses, Voragis wins. If Kaelen dies, Voragis claims his soul. If Kaelen succeeds and pays him back, Voragis takes the collected interest (thousands of harvested souls). If Kaelen succumbs, Voragis gains a terrifying new general.
+They rebelled and imprisoned Andras beneath the Great Tree.
 
-### The Dual Whisperers: The Angel and Devil Dynamic
-Kaelen's journey is a continuous tug-of-war between two active agents of opposing deities:
+Those responsible for creating the prison became its custodians. Their descendants inherited the responsibility of protecting the binding and ensuring Andras would never escape.
 
-* 👿 **The Evil Eye (Voragis's Voice — The Devil on the Left Shoulder):**
-  * Associated with **Voragis's Inkwell**.
-  * Represents **Darkness & Temptation**. The Eye constantly whispers to Kaelen mid-run: *"Slash deeper! Unleash the demon power! Her soul is slipping!"*
-  * Goal: Push Kaelen to abuse the shadow transform so his humanity burns away completely.
+Generations passed. The truth faded into history.
 
-* 🌙 **The Moon Knight / Moonstone Keeper (Candora's Voice — The Angel on the Right Shoulder):**
-  * Associated with **Candora's Tear**.
-  * Represents **Light & Devotion**. The Moon Knight leaves quiet purity shrines and whispers warnings: *"Hold onto her name! Don't let the shadow take your eyes! Every transform burns a memory."*
-  * Goal: Keep Kaelen grounded so he can break Voragis's contract without losing his soul.
+But the prison began to weaken.
+
+Andras started influencing the forest again. Creatures became corrupted, the trees began to bleed black sap, and the animals fled from the forest's deepest regions.
+
+Now, a man named Dain is about to become part of a history he never knew existed.
 
 ---
 
-### Husks vs. Enforcers: The Villain Hierarchy
-- **The Skeletons, Bats, and Blood Zombies:** Discarded husks of previous failed debtors.
-- **Green Monster (Act I Entry):** Wild forest terror blocking the path into the deep woods.
-- **The Gatekeeper (Act I Exit / Act II Entry):** Voragis's prototype experiment—a grotesque mixture of debtor souls and shadow power.
-- **The Necromancer (Act II Midpoint):** Voragis's soul-harvesting commander. Positioned between Green Monster and The Wizard, the Necromancer re-animates failed debtors to harvest their residual energy for Voragis's ledger.
-- **The Fire Wizard (Act III Entrance):** Chief Herald of Voragis—the legal enforcer calculating Kaelen's debt bill.
-- **Dark Ronin (Act III Climax):** Voragis's promoted senior sovereign—a former runner who surrendered his humanity completely.
+### 3. Dain
+
+Dain is the protagonist.
+
+His biological parents died when he was young. They belonged to the bloodline responsible for imprisoning Andras.
+
+One parent believed Dain should carry on the family's responsibility and took him into the forest. The other followed, believing that Dain deserved a life beyond a burden he had never chosen.
+
+Both parents eventually died while Dain was still young.
+
+A man who knew his biological parents and understood their history took Dain in and raised him as his own son.
+
+Dain always knew he was adopted. He grew up with a father who loved and raised him, but he never knew the truth about his ancestry.
+
+His adoptive father deliberately kept that history from him because he wanted Dain to have a normal childhood.
+
+**Personality**
+
+- Independent and determined.
+- Protective of the people he cares about.
+- Practical and capable of making difficult decisions.
+- Not naturally heroic or destined to save the world.
+- Willing to take risks when someone he loves is in danger.
+
+**Combat abilities**
+
+Dain's fighting abilities come from his upbringing.
+
+His adoptive father taught him practical survival skills, self-defence and how to handle weapons and tools. He learned to recognise danger, track movement and defend himself in the forest.
+
+He was not trained to fight demons or fulfil a prophecy. These were ordinary survival skills.
+
+**The Scythe**
+
+Dain begins the game with a scythe.
+
+It is an ordinary tool adapted for combat, not an ancient artefact or a supernatural weapon. Dain knows how to use it because of his upbringing.
+
+As the game progresses, his combat abilities develop through experience and the supernatural powers granted by the relics.
 
 ---
 
-## 4. The 5-Boss Journey & Act Pacing Structure
+### 4. The Adoptive Father
 
-```mermaid
-graph LR
-    A["ACT I: Green Monster<br/>(Forest Entry)"] --> B["ACT I Exit: The Gatekeeper<br/>(Prototype Experiment)"]
-    B --> C["ACT II: The Necromancer<br/>(Soul Harvesting Commander)"]
-    C --> D["ACT III: The Fire Wizard<br/>(Chief Herald of Debt)"]
-    D --> E["ACT III Climax: Dark Ronin<br/>(The Sovereign Shadow)"]
-```
+Dain's adoptive father is the person who raised him.
 
-### Act I: The Wreckage & The Deep Forest
-- **Setting:** Dark, mossy woods lit by ghostly fireflies and crumbling stone ruins.
-- **Inciting Incident:** Kaelen meets **The Ledger** at the cliff edge. The pact is sealed.
-- **Boss Encounter 1:** **Green Monster** (Vanguard of the deep woods).
-- **Boss Encounter 2:** **The Gatekeeper** (Voragis's prototype experiment guarding the ascent).
+He knew Dain's biological parents and understood the history of the bloodline. He also knew that Andras was imprisoned beneath Elderwood.
 
-### Act II: The Weeping Canopy & The Sanctuary
-- **Setting:** Dilapidated shrines choked by glowing flora; roots clutching forgotten statues of Candora.
-- **The Dual Whisperer Tension:** The **Evil Eye** urges Kaelen to transform constantly, while **The Moon Knight** provides light sanctuaries.
-- **Boss Encounter 3:** **The Necromancer** (Commander of the forest undead, harvesting residual soul interest for Voragis).
+He chose not to tell Dain because he wanted to protect him from a responsibility that had already destroyed his biological family.
 
-### Act III: The Scales of Voragis & The Climax
-- **Setting:** Crystalline void floating over an abyss of glowing chains.
-- **Boss Encounter 4:** **The Fire Wizard** (Herald of Voragis enforcing the contract bill).
-- **Final Boss (Boss Encounter 5):** **Dark Ronin** (The ultimate shadow sovereign).
-- **The Final Choice:** Elysia’s stasis cocoon hangs between Voragis's golden scales and Candora's silver altar.
+He taught Dain practical skills because they were useful for surviving in and around the forest.
+
+**Role in the story**
+
+At the beginning of the game, Dain discovers that his adoptive father is missing.
+
+His disappearance gives Dain a personal reason to enter Elderwood.
+
+As Dain searches for him, he gradually discovers that his father's past is connected to the forest, the bloodline and the prison beneath the Great Tree.
+
+The exact circumstances of his disappearance and his eventual fate remain to be established.
 
 ---
 
-## 5. The Two Endings
+### 5. Andras
 
-Neither choice is simple. Both demand a real sacrifice.
+Andras is an ancient supernatural entity imprisoned beneath Elderwood.
 
-### Ending A: The Human Price (Purified)
-> **The Choice:** Kaelen tears the shadow fragment from his own chest and hurls it back onto the scales, forfeiting all godlike powers forever.
->
-> **The Outcome:** The dark forest dissolves into morning sunlight. Kaelen falls to his knees, battered, mortal, and exhausted. Across the mossy bridge, Elysia breathes again and opens her eyes. She runs to him. He cannot jump across chasms anymore; he cannot shatter boulders with a thought. But his hands are his own, and when she embraces him, he remembers her name.
+He is intelligent, patient, calm and persuasive. He does not behave like a mindless monster. He understands people and knows how to exploit their desires.
 
-### Ending B: The Sovereign Harvest (Ascension)
-> **The Choice:** Kaelen embraces the void entirely, letting the demon fragment consume his mortal heart to shatter Voragis's contract by sheer force.
->
-> **The Outcome:** Elysia is freed, safe from death forever. But as she opens her eyes and looks up, she does not see her brother. She sees a towering, horned sovereign enveloped in midnight flames. She recoils in terror. Kaelen takes his place upon the obsidian throne, watching over the woods—the new eternal broker of the lost.
+**His philosophy**
 
----
+Andras believes that power establishes ownership.
 
-## 6. Fragmented Storytelling & In-Game Delivery
+To him:
+- The powerful should control what they can.
+- Weakness invites others to take control.
+- Freedom without power is an illusion.
+- Those who cannot protect themselves will always be controlled by someone stronger.
 
-Story is discovered through plain-spoken memory flashbacks when touching relics, while mid-run dialogue barks act as the Angel vs. Devil whisperers.
+**His history**
 
-### Cryptic & Dynamic Micro-Barks (Angel vs. Devil)
+The ancient civilisation originally sought his power willingly.
 
-**The Evil Eye (Voragis's Devil Whisperer - During High Speed / Kills):**
-> *"Slash deeper, soldier! Use the shadow! Every second you hesitate, her soul slips lower!"*
+He gave them what they wanted, but his gifts gradually made them dependent on him. When they understood the consequences, they rebelled and imprisoned him.
 
-**The Moon Knight (Candora's Angel Whisperer - At Shrines / High Corruption):**
-> *"Hold onto her name, Kaelen! Every time you summon the flame, her face fades in your mind."*
+Andras does not consider himself the villain of that history. He believes humanity used him and then betrayed him.
 
-**The Ledger (At the Abyss - Start of Game):**
-> *"Your fingers were wet. My ink is dry. Run, debtor."*
+His version of events contains truths, but leaves out the extent of his manipulation.
 
-**The Gatekeeper (Boss Intro):**
-> *"Behold the debt's final form! Look upon what you are destined to become!"*
+**His goal**
 
-**The Necromancer (Act II Boss Intro):**
-> *"Every skeleton you crush goes back into Voragis's ledger! You're just harvesting for us!"*
+Andras wants to escape his prison.
 
----
+He cannot simply leave. The bloodline responsible for the original binding has a special connection to it.
 
-### Flashback Relics (Grounded, Plain-Spoken Memories)
+Dain is a descendant of that bloodline.
 
-| Relic | Flashback Memory Line (Direct & Grounded) | In-Game Lore Purpose |
-| :--- | :--- | :--- |
-| **Shattered Gauntlet** | *"Your hand was covered in rain and stone dust. You held her fingers for half a second. Then your glove slipped."* | **The Accident**: Explains the exact moment Kaelen dropped Elysia at the bridge. |
-| **Herbalist's Satchel** | *"Elysia carried this pouch everywhere to collect mountain herbs. She promised she’d be back before sunset."* | **The Sister**: Plain human memory of Elysia before the fall. |
-| **Voragis's Inkwell** | *"The debt collector didn't ask for gold. He asked if you'd give up your soul to drag her out. The Evil Eye laughed as you signed."* | **The Devil's Ink**: Links Voragis's contract to the Evil Eye's temptation. |
-| **Hollowed Ledger Page** | *"A list of everyone who made this deal before you. Every single one failed and turned into the skeletons roaming these woods."* | **The Undead**: Explains why skeletons walk the forest. |
-| **Candora's Tear** | *"A warm stone left at a ruined altar. A quiet reminder from the Moon Knight that someone is rooting for you to stay human."* | **The Angel's Light**: Connects Candora's aid to the Moon Knight. |
-| **Amalgam Core** | *"This monster was Voragis's prototype—a horrible mix of human souls and shadow power. It's what you will turn into if you lose control."* | **The Gatekeeper**: Explains the boss as Voragis's experiment. |
+Andras needs Dain to willingly participate in breaking the final binding. He therefore approaches Dain through the ancient book, offering knowledge, power and help finding his father.
+
+He does not force Dain to accept his gifts. He makes accepting them seem like the most reasonable choice.
 
 ---
 
-## 7. Psychological Pacing & Dopamine Hooks
+### 6. Elderwood Forest
 
-1. **Audio Pulses:** Heartbeat rhythms kick in whenever the player runs low on health or uses the demon transform.
-2. **Visual Contrast:** High-saturation bright pixel effects against moody, brooding slate backgrounds make every hit feel impactful.
-3. **Escalating Danger:** The forest visibly rots as you run—starting in twilight green and shifting to abyssal crimson as you approach the cosmic court.
-4. **Instant Narrative Payoff:** Boss defeats trigger instant cinematic slow-motion slashes, rewarding player reflexes with immediate story advancement.
+Elderwood is the main setting of the game.
+
+It is an ancient forest that existed long before Dain was born. It is not inherently evil, but the weakening prison beneath it is changing the environment.
+
+**Signs of corruption**
+- Black sap leaking from trees.
+- Animals fleeing deeper parts of the forest.
+- Plants growing in unnatural forms.
+- Creatures becoming aggressive or distorted.
+- Ancient structures and paths reappearing.
+- The forest becoming increasingly hostile as Dain approaches its heart.
+
+**The inhabitants**
+
+Not every creature in Elderwood serves Andras.
+
+The forest contains:
+- Ordinary woodland creatures.
+- Corrupted animals and monsters.
+- Ancient guardians protecting the prison.
+- Subterranean creatures.
+- Failed vessels affected by Andras.
+- Powerful champions and supernatural enemies.
+
+This gives the world different kinds of threats rather than making every enemy another servant of Andras.
 
 ---
 
-## 8. Developer Voice & Public Devlog Strategy
+### 7. The Guardians
 
-To build authentic trust with the community, devlogs avoid marketing speak and hype language:
-- **Raw Behind-the-Scenes Build Logs:** Focus on honest iteration—showing before-and-after clips of gameplay features, broken physics glitches, and collision bugs.
-- **Craft Retrospectives:** Share candid breakdowns of what failed during playtesting, why a mechanic was scrapped or reworked, and how technical systems (like collision math or vignette shaders) were built.
-- **Plain-Spoken Narrative Notes:** Present lore development as a design tool that serves the player experience, not a marketing gimmick.
+The guardians are ancient protectors connected to the prison.
+
+Their purpose is to prevent Andras from escaping.
+
+When Dain enters the forest, the guardians recognise the mark of his bloodline. However, they cannot immediately distinguish whether he has come to restore the prison or release Andras.
+
+Some see him as a threat.
+
+Dain may fight and kill guardians without understanding their purpose. Later, he discovers that some of the beings he considered enemies were actually protecting the forest.
+
+Their deaths should have consequences for the story and the state of the forest.
+
+---
+
+### 8. The Ancient Book
+
+The book is an ancient record from the civilisation that imprisoned Andras.
+
+It reacts to Dain because of his bloodline.
+
+It contains information about:
+- The ancient civilisation.
+- The original imprisonment.
+- The bloodline responsible for the binding.
+- The five relics.
+- The guardians and creatures of Elderwood.
+- The history of previous custodians.
+
+Andras communicates with Dain through the book.
+
+However, the book is older than Andras's current influence and contains records that do not always agree with his version of history.
+
+**Story purpose**
+
+The book is the main way the player discovers the world's history.
+
+Its pages should be revealed gradually. Some information may only appear after discovering locations, defeating enemies or obtaining relics.
+
+It should not simply explain everything at the beginning. The player should have to question what they are reading and who they can trust.
+
+---
+
+### 9. The Five Relics
+
+The five relics were used in the original binding of Andras.
+
+They are connected to the prison and the bloodline that created it.
+
+Each relic provides Dain with a new ability while strengthening his connection to Andras.
+
+| Relic | Ability | Temptation |
+|---|---|---|
+| The Grasp | Strength and destructive attacks | Power over others |
+| The Veil | Concealment and evasion | Escaping consequences |
+| The Sight | Reveals hidden paths and secrets | Knowledge without restraint |
+| The Heart | Recovery and endurance | Refusing vulnerability |
+| The Crown | Exceptional power and access to the final chamber | Dominion and ownership |
+
+The relics are useful. Their powers should make a real difference to gameplay.
+
+However, every relic brings Dain closer to Andras.
+
+Dain accepts them because he needs the power to survive the forest and find his father.
+
+The player should understand the risk without being forced to reject every relic.
+
+---
+
+### 10. Corruption
+
+Corruption represents Andras's growing influence over Dain.
+
+It is not a simple good-versus-evil meter.
+
+Using relics and accepting Andras's influence increases corruption. The player's choices and interactions can also affect it.
+
+Corruption can influence:
+- Andras's dialogue.
+- The appearance of the world.
+- Dain's visual presentation.
+- Certain abilities and interactions.
+- The final confrontation.
+
+**Working corruption stages**
+
+| Range | Stage |
+|---|---|
+| 0–20 | Unmarked |
+| 21–40 | Touched |
+| 41–60 | Influenced |
+| 61–80 | Consumed |
+| 81–100 | Bound |
+
+These ranges are starting values and can be balanced during development.
+
+**Important rule:** Corruption does not automatically choose the ending.
+
+A player can use powerful relics and still reject Andras. However, high corruption can make resisting him more difficult.
+
+---
+
+### 11. The Prison Beneath the Great Tree
+
+At the heart of Elderwood stands the Great Tree.
+
+Beneath it lies Andras's prison.
+
+The original binding was created using:
+- The Great Tree as the physical anchor.
+- Five relics as components of the binding.
+- The bloodline as custodians with the ability to maintain or alter it.
+- Knowledge recorded in the ancient book.
+
+The prison is weakening because its original protections have deteriorated.
+
+Andras needs a descendant of the bloodline to willingly participate in breaking the final binding.
+
+**The possible outcomes**
+
+The original binding can be restored if Dain recovers the necessary relics and the knowledge required to perform the binding again.
+
+If the original prison cannot be restored, a living replacement anchor may be required.
+
+Alternatively, Dain can willingly release Andras.
+
+This creates the foundation for the three endings.
+
+---
+
+### 12. Main Story Progression
+
+**Prologue — The Disappearance**
+
+Dain discovers that his adoptive father is missing.
+
+Strange events begin occurring around the settlement. Animals flee from Elderwood, and black sap appears on trees near the forest.
+
+Dain takes his scythe and enters the forest to search for his father.
+
+**Chapter I — The Forest**
+
+Dain explores the outskirts of Elderwood.
+
+He encounters corrupted creatures and discovers the ancient book.
+
+The book reacts to his bloodline, and Andras makes his first contact.
+
+Dain discovers the first relic and receives a new ability.
+
+**Chapter II — The Guardians**
+
+Dain travels deeper into the forest.
+
+He encounters the ancient guardians and mistakes some of them for enemies.
+
+He begins to notice that the forest is not simply evil and that something is disturbing its natural order.
+
+Andras continues offering guidance through the book.
+
+**Chapter III — The Buried Settlement**
+
+Dain discovers the remains of the ancient civilisation.
+
+He learns that the people once sought Andras's power and eventually imprisoned him.
+
+He also discovers that his ancestors were involved in creating the prison.
+
+The history of his bloodline begins to make sense.
+
+**Chapter IV — The Inheritance**
+
+Dain uncovers more information about his biological parents and adoptive father.
+
+He learns that his father knew the truth about his ancestry and deliberately kept it from him.
+
+The search for his father becomes connected to the question of whether Dain should accept the responsibility inherited from his family.
+
+**Chapter V — Beneath Elderwood**
+
+Dain descends into the deeper regions beneath the forest.
+
+He discovers the full extent of Andras's influence and the condition of the prison.
+
+The remaining relics, the ancient binding and his own corruption become central to the journey.
+
+Andras makes his final attempt to persuade Dain.
+
+**Final Chapter — The Great Tree**
+
+Dain reaches the prison beneath the Great Tree.
+
+He understands what happened to the ancient civilisation, why his bloodline matters and what Andras wants from him.
+
+He must decide what happens to the prison.
+
+---
+
+### 13. The Three Endings
+
+#### Ending One — Unbound
+
+Dain rejects Andras.
+
+He recovers the knowledge and components required to restore the original binding.
+
+The prison is repaired, Andras remains trapped, and Dain survives.
+
+The forest begins to recover.
+
+Dain has broken the cycle without surrendering his freedom.
+
+#### Ending Two — The Last Warden
+
+The original binding cannot be fully restored.
+
+Dain chooses to become the replacement living anchor.
+
+He remains beneath the Great Tree to keep Andras imprisoned.
+
+The forest stabilises, but Dain sacrifices his freedom.
+
+Andras remains trapped, but his presence can still be heard.
+
+#### Ending Three — The Vessel
+
+Dain accepts Andras's final offer.
+
+He willingly breaks the binding and allows Andras to take control of him.
+
+Andras escapes through Dain.
+
+For a brief moment, Dain struggles against the possession. His hand trembles as he tries to resist.
+
+Then Andras takes control.
+
+The prison is broken, and the consequences of Dain's decision begin.
+
+---
+
+### 14. Core Themes
+
+The story revolves around five central ideas:
+
+**Freedom:** Is freedom worth having if you lack the power to protect it?
+
+**Power:** Does power make someone free, or does it create another form of control?
+
+**Inheritance:** Are we responsible for the mistakes and responsibilities of those who came before us?
+
+**Trust:** How do you know whether someone is helping you or manipulating you?
+
+**Choice:** Your past may shape you, but it does not have to decide your future.
+
+---
+
+### 15. Narrative and Gameplay Principles
+
+The following principles should guide the game's development:
+
+1. Dain is a person with his own motivations, not merely a bloodline key.
+2. His search for his adoptive father remains the emotional foundation of the journey.
+3. Andras must be intelligent and convincing, not a generic evil villain.
+4. The forest must feel like a living place with its own history.
+5. Not every enemy is connected to Andras.
+6. The relics must provide meaningful gameplay abilities and narrative consequences.
+7. The guardians must have a genuine reason for protecting the forest.
+8. The book must reveal information progressively.
+9. Corruption must influence the experience without automatically deciding the ending.
+10. The player's final choice must have understandable consequences.
+
+---
+
+## The Central Idea
+
+**Guardian Runner is a story about a man searching for his father who discovers that his family has spent generations protecting the world from something that promises to give him everything he needs.**
+
+Andras offers power.
+
+The forest holds the truth.
+
+Dain must decide what he is willing to sacrifice.

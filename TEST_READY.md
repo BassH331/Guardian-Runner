@@ -60,8 +60,8 @@ Headless Pygame verification module operating on dummy video and audio drivers (
 | Test Function | Target System | Scope & Invariants Verified |
 |---|---|---|
 | `test_gamestate_event_ids_exist_and_valid` | `PopupSceneManager` & `scene_popups_config.json` | Parameterized test for all 9 GameState event IDs (`event_prologue_awakening`, `event_book_ponder`, `event_first_encounter`, `event_first_kill`, `event_forest_inquiry_1400m`, `event_moonstone_keeper`, `event_soul_quota_betrayal`, `event_level_complete`, `event_demon_time_unlocked`). Confirms non-empty title/text, numeric positive hold times (`hold > 0`), valid theme in `THEME_PRESETS`, and valid icon paths. |
-| `test_prologue_awakening_content_not_fabricator` | `scene_popups_config.json` | Asserts `event_prologue_awakening` has title `"The Awakening"` and awakening narrative text; verifies zero duplicate strings from the Fabricator's Enforcer boss encounter. |
-| `test_entity_trigger_distances_and_ids_match_level_1` | `level_1.json` & `scene_popups_config.json` | Cross-validates Entity IDs `10` (Sealed Book @ 1013m), `14` (Blood Zombie @ 2558m), `13` (Moonstone Keeper @ 10500m), `1` (The Gatekeeper @ 12500m), and `3` (The Fabricator's Enforcer @ 34500m). Confirms Entity 10 is aligned to 1013m rather than legacy 650m. |
+| `test_prologue_awakening_content_not_boss_text` | `scene_popups_config.json` | Asserts `event_prologue_awakening` has title `"The Awakening"` and awakening narrative text; verifies zero duplicate strings from the Zone 4 boss encounter. |
+| `test_entity_trigger_distances_and_ids_match_level_1` | `level_1.json` & `scene_popups_config.json` | Cross-validates Entity IDs `10` (The Ancient Book @ 1013px), `14` (Sap-Drowned Vessel @ 4500px), `13` (Thornbound Watcher @ 10500px), `1` (Stone-Root Guardian @ 13500px), and `3` (The Hollowed Warden @ 34500px). Confirms Entity 10 is aligned to 1013px rather than legacy 650px. |
 | `test_default_level_pointer_references_existing_level` | `.level_default.json` | Asserts `"last_level"` points to an existing, non-empty, syntactically valid level file (`"game_data/level_1.json"`), refusing legacy pointers to non-existent `level_2.json`. |
 | `test_silenced_systems_remain_disabled` | `WhispererSystem`, `game_state.py`, `ObjectiveDisplay` | Invariants verified: `WhispererSystem.ENABLED is False`; boss combat taunt loop remains commented out in `game_state.py:1476` with zero active calls; `ObjectiveDisplay.is_active` initializes to `False`. |
 | `test_programmatic_gamestate_trigger_resolution_without_fallback` | `GameState` Trigger Lookups | Programmatically simulates all 14 GameState retrieval calls (event IDs, entity IDs, distance milestones, and flag callbacks). Confirms 100% resolve to valid dictionaries with zero fallbacks to in-code hardcoded string literals. |
@@ -96,7 +96,7 @@ Automated round-trip and atomic persistence verification module covering all 16 
 | # | Feature | Scope | Status | Verification Suite |
 |---|---|---|:---:|---|
 | F1 | Add Missing Event IDs | `event_book_ponder`, `event_first_encounter`, `event_forest_inquiry_1400m` | **VERIFIED** | `test_game_state_popup_triggers.py` |
-| F2 | Fix Prologue Awakening Text | Title `"The Awakening"`, distinct from Fabricator's Enforcer | **VERIFIED** | `test_game_state_popup_triggers.py` |
+| F2 | Fix Prologue Awakening Text | Title `"The Awakening"`, distinct from Zone 4 boss encounter | **VERIFIED** | `test_game_state_popup_triggers.py` |
 | F3 | Align Entity Trigger Distances | Entity 10 @ 1013m, Entity 14 @ 2558m, Entity 13 @ 10500m, etc. | **VERIFIED** | `test_game_state_popup_triggers.py` |
 | F4 | Correct Default Level Pointer | `.level_default.json` -> `"game_data/level_1.json"` | **VERIFIED** | `test_game_state_popup_triggers.py` |
 | F5 | Silenced Systems Invariant | `WhispererSystem.ENABLED = False`, Boss taunts loop commented, `ObjectiveDisplay` inactive | **VERIFIED** | `test_game_state_popup_triggers.py` |

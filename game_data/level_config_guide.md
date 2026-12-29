@@ -1,6 +1,6 @@
 # Level Configuration Guide
 
-This guide documents the JSON format used to configure levels in **Runner: Guardian of the Star-Fire**. Each level is defined by a single `.json` file in the `game_data/` directory.
+This guide documents the JSON format used to configure levels in **Guardian Runner — The Root Below**. Each level is defined by a single `.json` file in the `game_data/` directory.
 
 ---
 

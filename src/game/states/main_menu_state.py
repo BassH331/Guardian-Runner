@@ -56,7 +56,7 @@ class MainMenuState(State):
         )
 
         self.title_text = "GUARDIAN RUNNER"
-        self.subtitle_text = "OF THE STAR-FIRE"
+        self.subtitle_text = "THE ROOT BELOW"
 
         # ── Industry-Standard Interactive Menu Buttons ───────────────────────
         self._menu_font = AssetManager.get_font("assets/font/Abaddon Bold.ttf", 24)

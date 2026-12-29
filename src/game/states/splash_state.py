@@ -12,7 +12,7 @@ class SplashState(State):
         
         # Logo (Full screen 16:9 illustration)
         try:
-            raw_logo = AssetManager.get_texture("assets/graphics/Game_logo/Game Logo.png")
+            raw_logo = AssetManager.get_texture("assets/graphics/Game_logo/Guardian Runner.jpeg")
             self.logo = pg.transform.smoothscale(raw_logo, (self.width, self.height))
             self.logo_rect = self.logo.get_rect(topleft=(0, 0))
         except Exception:
@@ -153,5 +153,5 @@ class SplashState(State):
                 percent = int(progress * 100)
                 text_surf = self.font.render(f"Loading... {percent}%", True, (240, 215, 140))
                 text_surf.set_alpha(int(self.alpha * 0.9))
-                text_rect = text_surf.get_rect(midbottom=(self.width // 2, bar_y - 8))
+                text_rect = text_surf.get_rect(midbottom=(self.width // 2, bar_y + 40))
                 surface.blit(text_surf, text_rect)

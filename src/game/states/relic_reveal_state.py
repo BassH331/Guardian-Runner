@@ -194,12 +194,12 @@ class RelicRevealState(State):
             text_top += name_surf.get_height() + 4
 
         if self._font_subtitle:
-            subtitle = self._relic_data.get("subtitle") or self._relic_data.get("category") or "Vessel Fragment"
+            subtitle = self._relic_data.get("subtitle") or self._relic_data.get("category") or "Binding Relic"
             delta = self._relic_data.get("_corruption_delta", 0.0)
             if delta < 0:
-                sub_str = f"{subtitle}  |  Candora's Grace ({delta:+.0f}% Corruption)"
+                sub_str = f"{subtitle}  |  Seal Stabilized ({delta:+.0f}% Corruption)"
             elif delta > 0:
-                sub_str = f"{subtitle}  |  Andras's Toll ({delta:+.0f}% Corruption)"
+                sub_str = f"{subtitle}  |  Andras's Reach ({delta:+.0f}% Corruption)"
             else:
                 sub_str = subtitle
             sub_surf = self._font_subtitle.render(sub_str, True, _SUBTITLE_COLOUR)

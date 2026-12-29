@@ -2,7 +2,7 @@
 DarkRonin enemy & final boss module  -  High-speed warrior with dash-slash combat AI.
 
 Used both for elite Ronin encounters and for the final boss encounter:
-Commander Kaelen, The First Vessel (your former mentor in the Star-Fire Watch).
+The Hollowed Warden guarding the chamber beneath the Great Tree.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ class StateConfig:
 
 class DarkRonin(EntityAudioMixin, Actor):
     """
-    High-mobility Dark Ronin warrior / final boss (Commander Kaelen) with high-speed dash strikes.
+    High-mobility Dark Ronin warrior / final boss (The Hollowed Warden) with high-speed dash strikes.
     """
 
     hit_vfx_type: Final[str] = "dark_shadow"
@@ -353,7 +353,7 @@ class DarkRonin(EntityAudioMixin, Actor):
 
         # Freeze AI during pre-fight boss encounter dialogue
         if getattr(self, "ai_frozen", False):
-            # Walk onto screen if spawned off-screen right so the player can see Kaelen during dialogue
+            # Walk onto screen if spawned off-screen right so the player can see the boss during dialogue
             surf = pg.display.get_surface()
             screen_w = surf.get_width() if surf else 1280
             if self.rect.centerx > screen_w - 220:
@@ -553,7 +553,7 @@ class DarkRonin(EntityAudioMixin, Actor):
         self.move_speed = max(self.move_speed * 1.18, 4.8)
         self.dash_cooldown_ms = max(1800, int(self.dash_cooldown_ms * 0.7))
 
-        # Departure rift + burst of void/star-fire sparks + ghost silhouette
+        # Departure rift + burst of amber/void sparks + ghost silhouette
         self._record_afterimage(tint=(255, 200, 80), duration=0.45)
         self._spawn_phase_rift(self.rect.centerx, self.rect.centery, color=(255, 195, 70), is_arrival=False, max_radius=95.0)
         self._spawn_transport_sparks(self.rect.centerx, self.rect.centery, count=26, direction=self._direction)
@@ -564,7 +564,7 @@ class DarkRonin(EntityAudioMixin, Actor):
                 pass
 
     def _update_phase_transport(self, dt_sec: float) -> None:
-        """Animate the void-energy transport streak while Commander Kaelen is vanished between phases."""
+        """Animate the void-energy transport streak while the boss is vanished between phases."""
         self._phase_transport_timer -= dt_sec
         progress = max(0.0, min(1.0, 1.0 - (self._phase_transport_timer / 0.85)))
         ox, oy = self._phase_transport_origin
@@ -641,7 +641,7 @@ class DarkRonin(EntityAudioMixin, Actor):
         self._phase_rifts.append(rift)
 
     def _spawn_transport_sparks(self, cx: float, cy: float, count: int = 8, direction: int = -1) -> None:
-        """Spawn streaking star-fire / void-shadow particles during phase-out and transport."""
+        """Spawn streaking amber / root-shadow particles during phase-out and transport."""
         palette = [(255, 225, 110), (240, 170, 55), (180, 105, 255), (110, 60, 190)]
         for _ in range(count):
             vx = -direction * random.uniform(70.0, 220.0) + random.uniform(-45.0, 45.0)
@@ -696,7 +696,7 @@ class DarkRonin(EntityAudioMixin, Actor):
             rh = max(16, int(rad * 1.45))
             rift_surf = pg.Surface((rw * 2 + 12, rh * 2 + 12), pg.SRCALPHA)
             cx, cy = rw + 6, rh + 6
-            # Outer soft void glow + crisp inner star-fire ring
+            # Outer soft void glow + crisp inner binding ring
             pg.draw.ellipse(rift_surf, (25, 10, 45, int(alpha * 0.55)), (6, 6, rw * 2, rh * 2))
             pg.draw.ellipse(rift_surf, (*r["color"], alpha), (6, 6, rw * 2, rh * 2), 3)
             inner_w = max(4, int(rw * 0.55))

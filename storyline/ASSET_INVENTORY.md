@@ -108,7 +108,7 @@ This document provides a comprehensive, itemized audit of all sprite sheets, ani
 | :--- | :--- | :--- | :--- |
 | **Shadow Warrior** *(Protagonist)* | [`assets/shadow_warrior`](file:///home/chosen333/Software/Pixel-Runner/assets/shadow_warrior) | Dark steel armor, scarf, dual katana/scythe blade. | **46 distinct animation sets**: Idle (12f), Run (8f), Jump Up/Down, 3 Attacks (14f/17f/23f), Special Attack (34f), Roll, Dash, Defend, Couch Sequence, Ladder/Rope Climb, Wall Cling/Slide, Take Hit, Death. |
 | **Dark Ronin** *(Staff / Graduate)* | [`assets/graphics/Ronin`](file:///home/chosen333/Software/Pixel-Runner/assets/graphics/Ronin) | Kabuto/straw hat, armored samurai robes, katana. | Idle (8f), Run (10f), Heavy Blade Attack (33f), Dash Strike (10f), Hurt (7f), Death (16f). |
-| **Moon Knight** | [`assets/Moon_knight`](file:///home/chosen333/Software/Pixel-Runner/assets/Moon_knight) | Lunar plate armor, silver visor, spear/greatsword. | Idle (8f), Run (8f), Thrust (13f), Ground Smash (17f), Death (29f). |
+| **Armored Custodian** (`assets/Moon_knight`) | [`assets/Moon_knight`](file:///home/chosen333/Software/Pixel-Runner/assets/Moon_knight) | Lunar plate armor, silver visor, spear/greatsword. | Idle (8f), Run (8f), Thrust (13f), Ground Smash (17f), Death (29f). |
 | **Agis (Hoplite)** | [`assets/Agis`](file:///home/chosen333/Software/Pixel-Runner/assets/Agis) | Golden crest helmet, bronze breastplate, spear & shield. | 15 complete animation sequences (`Agis_00` to `Agis_14`, 224x240). |
 | **Hero Knight 2** | [`assets/graphics/Hero Knight 2`](file:///home/chosen333/Software/Pixel-Runner/assets/graphics/Hero%20Knight%202) | Classic plate armor, broadsword, shield. | Idle, Run, 3 Combos, Shield Block, Roll, Fall, Death. |
 | **Metal Bladekeeper** | [`assets/characters/Elementals_metal_bladekeeper_FREE_v1.1`](file:///home/chosen333/Software/Pixel-Runner/assets/characters/Elementals_metal_bladekeeper_FREE_v1.1) | Heavy dual-blade metal armor champion. | 25 animation folders (288x128): Combos, Projectile Cast, Trap Detonation, Roll, Death. |
@@ -152,7 +152,7 @@ This document provides a comprehensive, itemized audit of all sprite sheets, ani
 * **Kobold Warriors**:
   * Path: [`assets/graphics/Kobold_Warrior`](file:///home/chosen333/Software/Pixel-Runner/assets/graphics/Kobold_Warrior)
   * Characteristics: Armored reptilian warriors with shields and spiked maces.
-* **Evil Eye Beast (Voragis's Surveillance)**:
+* **Evil Eye Beast (Subterranean Watcher)**:
   * Path: [`assets/graphics/Evil Eye Beast For Itch`](file:///home/chosen333/Software/Pixel-Runner/assets/graphics/Evil%20Eye%20Beast%20For%20Itch)
   * Characteristics: Floating multi-tentacled eyeball watcher with fire/lightning rings.
 * **Evil Jack (Pumpkin Demon)**:
@@ -185,10 +185,10 @@ This document provides a comprehensive, itemized audit of all sprite sheets, ani
 * **Skeleton Zombies**:
   * Path: [`assets/graphics/SkeletonZombie`](file:///home/chosen333/Software/Pixel-Runner/assets/graphics/SkeletonZombie)
   * Characteristics: Armored undead hybrids.
-* **Necromancer / The Broker**:
+* **Necromancer / Fallen Custodian**:
   * Path: [`assets/graphics/Necromancer`](file:///home/chosen333/Software/Pixel-Runner/assets/graphics/Necromancer)
   * Characteristics: Floating dark robed occultist with grimoire and summoning circles.
-* **Moonstone Keeper (Candora's Exiled Priestess)**:
+* **Thornbound Watcher (Elderwood Guardian Sprite)**:
   * Path: [`assets/graphics/Moonstone_Keeper Eldermoon_Grove - By SUCART`](file:///home/chosen333/Software/Pixel-Runner/assets/graphics/Moonstone_Keeper%20Eldermoon_Grove%20-%20By%20SUCART)
   * Characteristics: Horned spirit guardian with celestial cloak (Idle, Sky Land, Sky Launch).
 * **Fairies / Light Wisps**:

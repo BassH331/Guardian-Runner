@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "description": "Canonical Scene, Zone, and Entity Pop-up Notification Configuration for Guardian Runner (The Cycle of Vessels)",
+  "description": "Canonical Scene, Zone, and Entity Pop-up Notification Configuration for Guardian Runner (The Root Below)",
   "scenes": [
     {
       "id": "event_first_kill",
@@ -8,13 +8,13 @@
       "distance": 850,
       "entity_id": null,
       "flag": "first_kill",
-      "title": "Vane's Distress Marks",
-      "text": "Deep hash-marks are gouged into the bark ahead.",
+      "title": "Black Sap on the Blade",
+      "text": "Even beasts that fled the deeper forest strike out in panic as black sap spreads.",
       "theme": "blood_bone",
       "icon": "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon1.png",
       "hold": 5.0,
       "enabled": true,
-      "description": "First kill confirmation"
+      "description": "First kill confirmation in Elderwood outskirts"
     },
     {
       "id": "event_book_ponder",
@@ -22,8 +22,8 @@
       "distance": 1013,
       "entity_id": 10,
       "flag": "book_ponder",
-      "title": "Muster Roll of the Watch",
-      "text": "This marking... it's the same carving Dad gave me when I was learning these skills. Is there something I don't know about my past? About our past?",
+      "title": "Dad's Carving",
+      "text": "This mark inside the Ancient Book matches what my father taught me to carve. Why was this buried in Elderwood?",
       "theme": "grimoire_leather",
       "icon": "assets/graphics/magic_book_single/magic_book.png",
       "hold": 5.5,
@@ -36,13 +36,13 @@
       "distance": 1013,
       "entity_id": 10,
       "flag": null,
-      "title": "Chronicle of the Fourth Vanguard",
-      "text": "A bloodstained field ledger recording how your captains sealed Andras beneath the Great Tree.",
+      "title": "The Ancient Book",
+      "text": "A weathered record older than the settlement reacts to your blood — and a patient voice answers from within.",
       "theme": "grimoire_leather",
       "icon": "assets/graphics/magic_book_single/magic_book.png",
       "hold": 5.0,
       "enabled": true,
-      "description": "Encounter with the Sealed Book (Entity 10)"
+      "description": "Encounter with the Ancient Book (Entity 10)"
     },
     {
       "id": "event_first_encounter",
@@ -50,8 +50,8 @@
       "distance": 1080,
       "entity_id": null,
       "flag": "first_encounter",
-      "title": "Whispers in the Brush",
-      "text": "Andras's voice echoes beneath your ribs.",
+      "title": "Voice Beneath the Roots",
+      "text": "Andras's calm voice settles behind your thoughts.",
       "theme": "blood_bone",
       "icon": "assets/graphics/magic_book_single/magic_book.png",
       "hold": 5.5,
@@ -64,8 +64,8 @@
       "distance": 1400,
       "entity_id": null,
       "flag": null,
-      "title": "Vane's Distress Marks",
-      "text": "Deep hash-marks are gouged into the bark ahead.",
+      "title": "Deepening Elderwood",
+      "text": "Animals have abandoned this stretch of the trail. Only tracks of one traveler lead inward.",
       "theme": "clean_minimalist",
       "icon": "assets/graphics/UI/PNG/Exclamation_Yellow.png",
       "hold": 5.0,
@@ -78,13 +78,13 @@
       "distance": 4500,
       "entity_id": 14,
       "flag": null,
-      "title": "Corporal Vane, The Weeping Husk",
-      "text": "Clad in Watch tatters, Corporal Vane weeps crimson sap — puppeted by Andras's hunger!",
+      "title": "Sap-Drowned Vessel",
+      "text": "Twisted by black sap beneath Elderwood, this ruined wanderer blocks the trail ahead!",
       "theme": "blood_bone",
       "icon": "assets/free-undead-loot-pixel-art-icons (2)/PNG/Transperent/Icon1.png",
       "hold": 5.5,
       "enabled": true,
-      "description": "Corporal Vane / Blood Zombie Boss Arena (Entity 14 @ 4,500m)"
+      "description": "Sap-Drowned Vessel / Blood Zombie Boss Arena (Entity 14 @ 4,500px)"
     },
     {
       "id": "event_demon_time_unlocked",
@@ -92,27 +92,27 @@
       "distance": 4600,
       "entity_id": null,
       "flag": null,
-      "title": "The Eye of Andras",
-      "text": "Press [V] to fracture Demon Time and reveal ghostly echoes across the forest.",
+      "title": "The Sight Awakens",
+      "text": "Press [V] to pierce the veil of time and reveal hidden paths across Elderwood.",
       "theme": "arcane_void",
-      "icon": "assets/graphics/ui/relic_icon.png",
+      "icon": "assets/graphics/eye monster single frame.png",
       "hold": 5.5,
       "enabled": true,
-      "description": "Demon Time mechanic unlock"
+      "description": "Demon Time / The Sight relic ability unlock"
     },
     {
-      "id": "event_moonstone_keeper",
+      "id": "event_thornbound_watcher",
       "trigger_type": "entity",
       "distance": 10500,
       "entity_id": 13,
       "flag": null,
-      "title": "The Moonstone Keeper",
-      "text": "The Keeper weighs your soul: 'Do you still remember the faces of those you seek?'",
+      "title": "Thornbound Watcher",
+      "text": "An Ancient Guardian rises from the moss: 'We see your bloodline — did you come to restore the seal or break it?'",
       "theme": "arcane_void",
       "icon": "assets/graphics/ui/relic_icon.png",
       "hold": 5.2,
       "enabled": true,
-      "description": "Moonstone Keeper interaction (Entity 13 @ 10,500m)"
+      "description": "Thornbound Watcher interaction (Entity 13 @ 10,500px)"
     },
     {
       "id": "event_gatekeeper_encounter",
@@ -120,13 +120,13 @@
       "distance": 13500,
       "entity_id": 1,
       "flag": null,
-      "title": "Garrick, The Iron Bulwark",
-      "text": "Fused to the Obsidian Arch, Garrick keeps his last vow: nothing passes unchallenged!",
+      "title": "Stone-Root Guardian",
+      "text": "Fused to the outer binding arch, this ancient guardian blocks all descendants bearing Andras's trace!",
       "theme": "gothic_gold",
       "icon": "assets/graphics/UI/PNG/Exclamation_Yellow.png",
       "hold": 5.5,
       "enabled": true,
-      "description": "Garrick / Gatekeeper encounter (Entity 1 @ 13,500m)"
+      "description": "Stone-Root Guardian / Gatekeeper encounter (Entity 1 @ 13,500px)"
     },
     {
       "id": "event_soul_quota_betrayal",
@@ -134,41 +134,41 @@
       "distance": 20000,
       "entity_id": null,
       "flag": "soul_quota",
-      "title": "Andras's True Design",
-      "text": "10,000 souls sealed! Andras is forging you into his final vessel — reach the Great Tree!",
+      "title": "The Buried Truth",
+      "text": "The prison's protectors weren't villains — every guardian slain weakens the seal around the Great Tree!",
       "theme": "blood_bone",
       "icon": "assets/free-undead-loot-pixel-art-icons/PNG/Transperent/Icon1.png",
       "hold": 5.8,
       "enabled": true,
-      "description": "10,000 Souls Harvested milestone"
+      "description": "Mid-journey guardian & bloodline truth milestone"
     },
     {
-      "id": "event_pyromancer_solen",
+      "id": "event_ember_custodian",
       "trigger_type": "entity",
       "distance": 25500,
       "entity_id": 25,
       "flag": null,
-      "title": "Pyromancer Solen, The Ash Keeper",
-      "text": "Fighting his own wildfire, Solen guards Candora's Silver Tear beneath his robes!",
+      "title": "Ember Custodian",
+      "text": "Keeper of the Buried Settlement, defending the old hearth where humanity once took Andras's gifts!",
       "theme": "gothic_gold",
       "icon": "assets/graphics/ui/powerup_invincible.png",
       "hold": 5.5,
       "enabled": true,
-      "description": "Pyromancer Solen / FireWizard Boss (Entity 25 @ 25,500m)"
+      "description": "Ember Custodian / FireWizard Boss (Entity 25 @ 25,500px)"
     },
     {
-      "id": "event_fabricators_enforcer",
+      "id": "event_hollowed_warden",
       "trigger_type": "entity",
       "distance": 34500,
       "entity_id": 3,
       "flag": null,
-      "title": "Commander Kaelen, The Hollowed Mentor",
-      "text": "Your Commander awaits beneath the Bleeding Tree — free him from Andras's blade!",
+      "title": "The Hollowed Warden",
+      "text": "Beneath the Great Tree, a broken custodian draws his blade to test whether power owns you!",
       "theme": "arcane_void",
       "icon": "assets/free-undead-loot-pixel-art-icons (2)/PNG/Transperent/Icon1.png",
       "hold": 6.0,
       "enabled": true,
-      "description": "Commander Kaelen / DarkRonin Final Boss (Entity 3 @ 34,500m)"
+      "description": "The Hollowed Warden / DarkRonin Final Boss (Entity 3 @ 34,500px)"
     },
     {
       "id": "event_level_complete",
@@ -176,13 +176,13 @@
       "distance": 36000,
       "entity_id": null,
       "flag": null,
-      "title": "Threshold of the Great Tree",
-      "text": "The roots part at last. The Fourth Vanguard's watch — and your soul's fate — converge.",
+      "title": "Chamber Beneath the Great Tree",
+      "text": "The final seal stands bare. Five relics, your father's secret, and Andras's offer converge here.",
       "theme": "gothic_gold",
       "icon": "assets/graphics/ui/relic_icon.png",
       "hold": 6.5,
       "enabled": true,
-      "description": "Level 1 Complete @ 36,000m"
+      "description": "Level 1 Complete @ 36,000px"
     }
   ]
 }
