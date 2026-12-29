@@ -60,6 +60,8 @@ Corruption tracks Andras's growing influence over Dain without automatically rem
 2. **`ambiguous` — The Last Warden:** The fractured prison cannot hold on its own; Dain becomes the living replacement anchor beneath the Great Tree, sacrificing his freedom to keep Andras trapped.
 3. **`dark` — The Vessel:** Dain accepts Andras's final offer and willingly breaks the binding. After a brief trembling struggle, Andras takes control and escapes into the world.
 
+**Player agency rule:** Once the five relics have been revealed, the Ancient Book presents the final decision. Dain can restore the original binding, become the Last Warden, or release Andras. Corruption changes the pressure, dialogue and presentation around that decision; it does not select the ending.
+
 ---
 
 ## 5. Audio, HUD & Runtime Hooks
