@@ -83,7 +83,13 @@ def main():
         run_cmd([str(venv_pip), "install", "--no-deps", "-e", str(engine_path)])
     else:
         print("[WARN] Could not locate V3X-Zulfiqar-Gideon engine directory locally.")
-        print("Will attempt to install pre-built package from PyPI or requirements.txt...")
+        print("[SETUP] Installing the V3X engine from its GitHub repository...")
+        run_cmd([
+            str(venv_pip),
+            "install",
+            "--no-deps",
+            "git+https://github.com/BassH331/v3x-zulfiqar-gideon.git",
+        ])
 
     # 5. Install Project Dependencies
     requirements_file = project_root / "requirements.txt"
