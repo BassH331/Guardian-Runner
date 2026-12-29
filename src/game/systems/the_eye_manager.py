@@ -1167,7 +1167,7 @@ class TheEyePerceptionManager:
         """
         root = TreeItem(
             item_id="tree_root_timeline",
-            label="Pixel Runner Narrative Timeline",
+            label="Guardian Runner Narrative Timeline",
             node_type="root",
             icon="🌐",
         )
