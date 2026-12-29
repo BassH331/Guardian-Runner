@@ -150,6 +150,8 @@ class TestBossDefeatPipeline(unittest.TestCase):
         game_state.relic_reveal_overlay.update(0.9)  # allow the intentional reading grace period to expire
         joy_event = pg.event.Event(pg.JOYBUTTONDOWN, button=0, instance_id=0)
         game_state.handle_event(joy_event)
+        if game_state.relic_reveal_overlay is not None and game_state.relic_reveal_overlay.is_active:
+            game_state.handle_event(joy_event)  # first confirm may only finish the typewriter
 
         # Must be cleanly dismissed
         self.assertTrue(game_state.relic_reveal_overlay is None or not game_state.relic_reveal_overlay.is_active)
