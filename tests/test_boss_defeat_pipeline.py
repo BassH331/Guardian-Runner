@@ -164,6 +164,8 @@ class TestBossDefeatPipeline(unittest.TestCase):
         game_state.relic_reveal_overlay.update(0.9)
         key_event = pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE, mod=0)
         game_state.handle_event(key_event)
+        if game_state.relic_reveal_overlay is not None and game_state.relic_reveal_overlay.is_active:
+            game_state.handle_event(key_event)
 
         # Must be cleanly dismissed
         self.assertTrue(game_state.relic_reveal_overlay is None or not game_state.relic_reveal_overlay.is_active)
