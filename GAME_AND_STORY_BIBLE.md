@@ -1,6 +1,6 @@
 # Guardian Runner — Narrative & Technical Architecture Bible (`The Root Below`)
 
-> **Canonical Lore Source:** [storyline/STORY_BIBLE.md](file:///C:/Users/Chosen033/Documents/Guardian-Runner/storyline/STORY_BIBLE.md) (**The Root Below**).  
+> **Canonical Lore Source:** [storyline/STORY_BIBLE.md](storyline/STORY_BIBLE.md) (**The Root Below**).  
 > **Central Theme:** The difference between having power and being controlled by it.  
 > **One-Sentence Premise:** Dain enters Elderwood Forest to find his missing adoptive father, only to discover that his bloodline holds the key to an ancient prison beneath the Great Tree — and that Andras wants him to set it free.
 
