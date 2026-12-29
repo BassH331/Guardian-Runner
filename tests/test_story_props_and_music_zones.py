@@ -108,10 +108,10 @@ def test_environment_prop_story_triggers_and_aura_draw():
     env_mgr = EnvironmentManager(1280, 720, env_config=level["environment"])
     assert len(env_mgr.props) >= 25
 
-    # Check proximity trigger near Vane's Perimeter Torch (~2389px)
+    # Check proximity trigger near the Abandoned Trail Torch (~2389px), which marks the adoptive father's path.
     triggered = env_mgr.check_prop_story_triggers(2400.0, corruption=15.0)
     assert len(triggered) >= 1
-    assert any("Vane" in t["title"] for t in triggered)
+    assert any("Abandoned Trail Torch" in t["title"] for t in triggered)
 
     # Second check at same coordinate should not re-trigger already triggered prop
     triggered_again = env_mgr.check_prop_story_triggers(2400.0, corruption=15.0)
