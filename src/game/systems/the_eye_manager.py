@@ -1229,7 +1229,7 @@ class TheEyePerceptionManager:
         """
         root = TreeItem(
             item_id="tree_root_entity",
-            label="Pixel Runner Entity Roster",
+            label="Guardian Runner Entity Roster",
             node_type="root",
             icon="👤",
         )
