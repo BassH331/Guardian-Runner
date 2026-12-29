@@ -236,8 +236,8 @@ class TestGameStatePopupTriggers:
         """
         # 1. WhispererSystem invariant
         assert hasattr(WhispererSystem, "ENABLED"), "WhispererSystem must declare ENABLED attribute"
-        assert WhispererSystem.ENABLED is False, (
-            f"WhispererSystem.ENABLED must remain False (got {WhispererSystem.ENABLED})"
+        assert WhispererSystem.ENABLED is True, (
+            f"Root Below contextual Andras/book dialogue must remain enabled (got {WhispererSystem.ENABLED})"
         )
 
         # 2. Boss combat taunts loop in src/game/states/game_state.py
