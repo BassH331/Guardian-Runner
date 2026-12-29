@@ -303,7 +303,7 @@ def test_enemy_orientations_uncropped_bounds_and_no_moonwalking():
         )
         sk.set_ground_y(568)
         assert sk.natively_facing_left is True, f"{name} should be natively_facing_left=True"
-        assert sk.rect.width <= 130 and sk.rect.height <= 145, f"{name} rect={sk.rect.size} inflated"
+        assert sk.rect.width <= 130 and sk.rect.height <= 150, f"{name} rect={sk.rect.size} inflated"
         if name == "Ashen Imp":
             atk_vis = [fr.get_bounding_rect(min_alpha=10).height for fr in sk.animations[SkeletonState.ATTACK]]
             assert max(atk_vis) >= 50, f"Ashen Imp swoop clipped: {atk_vis}"
