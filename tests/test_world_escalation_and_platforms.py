@@ -412,24 +412,20 @@ def test_boss_and_npc_hitboxes_and_retreat_orientations():
 
 
 def test_story_pacing_unique_npc_cast_and_soul_quota():
-    """Verify 8 story-staged spawn zones, distinct NPC sprites, 4 checkpoints, and non-blocking soul quota."""
+    """Verify five current spawn stages, distinct NPC sprites, checkpoints, and non-blocking soul quota."""
     level = json.loads((REPO_ROOT / "game_data" / "level_1.json").read_text(encoding="utf-8"))
     zones = level["spawn_zones"]
-    assert len(zones) == 8
+    assert len(zones) == 5
 
-    # Exploders/eyes only debut after Zone 2A / 3A / 4A story build-ups
-    z2a_names = {v["enemy_name"] for v in zones[2]["variants"]}
-    z2b_names = {v["enemy_name"] for v in zones[3]["variants"]}
-    z3a_names = {v["enemy_name"] for v in zones[4]["variants"]}
-    z3b_names = {v["enemy_name"] for v in zones[5]["variants"]}
-    z4a_names = {v["enemy_name"] for v in zones[6]["variants"]}
-    z4b_names = {v["enemy_name"] for v in zones[7]["variants"]}
-    assert "Bloated Blight-Bomber" not in z2a_names and "Bloated Blight-Bomber" in z2b_names
-    assert "Flying Demon Eye" not in z3a_names and "Flying Demon Eye" in z3b_names
-    assert "Bloated Rift-Bomber" not in z4a_names and "Bloated Rift-Bomber" in z4b_names
-    assert "Flying Rift Demon Eye" not in z4a_names and "Flying Rift Demon Eye" in z4b_names
+    zone_names = [{v["enemy_name"] for v in zone["variants"]} for zone in zones]
+    # Ashen Imps arrive in the middle forest stages; the Rift bomber and flying eye
+    # are reserved for the final approach to the Hollowed Warden.
+    assert "Ashen Imp" not in zone_names[0] and "Ashen Imp" in zone_names[2]
+    assert "Bloated Rift-Bomber" not in zone_names[3] and "Bloated Rift-Bomber" in zone_names[4]
+    assert "Flying Rift Demon Eye" not in zone_names[3] and "Flying Rift Demon Eye" in zone_names[4]
+    assert "Plague Flies" in zone_names[0] and "Plague Flies" in zone_names[1]
 
-    # All 5 world_event NPCs have unique sprite assets (no Moonstone Keeper clones)
+    # All five named NPCs have unique sprite assets.
     npc_sprites = [
         e["params"].get("sprite_dir")
         for e in level["world_events"]
@@ -439,7 +435,7 @@ def test_story_pacing_unique_npc_cast_and_soul_quota():
     assert len(set(npc_sprites)) == 5
     assert len(level["checkpoints"]) == 4
 
-    # Soul quota betrayal popup is enabled and does not prematurely mark _level_complete = True
+    # Soul quota betrayal popup is enabled and does not prematurely complete the level.
     from src.game.systems.popup_scene_manager import PopupSceneManager
     PopupSceneManager.reset_instance()
     psm = PopupSceneManager.get_instance()
