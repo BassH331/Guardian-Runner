@@ -91,9 +91,9 @@ class StorylineConfigManager:
         })
 
     def get_boss_hierarchy(self) -> List[str]:
-        """Return 5-boss progression hierarchy list."""
+        """Return the four canonical Level 1 boss encounter keys."""
         return self.data.get("boss_hierarchy", [
-            "green_monster", "gatekeeper", "necromancer", "fire_wizard", "dark_ronin"
+            "BloodZombie", "Gatekeeper", "FireWizard", "DarkRonin"
         ])
 
     def get_whisperers(self) -> Dict[str, Any]:
