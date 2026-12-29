@@ -793,12 +793,7 @@ class GameState(PlayingState):
 
         # Switch to high-stakes Boss Combat Music (or Final Boss Music for The Hollowed Warden / DarkRonin)
         class_name = type(boss).__name__
-        stripped_title = title.removeprefix("The ").strip()
-        _enc_key = (
-            stripped_title
-            if stripped_title in self.boss_encounter_manager._dialogue_config
-            else (title if title in self.boss_encounter_manager._dialogue_config else class_name)
-        )
+        _enc_key = self._resolve_boss_story_key(title, class_name)
         sounds_dict = getattr(self.audio_manager, "master_audio_config", {}).get("sounds", {})
         is_final = self.boss_encounter_manager.is_final_boss(_enc_key) or class_name == "DarkRonin"
         boss_track = "final_boss_music" if (is_final and "final_boss_music" in sounds_dict) else (
@@ -1557,13 +1552,8 @@ class GameState(PlayingState):
 
             # ── Boss death line & sequence advance (Sub-task 4) ──────────────
             _boss_title: str = getattr(enemy, "boss_title", "")
-            _stripped = _boss_title.removeprefix("The ").strip()
             _class_name = type(enemy).__name__
-            _death_key = (
-                _stripped
-                if _stripped in self.boss_encounter_manager._dialogue_config
-                else _class_name
-            )
+            _death_key = self._resolve_boss_story_key(_boss_title, _class_name)
             self.boss_encounter_manager.advance_sequence()
 
             # Clear active boss & record death line for The Eye live bridge
@@ -1657,6 +1647,30 @@ class GameState(PlayingState):
             spawn_zone=getattr(boss, "spawn_zone", None)
         ))
 
+    def _resolve_boss_story_key(self, title: str, class_name: str) -> str:
+        """Resolve renamed Level 1 boss titles to their canonical story/config keys.
+
+        The Root Below renames the GreenMonster encounter to Stone-Root Guardian,
+        while its established dialogue and relic key remains Gatekeeper.
+        """
+        dialogue_keys = set(getattr(self, "_storyline_cfg", {}).get("boss_dialogue", {}))
+        relic_keys = set(getattr(self, "_storyline_cfg", {}).get("relic_boss_map", {}))
+        valid_keys = dialogue_keys | relic_keys
+
+        stripped_title = title.removeprefix("The ").strip()
+        if stripped_title in valid_keys:
+            return stripped_title
+        if title in valid_keys:
+            return title
+
+        class_aliases = {
+            "GreenMonster": "Gatekeeper",
+        }
+        alias = class_aliases.get(class_name)
+        if alias in valid_keys:
+            return alias
+        return class_name
+
     def _emit_relic_drops(self, enemy) -> None:
         """Emit RelicDropped events for every relic bound to the defeated boss.
 
@@ -1672,11 +1686,11 @@ class GameState(PlayingState):
 
         # Build lookup keys in priority order.
         boss_title: str = getattr(enemy, "boss_title", "")
-        stripped_title = boss_title.removeprefix("The ").strip()
         class_name = type(enemy).__name__
+        story_key = self._resolve_boss_story_key(boss_title, class_name)
 
         relics: list[dict] = (
-            relic_boss_map.get(stripped_title)
+            relic_boss_map.get(story_key)
             or relic_boss_map.get(boss_title)
             or relic_boss_map.get(class_name)
             or []
