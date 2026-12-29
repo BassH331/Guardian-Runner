@@ -174,11 +174,11 @@ def test_story_state_chapters_and_relic_reveal_state():
     with open(story_path, "r", encoding="utf-8") as f:
         story = json.load(f)
 
-    relic_data = dict(story["relics"]["candoras_tear"])
+    relic_data = dict(story["relics"]["the_heart"])
     relic_data["_corruption_value"] = 45.0
     relic_data["_corruption_delta"] = -20.0
 
-    reveal = RelicRevealState(None, "candoras_tear", relic_data)
+    reveal = RelicRevealState(None, "the_heart", relic_data)
     reveal.on_enter()
     reveal.update(0.2)
     reveal.draw(surf)
