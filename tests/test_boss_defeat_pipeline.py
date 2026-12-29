@@ -99,7 +99,7 @@ class TestBossDefeatPipeline(unittest.TestCase):
 
         # Check relic was queued
         self.assertTrue(len(game_state.relic_manager._pending_drops) > 0 or
-                        "shattered_gauntlet" in game_state.relic_manager._collected)
+                        any(relic_id in game_state.relic_manager._collected for relic_id in ("the_sight", "the_grasp", "the_veil", "the_heart", "the_crown")))
 
         # Step 5 frames of update & draw to ensure no state machine or overlay crashes
         screen = pg.display.get_surface()
