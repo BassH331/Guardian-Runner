@@ -38,19 +38,24 @@ def test_skeleton_kills_give_zero_corruption():
     assert cm.value == 10.0, "Skeleton kill should give 0 corruption"
 
 
-def test_blood_zombie_relic_drops_canonical():
-    """Verify storyline_config.json drops canonical Bark of Great One and The EYE."""
+def test_boss_relic_drops_match_canonical_binding_relics():
+    """Every Level 1 boss awards only its assigned Root Below binding relics."""
     with open("game_data/storyline_config.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    bz_drops = data.get("relic_boss_map", {}).get("BloodZombie", [])
-    relic_ids = [d["relic_id"] if isinstance(d, dict) else d for d in bz_drops]
-    assert "bark_of_the_great_one" in relic_ids
-    assert "the_eye" in relic_ids
-
+    expected = {
+        "BloodZombie": {"the_sight"},
+        "Gatekeeper": {"the_grasp"},
+        "FireWizard": {"the_veil", "the_heart"},
+        "DarkRonin": {"the_crown"},
+    }
     relics = data.get("relics", {})
-    assert "bark_of_the_great_one" in relics
-    assert "the_eye" in relics
+    assert set(relics) == {"the_sight", "the_grasp", "the_veil", "the_heart", "the_crown"}
+
+    for boss, expected_ids in expected.items():
+        drops = data.get("relic_boss_map", {}).get(boss, [])
+        actual_ids = {drop["relic_id"] if isinstance(drop, dict) else drop for drop in drops}
+        assert actual_ids == expected_ids, f"{boss} relic drops do not match the canonical story"
 
 
 def test_demon_time_system_unlock_and_activation():
