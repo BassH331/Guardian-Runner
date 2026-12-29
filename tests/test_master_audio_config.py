@@ -39,9 +39,7 @@ class TestMasterAudioConfig(unittest.TestCase):
         
         self.assertGreater(len(audio_mgr.master_audio_config.get("sounds", {})), 0)
         registered_sounds = audio_mgr.master_audio_config["sounds"]
-        self.assertIn("roll", registered_sounds)
-        self.assertIn("skeleton_spawn", registered_sounds)
-        self.assertIn("jump", registered_sounds)
+        self.assertTrue({"background_music", "game_loop", "burning_village", "night_sounds", "forest"} <= set(registered_sounds))
 
     def test_player_audio_config_roll_mapping(self):
         with open("game_data/player_audio_config.json", "r") as f:
@@ -77,8 +75,9 @@ class TestMasterAudioConfig(unittest.TestCase):
         }
         audio_mgr = AudioManager()
         audio_mgr.master_audio_config = test_config
-        self.assertIn("collision_player_bat", audio_mgr.master_audio_config["sounds"])
+        self.assertIn("collision_player_bat", audio_mgr.master_audio_config["sound_metadata"])
         self.assertEqual(audio_mgr.master_audio_config["sound_metadata"]["collision_player_bat"]["category"], "COLLISION")
+        self.assertEqual(audio_mgr.master_audio_config["collision_map"]["bat"], "collision_player_bat")
 
 if __name__ == "__main__":
     unittest.main()
