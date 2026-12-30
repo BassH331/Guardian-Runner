@@ -25,6 +25,7 @@ from src.game.entities.fire_wizard import FireWizard
 from src.game.entities.green_monster import GreenMonster
 from src.game.entities.boss_manager import BossManager
 from src.game.ui import ObjectiveTriggerManager
+from src.game.ui.cinematic_video_player import CinematicVideoPlayer
 from src.game.ui.hud_overlay import HUDOverlay
 from src.game.effects.vfx_manager import VisualEffectManager
 from src.game.effects.trippy_zoom import TrIPPyZoomEffect
@@ -159,6 +160,11 @@ class GameState(PlayingState):
         self._resumed_from_save: bool = False
         self._death_auto_saved: bool = False
         self._current_bg_music_track: Optional[str] = None
+        
+        # In-game cinematic video playback (Ancient Book / BloodZombie eye relic).
+        self._video_player: Optional[CinematicVideoPlayer] = None
+        # BloodZombie's The Sight relic drop, deferred until the player accepts Andras's offer.
+        self._pending_sight_relic: Optional[dict] = None
         
         # Attach audio manager to CombatCollisionLogger singleton
         from src.game.audio import CombatCollisionLogger
@@ -1137,6 +1143,7 @@ class GameState(PlayingState):
         
     def on_exit(self) -> None:
         """Cleanup when leaving gameplay state."""
+        self._stop_cinematic_video()
         if self.bg_music_channel_id is not None:
             self.audio_manager.stop_sound(self.bg_music_channel_id)
             self.bg_music_channel_id = None
@@ -1162,6 +1169,11 @@ class GameState(PlayingState):
         Args:
             event: Pygame event to process.
         """
+        # While a fullscreen cinematic video is playing, only skip input is captured.
+        if self._video_player is not None and self._video_player.is_playing:
+            if self._video_player.handle_event(event):
+                return
+
         # While relic reveal cutscene overlay is active, capture input (keyboard, mouse, gamepad)
         if hasattr(self, "relic_reveal_overlay") and self.relic_reveal_overlay and self.relic_reveal_overlay.is_active:
             if self.relic_reveal_overlay.handle_event(event):
@@ -1575,6 +1587,13 @@ class GameState(PlayingState):
                 and hasattr(self, "cinematic_narrative_overlay")
             ):
                 self._andras_intro_shown = True
+                # Defer The Sight relic drop until the player accepts Andras's offer,
+                # so automatic collection cannot interrupt the eye-relic video or choice.
+                self._pending_sight_relic = {
+                    "relic_id": "the_sight",
+                    "corruption_delta": 10.0,
+                    "boss_name": "BloodZombie",
+                }
                 _sprite_path = (
                     getattr(enemy, "_base_path", None)
                     or getattr(enemy, "sprite_root", None)
@@ -1594,7 +1613,13 @@ class GameState(PlayingState):
             # ─────────────────────────────────────────────────────────────────
 
             # ── Relic Drop ───────────────────────────────────────────────────
-            self._emit_relic_drops(enemy)
+            # BloodZombie's The Sight is deferred until the player accepts Andras's
+            # offer (granted via _grant_bloodzombie_sight). All other bosses keep
+            # their normal automatic drop behaviour.
+            if _class_name == "BloodZombie" and self._pending_sight_relic is not None:
+                pass  # Deferred — emitted on sight acceptance.
+            else:
+                self._emit_relic_drops(enemy)
             # ─────────────────────────────────────────────────────────────────
 
             # ── Final Boss → queue FinalBossDefeated after all relics resolve ─
@@ -1670,6 +1695,98 @@ class GameState(PlayingState):
         if alias in valid_keys:
             return alias
         return class_name
+
+    # ── Cinematic video playback ──────────────────────────────────────
+
+    def _load_cinematic_config(self) -> dict:
+        """Load video/audio paths from game_data/cinematic_videos.json."""
+        import json
+
+        try:
+            with open(os.path.join("game_data", "cinematic_videos.json"), "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+
+    def _play_cinematic_video(self, key: str, on_complete) -> None:
+        """Start fullscreen playback of the configured cinematic (or fail silently)."""
+        self._stop_cinematic_video()
+        config = self._load_cinematic_config()
+        entry = config.get(key, {}) if isinstance(config, dict) else {}
+        video_path = entry.get("video")
+        audio_path = entry.get("audio")
+        if not video_path:
+            print(f"[GameState] No video configured for cinematic key '{key}'")
+            if on_complete is not None:
+                try:
+                    on_complete()
+                except Exception:
+                    pass
+            return
+        self._video_player = CinematicVideoPlayer(
+            (self.width, self.height),
+            on_complete=on_complete,
+        )
+        if not self._video_player.play(video_path, audio_path):
+            print(f"[GameState] Failed to start cinematic video '{key}'")
+            self._video_player = None
+            if on_complete is not None:
+                try:
+                    on_complete()
+                except Exception:
+                    pass
+
+    def _stop_cinematic_video(self) -> None:
+        """Stop any active cinematic playback and release its resources."""
+        if self._video_player is not None:
+            self._video_player.stop()
+            self._video_player = None
+
+    def _on_ancient_book_video_complete(self) -> None:
+        """Ancient Book video finished or was skipped: clear the void and resume."""
+        self.in_magic_void = False
+        self._stop_cinematic_video()
+
+    def _on_bloodzombie_video_complete(self) -> None:
+        """BloodZombie eye-relic video finished or was skipped: show the Andras choice."""
+        self.in_magic_void = False
+        self._stop_cinematic_video()
+        self._show_andras_sight_choice()
+
+    def _grant_bloodzombie_sight(self) -> None:
+        """Grant The Sight through the existing relic system (called on acceptance)."""
+        pending = self._pending_sight_relic
+        if pending is None or self.relic_manager.is_collected("the_sight"):
+            self._pending_sight_relic = None
+            return
+        from src.game.systems.custom_events import RelicDropped
+
+        self.event_bus.emit(
+            RelicDropped(
+                relic_id=pending["relic_id"],
+                corruption_delta=float(pending["corruption_delta"]),
+                boss_name=pending.get("boss_name", "BloodZombie"),
+            )
+        )
+        self._pending_sight_relic = None
+
+    def _show_andras_sight_choice(self) -> None:
+        """Display the existing Andras offer of The Sight after the eye-relic video."""
+        self.in_magic_void = True
+        andras_event = {
+            "speaker_name": "Andras",
+            "avatar_sprite": "assets/Agis",
+            "dialogue_text": (
+                "An ordinary scythe carried you further than most, Dain. "
+                "Yet deeper in Elderwood wait things no farm blade will stop — including guardians who distrust your blood. "
+                "Take The Sight before your father's trail disappears."
+            ),
+            "option_1_label": "[1] Accept The Sight",
+            "option_1_buff": {"accept_sight": True},
+            "option_2_label": "[2] Refuse His Aid",
+            "option_2_buff": {"refuse_sight": True},
+        }
+        self.cinematic_narrative_overlay.activate(andras_event, self._on_sight_choice_made)
 
     def _emit_relic_drops(self, enemy) -> None:
         """Emit RelicDropped events for every relic bound to the defeated boss.
@@ -1794,6 +1911,11 @@ class GameState(PlayingState):
                     self.cinematic_narrative_overlay.activate(evt, self._apply_narrative_choice_buff)
             except Exception:
                 pass
+
+        # Freeze gameplay while a fullscreen cinematic video is playing.
+        if self._video_player is not None and self._video_player.is_playing:
+            self._video_player.update(dt)
+            return
 
         # Freeze gameplay while tutorial, objective, or relic reveal overlay is active
         if hasattr(self, "relic_reveal_overlay") and self.relic_reveal_overlay and self.relic_reveal_overlay.is_active:
@@ -2101,40 +2223,13 @@ class GameState(PlayingState):
                 npc.trigger_cinematic_now = False
                 if hasattr(self, "cinematic_narrative_overlay"):
                     if getattr(npc, "is_magic_book", False):
-                        # ── The Magic Book: Opening Ritual & Andras' Contact ──
+                        # ── The Magic Book: Ancient Book cinematic video ──
                         self.in_magic_void = True  # Screen void darkness
                         npc.kill()  # Despawn book entity from the world
-
-                        book_ritual_event = {
-                            "is_book_ritual": True,
-                            "book_image_path": "assets/graphics/Magic Books interface/book interface7.png",
-                            "speaker_name": "THE ANCIENT BOOK",
-                            "runic_text": "— THE CUSTODIAN SEAL —",
-                            "dialogue_text": (
-                                "Leather older than memory warms against your palm. Inside, a worn wood-carving matches "
-                                "the survival sign your adoptive father taught you — pressed beside a binding circle."
-                            ),
-                            "option_1_label": "[SPACE] Turn the Page",
-                            "option_1_buff": {"book_ritual_complete": True},
-                            "duration": 0.0,
-                        }
-
-                        def _on_ritual_complete(buff_data):
-                            # Transition directly to Andras's calm contact through the Ancient Book
-                            pact_event = {
-                                "speaker_name": "Andras",
-                                "avatar_sprite": "assets/Agis",
-                                "dialogue_text": (
-                                    "Peace, Dain. I felt your bloodline step off the settlement road. "
-                                    "Your adoptive father came hunting a way to mend the weakening root before he vanished. "
-                                    "Carry these pages deeper into Elderwood — let me help you survive long enough to reach him."
-                                ),
-                                "option_1_label": "[SPACE] Keep Reading",
-                                "option_1_buff": {"close_overlay_only": True, "clear_magic_void": True, "book_ponder": True}
-                            }
-                            self.cinematic_narrative_overlay.activate(pact_event, self._on_pact_choice)
-
-                        self.cinematic_narrative_overlay.activate(book_ritual_event, _on_ritual_complete)
+                        self._play_cinematic_video(
+                            "ancient_book",
+                            self._on_ancient_book_video_complete,
+                        )
                         # ─────────────────────────────────────────────────────
                     else:
                         # Regular Andras encounter (or old intro fallback)
@@ -2479,27 +2574,20 @@ class GameState(PlayingState):
         # ─────────────────────────────────────────────────────────────────
 
     def _on_first_boss_death_complete(self, buff_data: dict) -> None:
-        """After Boss 1 falls, Andras calmly offers The Sight to trace hidden paths."""
+        """After Boss 1 falls, play the eye-relic cinematic, then offer The Sight."""
         self.in_magic_void = True
-        andras_event = {
-            "speaker_name": "Andras",
-            "avatar_sprite": "assets/Agis",
-            "dialogue_text": (
-                "An ordinary scythe carried you further than most, Dain. "
-                "Yet deeper in Elderwood wait things no farm blade will stop — including guardians who distrust your blood. "
-                "Take The Sight before your father's trail disappears."
-            ),
-            "option_1_label": "[1] Accept The Sight",
-            "option_1_buff": {"accept_sight": True},
-            "option_2_label": "[2] Refuse His Aid",
-            "option_2_buff": {"refuse_sight": True},
-        }
-        self.cinematic_narrative_overlay.activate(andras_event, self._on_sight_choice_made)
+        self._play_cinematic_video(
+            "bloodzombie_eye_relic",
+            self._on_bloodzombie_video_complete,
+        )
 
     def _on_sight_choice_made(self, buff_data: dict) -> None:
         """Handle the player's response to Andras's offer of The Sight."""
         if buff_data.get("accept_sight") or buff_data.get("accept_eye"):
-            self._show_sight_binding_ritual()
+            # Grant The Sight through the existing relic system (corruption + Demon Time
+            # are applied once by the relic manager). Do not show a second relic cinematic.
+            self._grant_bloodzombie_sight()
+            self.in_magic_void = False
         else:
             self.in_magic_void = True
             refuse_event = {
@@ -2519,7 +2607,8 @@ class GameState(PlayingState):
 
     def _show_sight_binding_ritual(self) -> None:
         """Book opens to reveal how The Sight strengthens perception and deepens connection."""
-        self.corruption_manager.add(10.0)
+        # Corruption for The Sight is applied once by the relic manager on collection
+        # (see _grant_bloodzombie_sight); do not add it here again.
         ritual_event = {
             "is_book_ritual": True,
             "book_image_path": "assets/graphics/Magic Books interface/book interface7.png",
@@ -2776,6 +2865,10 @@ class GameState(PlayingState):
         # Draw Relic Reveal Cutscene Overlay (Lore Panel & Dim Backdrop)
         if hasattr(self, "relic_reveal_overlay") and self.relic_reveal_overlay and self.relic_reveal_overlay.is_active:
             self.relic_reveal_overlay.draw(surface)
+
+        # Draw fullscreen cinematic video on top of everything while playing.
+        if self._video_player is not None:
+            self._video_player.draw(surface)
 
     def _apply_narrative_choice_buff(self, buff_data: dict) -> None:
         """Apply narrative choice stat modifications selected in CinematicNarrativeOverlay."""

@@ -1,0 +1,14 @@
+{
+  "intro": {
+    "video": "assets/video/Game_intro.mp4",
+    "audio": null
+  },
+  "ancient_book": {
+    "video": "assets/video/Ancient_book.mp4",
+    "audio": null
+  },
+  "bloodzombie_eye_relic": {
+    "video": "assets/video/eye_relic.mp4",
+    "audio": null
+  }
+}

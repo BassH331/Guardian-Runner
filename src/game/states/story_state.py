@@ -8,6 +8,7 @@ atmospheric backdrop, multi-beat narrative progression, and pulsing continue pro
 
 from __future__ import annotations
 
+import json
 import math
 import os
 from typing import Optional
@@ -16,6 +17,9 @@ import pygame as pg
 from v3x_zulfiqar_gideon import State, AssetManager
 from src.game.ui.animated_dialogue_renderer import AnimatedDialogueRenderer
 from src.game.audio.voiceover_manager import VoiceoverManager
+from src.game.ui.cinematic_video_player import CinematicVideoPlayer
+
+CINEMATIC_CONFIG_PATH = os.path.join("game_data", "cinematic_videos.json")
 
 
 class StoryState(State):
@@ -159,14 +163,10 @@ class StoryState(State):
         # Voiceover for prologue narration  -  disabled until WAV assets are recorded.
         self._voiceover = VoiceoverManager()
 
-        # Intro video playback state (active only when text is None and intro.mp4 exists)
+        # Intro video playback (active only when text is None).
         self._allow_video: bool = (text is None)
+        self._video_player: Optional[CinematicVideoPlayer] = None
         self._video_mode: bool = False
-        self._video_reader = None
-        self._video_size: tuple[int, int] = (1280, 720)
-        self._video_fps: float = 24.0
-        self._video_accum: float = 0.0
-        self._video_surf: Optional[pg.Surface] = None
 
     def _load_chapter(self, idx: int) -> None:
         """Load the specified prologue chapter into the typewriter renderer."""
@@ -215,50 +215,45 @@ class StoryState(State):
         if hasattr(self.manager, "audio_manager") and self.manager.audio_manager:
             self.manager.audio_manager.play_music("background_music", volume=0.45)
 
+    def _load_cinematic_config(self) -> dict:
+        """Load video/audio paths from game_data/cinematic_videos.json."""
+        try:
+            with open(CINEMATIC_CONFIG_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+
     def _start_intro_video(self) -> bool:
-        video_path = "assets/video/intro.mp4"
-        if not self._allow_video or not os.path.exists(video_path) or pg.display.get_surface() is None:
+        config = self._load_cinematic_config()
+        intro = config.get("intro", {}) if isinstance(config, dict) else {}
+        video_path = intro.get("video", "assets/video/intro.mp4")
+        audio_path = intro.get("audio")
+        if not self._allow_video or not video_path or pg.display.get_surface() is None:
             return False
         try:
-            import imageio_ffmpeg
-            reader = imageio_ffmpeg.read_frames(video_path)
-            meta = next(reader)
-            self._video_size = tuple(meta["size"])
-            self._video_fps = float(meta.get("fps") or 24.0)
-            self._video_reader = reader
-            self._video_accum = 0.0
-            first_bytes = next(reader, None)
-            if first_bytes is None:
-                self._stop_intro_video()
-                return False
-            surf = pg.image.frombuffer(first_bytes, self._video_size, "RGB").convert()
-            if surf.get_size() != (self.width, self.height):
-                surf = pg.transform.scale(surf, (self.width, self.height))
-            self._video_surf = surf
-            self._video_mode = True
-            audio_path = "assets/video/intro_audio.wav"
-            if os.path.exists(audio_path) and pg.mixer.get_init():
-                try:
-                    pg.mixer.music.load(audio_path)
-                    pg.mixer.music.set_volume(0.85)
-                    pg.mixer.music.play()
-                except Exception:
-                    pass
-            return True
+            self._video_player = CinematicVideoPlayer(
+                (self.width, self.height),
+                on_complete=self._on_intro_video_complete,
+            )
+            if self._video_player.play(video_path, audio_path):
+                self._video_mode = True
+                return True
+            self._video_player = None
+            return False
         except Exception as e:
             print(f"[StoryState] Intro video fallback to chapters: {e}")
-            self._stop_intro_video()
+            self._stop_video_mode()
             return False
 
-    def _stop_intro_video(self, keep_surface: bool = False) -> None:
-        if not keep_surface:
-            self._video_mode = False
-        if self._video_reader is not None:
-            try:
-                self._video_reader.close()
-            except Exception:
-                pass
-            self._video_reader = None
+    def _on_intro_video_complete(self) -> None:
+        """Fired once when the intro video ends naturally or is skipped."""
+        self.is_exiting = True
+
+    def _stop_video_mode(self) -> None:
+        self._video_mode = False
+        if self._video_player is not None:
+            self._video_player.stop()
+            self._video_player = None
         if pg.mixer.get_init():
             try:
                 pg.mixer.music.stop()
@@ -266,7 +261,7 @@ class StoryState(State):
                 pass
 
     def on_exit(self):
-        self._stop_intro_video()
+        self._stop_video_mode()
 
     # ── Events ───────────────────────────────────────────────────────────────
 
@@ -277,7 +272,8 @@ class StoryState(State):
                 or (event.type == pg.JOYBUTTONDOWN and event.button in (0, 1, 7))
             )
             if skip_pressed and self.elapsed >= 0.4 and not self.is_exiting:
-                self._stop_intro_video(keep_surface=True)
+                if self._video_player is not None:
+                    self._video_player.skip()
                 self.is_exiting = True
             return
 
@@ -310,25 +306,16 @@ class StoryState(State):
             self.alpha = min(255.0, self.alpha + self.fade_speed * dt_sec)
 
         if self._video_mode:
-            if self._video_reader is not None and not self.is_exiting:
-                frame_dur = 1.0 / max(1.0, self._video_fps)
-                self._video_accum += dt_sec
-                while self._video_accum >= frame_dur:
-                    self._video_accum -= frame_dur
-                    try:
-                        raw = next(self._video_reader)
-                        surf = pg.image.frombuffer(raw, self._video_size, "RGB").convert()
-                        if surf.get_size() != (self.width, self.height):
-                            surf = pg.transform.scale(surf, (self.width, self.height))
-                        self._video_surf = surf
-                    except StopIteration:
-                        self._stop_intro_video(keep_surface=True)
-                        self.is_exiting = True
-                        break
+            if (
+                self._video_player is not None
+                and self._video_player.is_playing
+                and not self.is_exiting
+            ):
+                self._video_player.update(dt_sec)
             if self.is_exiting:
                 self.exit_alpha += 450.0 * dt_sec
                 if self.exit_alpha >= 255.0:
-                    self._stop_intro_video(keep_surface=False)
+                    self._stop_video_mode()
                     self.finish("NEW_GAME")
             return
 
@@ -358,9 +345,9 @@ class StoryState(State):
     # ── Draw ─────────────────────────────────────────────────────────────────
 
     def draw(self, surface: pg.Surface):
-        if self._video_mode and self._video_surf is not None:
+        if self._video_mode and self._video_player is not None:
             surface.fill((0, 0, 0))
-            surface.blit(self._video_surf, (0, 0))
+            self._video_player.draw(surface)
             if self.elapsed >= 0.8:
                 skip_str = "[ SPACE / ESC ] SKIP INTRO"
                 s_surf = self.prompt_font.render(skip_str, True, (235, 215, 165))
