@@ -200,11 +200,14 @@ class HitboxEditorApp:
         level_files = sorted(glob.glob("game_data/level_*.json"))
 
         def add_config(config):
-            key = config["key"]
-            if key in added_keys:
+            # Catalogue rows may share a runtime registry key (for example all
+            # spawn-zone Skeleton variants share "skeleton"), so deduplicate by
+            # row identity while retaining the actual registry key for saving.
+            identity = config.get("row_key", config["key"])
+            if identity in added_keys:
                 return
             self.entity_configs.append(config)
-            added_keys.add(key)
+            added_keys.add(identity)
 
         for filepath in level_files:
             try:
