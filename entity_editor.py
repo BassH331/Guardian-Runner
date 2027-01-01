@@ -443,6 +443,7 @@ class HitboxEditorApp:
         # so changing the registry slider would not affect the in-game sprite size.
         level_scale = config.get("params", {}).get("scale")
         self.sliders["scale"].disabled = level_scale is not None
+        self.sliders["scale"].label = "Scale (level locked)" if level_scale is not None else "Scale Factor"
         self.sliders["scale"].val = float(level_scale) if level_scale is not None else margins.scale
         
         # Update other sliders from loaded margins
