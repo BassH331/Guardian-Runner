@@ -159,18 +159,17 @@ class HitboxEditorApp:
         # Dynamically scan for actual game entities
         self.entity_configs: list[dict[str, Any]] = [
             {"key": "player", "label": "Player", "type": "player"},
-            {"key": "skeleton", "label": "Skeleton", "type": "skeleton"},
-            {"key": "enemy", "label": "Enemy (Bat)", "type": "enemy"},
         ]
         self.scan_level_files()
 
-        # Build sidebar buttons
-        self.sidebar_buttons = []
-        for idx, config in enumerate(self.entity_configs):
-            btn_y = 100 + idx * 60
-            self.sidebar_buttons.append(
-                Button(config["label"], 30, btn_y, 200, 45, lambda idx=idx: self.select_entity(idx))
-            )
+        # Scrollable catalogue: button positions are recalculated from the scroll offset.
+        self.sidebar_viewport = pg.Rect(20, 90, 220, SCREEN_H - 110)
+        self.sidebar_scroll = 0
+        self.sidebar_item_height = 58
+        self.sidebar_buttons = [
+            Button(config["label"], 30, 0, 200, 45, lambda idx=idx: self.select_entity(idx))
+            for idx, config in enumerate(self.entity_configs)
+        ]
         
         # Right action buttons
         self.action_buttons = [
@@ -192,182 +191,140 @@ class HitboxEditorApp:
         HitboxRegistry.begin_transaction()
 
     def scan_level_files(self):
-        """Scans all level configuration JSONs in game_data to find actual game NPCs and bosses."""
-        added_keys = {"player", "skeleton", "enemy"}
-        
-        level_files = glob.glob("game_data/level_*.json")
+        """
+        Build the editor catalogue from entities configured in game_data/level_*.json.
+        No class/asset-folder fallbacks are added: an entity must be referenced by a
+        level world event or an active spawn-zone variant to appear here.
+        """
+        added_keys = {"player"}
+        level_files = sorted(glob.glob("game_data/level_*.json"))
+
+        def add_config(config):
+            key = config["key"]
+            if key in added_keys:
+                return
+            self.entity_configs.append(config)
+            added_keys.add(key)
+
         for filepath in level_files:
             try:
-                with open(filepath, "r") as f:
+                with open(filepath, "r", encoding="utf-8") as f:
                     level_data = json.load(f)
-                
-                # Scan world_events for NPCs and bosses
-                world_events = level_data.get("world_events", [])
-                for event in world_events:
+
+                # Bat groups are configured separately from spawn_zones.
+                if level_data.get("bat_spawn"):
+                    add_config({
+                        "key": "enemy",
+                        "label": "Enemy (Bat)",
+                        "type": "enemy",
+                        "params": {},
+                    })
+
+                # Every configured spawn-zone variant is a real candidate for gameplay.
+                # Sprite-sheet variants use the same Skeleton runtime class and shared
+                # "skeleton" hitbox registry entry used by gameplay.
+                for zone in level_data.get("spawn_zones", []):
+                    for variant in zone.get("variants", []):
+                        enemy_name = variant.get("enemy_name")
+                        if not enemy_name:
+                            continue
+                        params = dict(variant)
+                        params.setdefault("tier", zone.get("tier", "minion"))
+                        # Keep a stable, unique catalogue row per displayed enemy name.
+                        # All spawn-zone Skeleton variants intentionally share the
+                        # runtime's "skeleton" hitbox configuration.
+                        row_key = f"spawn_variant:{enemy_name.strip().lower()}"
+                        add_config({
+                            "key": "skeleton",
+                            "row_key": row_key,
+                            "label": enemy_name,
+                            "type": "skeleton",
+                            "params": params,
+                            "source_level": os.path.basename(filepath),
+                        })
+
+                # Distance-triggered NPC and boss entities.
+                for event in level_data.get("world_events", []):
                     etype = event.get("type")
+                    params = dict(event.get("params", {}))
+
                     if etype == "npc":
-                        params = event.get("params", {})
-                        npc_type = params.get("npc_type")
-                        
+                        npc_type = params.get("npc_type", "generic")
                         if npc_type == "wizard":
                             key = "wizard_npc"
-                            if key not in added_keys:
-                                self.entity_configs.append({
-                                    "key": key,
-                                    "label": params.get("title", "Wizard NPC"),
-                                    "type": "wizard_npc",
-                                    "params": params
-                                })
-                                added_keys.add(key)
-                        
+                            label = params.get("title", "Wizard NPC")
+                            entity_type = "wizard_npc"
                         elif npc_type == "generic":
-                            sprite_dir = params.get("sprite_dir")
-                            if sprite_dir:
-                                folder_name = os.path.basename(sprite_dir.rstrip("/"))
-                                if folder_name.lower() == "idle":
-                                    parent_dir = os.path.dirname(sprite_dir.rstrip("/"))
-                                    folder_name = os.path.basename(parent_dir)
-                                key = f"generic_npc_{folder_name.lower()}"
-                                
-                                if key not in added_keys:
-                                    self.entity_configs.append({
-                                        "key": key,
-                                        "label": params.get("title", "Generic NPC"),
-                                        "type": "generic_npc",
-                                        "params": params
-                                    })
-                                    added_keys.add(key)
+                            sprite_dir = params.get("sprite_dir", "")
+                            if not sprite_dir:
+                                continue
+                            folder_name = os.path.basename(sprite_dir.rstrip("/\\"))
+                            if folder_name.lower() == "idle":
+                                folder_name = os.path.basename(os.path.dirname(sprite_dir.rstrip("/\\")))
+                            key = f"generic_npc_{folder_name.lower()}"
+                            label = params.get("title", "Generic NPC")
+                            entity_type = "generic_npc"
+                        else:
+                            continue
+                        add_config({
+                            "key": key,
+                            "label": label,
+                            "type": entity_type,
+                            "params": params,
+                            "source_level": os.path.basename(filepath),
+                        })
+
                     elif etype == "boss":
-                        params = event.get("params", {})
                         sprite_dir = params.get("sprite_dir") or ""
                         if sprite_dir:
-                            folder_name = os.path.basename(sprite_dir.rstrip("/"))
+                            folder_name = os.path.basename(sprite_dir.rstrip("/\\"))
                             if folder_name.lower() in ("idle", "walk", "run", "fly", "1atk", "2atk", "hurt", "death"):
-                                parent_dir = os.path.dirname(sprite_dir.rstrip("/"))
-                                folder_name = os.path.basename(parent_dir)
+                                folder_name = os.path.basename(os.path.dirname(sprite_dir.rstrip("/\\")))
                             key = f"boss:{folder_name.lower()}"
                         else:
                             key = "boss"
-                        if key not in added_keys:
-                            self.entity_configs.append({
-                                "key": key,
-                                "label": f"Boss: {params.get('title', 'Boss')}",
-                                "type": "boss",
-                                "params": params
-                            })
-                            added_keys.add(key)
-            except Exception as e:
+                        add_config({
+                            "key": key,
+                            "label": f"Boss: {params.get('title', 'Boss')}",
+                            "type": "boss",
+                            "params": params,
+                            "source_level": os.path.basename(filepath),
+                        })
+
+            except (OSError, json.JSONDecodeError) as e:
                 print(f"Error scanning level file {filepath}: {e}")
 
-        # Fallbacks to ensure standard options remain present
-        if "wizard_npc" not in added_keys:
-            self.entity_configs.append({
-                "key": "wizard_npc",
-                "label": "Wizard NPC",
-                "type": "wizard_npc",
-                "params": {"title": "Wizard"}
-            })
-        if "generic_npc_goblin" not in added_keys:
-            self.entity_configs.append({
-                "key": "generic_npc_goblin",
-                "label": "Goblin NPC",
-                "type": "generic_npc",
-                "params": {
-                    "sprite_dir": "assets/graphics/Goblin/Idle",
-                    "title": "Goblin",
-                    "scale": 2.0,
-                    "text": "Greetings!"
-                }
-            })
-        if "boss:wizard" not in added_keys:
-            self.entity_configs.append({
-                "key": "boss:wizard",
-                "label": "Boss: Wizard",
-                "type": "boss",
-                "params": {
-                    "sprite_dir": "assets/wizard",
-                    "title": "Wizard Boss",
-                    "scale": 1.0,
-                    "health": 150.0,
-                    "tier": "boss",
-                    "behaviour_map": {
-                        "Attack": "ATTACK",
-                        "Death": "DEATH",
-                        "Idle": "IDLE",
-                        "Move": "WALK",
-                        "Take Hit": "ATTACK"
-                    }
-                }
-            })
-        if "skeleton_zombie" not in added_keys:
-            self.entity_configs.append({
-                "key": "skeleton_zombie",
-                "label": "Skeleton Zombie",
-                "type": "skeleton",
-                "params": {
-                    "sprite_root": "assets/graphics/SkeletonZombie",
-                    "tier": "minion",
-                    "behaviour_map": {
-                        "Idle": "idle",
-                        "Chase": "walk",
-                        "Attack": "attack",
-                        "Hurt": "hurt"
-                    }
-                }
-            })
-        if "blood_zombie" not in added_keys:
-            self.entity_configs.append({
-                "key": "blood_zombie",
-                "label": "Blood Zombie",
-                "type": "skeleton",
-                "params": {
-                    "sprite_root": "assets/graphics/bloodZombie",
-                    "tier": "minion",
-                    "behaviour_map": {
-                        "Attack1": "attack",
-                        "Attack2": "attack",
-                        "Death": "death",
-                        "Idle": "idle",
-                        "Move": "walk"
-                    }
-                }
-            })
-        if "green_monster" not in added_keys:
-            self.entity_configs.append({
-                "key": "green_monster",
-                "label": "Green Monster",
-                "type": "skeleton",
-                "params": {
-                    "sprite_root": "assets/graphics/green_monster",
-                    "tier": "minion",
-                    "behaviour_map": {
-                        "idle": "idle",
-                        "walk": "walk",
-                        "1atk": "attack",
-                        "2atk": "attack",
-                        "hurt": "hurt",
-                        "death": "death"
-                    }
-                }
-            })
-        if "skeleton_minion" not in added_keys:
-            self.entity_configs.append({
-                "key": "skeleton_minion",
-                "label": "Skeleton Minion",
-                "type": "skeleton",
-                "params": {
-                    "sprite_root": "assets/skeleton",
-                    "tier": "minion",
-                    "behaviour_map": {
-                        "Skeleton_01_White_Attack1": "attack",
-                        "Skeleton_01_White_Attack2": "attack",
-                        "Skeleton_01_White_Die": "death",
-                        "Skeleton_01_White_Hurt": "hurt",
-                        "Skeleton_01_White_Idle": "idle",
-                        "Skeleton_01_White_Walk": "walk"
-                    }
-                }
-            })
+        # Preserve a useful empty-state rather than silently injecting fake entities.
+        if len(self.entity_configs) == 1:
+            print("[Hitbox Editor] No configured enemies/NPCs/bosses found in level files.")
+
+    def _max_sidebar_scroll(self) -> int:
+        content_height = len(self.sidebar_buttons) * self.sidebar_item_height
+        return max(0, content_height - self.sidebar_viewport.height)
+
+    def _scroll_sidebar(self, amount: int) -> None:
+        self.sidebar_scroll = max(0, min(
+            self.sidebar_scroll + int(amount),
+            self._max_sidebar_scroll(),
+        ))
+
+    def _position_sidebar_button(self, idx: int, button: Button) -> None:
+        button.rect.topleft = (
+            self.sidebar_viewport.x + 10,
+            self.sidebar_viewport.y + idx * self.sidebar_item_height - self.sidebar_scroll,
+        )
+        button.rect.width = self.sidebar_viewport.width - 20
+
+    def _ensure_active_sidebar_item_visible(self) -> None:
+        if not self.sidebar_buttons:
+            return
+        item_top = self.active_index * self.sidebar_item_height
+        item_bottom = item_top + self.sidebar_item_height
+        if item_top < self.sidebar_scroll:
+            self.sidebar_scroll = item_top
+        elif item_bottom > self.sidebar_scroll + self.sidebar_viewport.height:
+            self.sidebar_scroll = item_bottom - self.sidebar_viewport.height
+        self.sidebar_scroll = max(0, min(self.sidebar_scroll, self._max_sidebar_scroll()))
 
     def reload_entity(self):
         config = self.entity_configs[self.active_index]
@@ -388,7 +345,23 @@ class HitboxEditorApp:
                 640, 480, dummy_player,
                 sprite_root=params.get("sprite_root"),
                 behaviour_map=params.get("behaviour_map"),
-                tier=params.get("tier", "minion")
+                tier=params.get("tier", "minion"),
+                custom_scale=params.get("scale"),
+                custom_health=params.get("health"),
+                audio_manager=mock_audio,
+                spritesheet_path=params.get("spritesheet_path"),
+                sheet_grid=params.get("sheet_grid"),
+                row_map=params.get("row_map"),
+                tint_color=params.get("tint_color"),
+                shadow_outline_color=params.get("shadow_outline_color"),
+                custom_speed=params.get("speed"),
+                explode_on_proximity=bool(params.get("explode_on_proximity", False)),
+                explode_trigger_range=int(params.get("explode_trigger_range", 85)),
+                explode_radius=int(params.get("explode_radius", 110)),
+                explode_damage=float(params.get("explode_damage", 20.0)),
+                is_flying=bool(params.get("is_flying", False)),
+                hover_y=params.get("hover_y"),
+                enemy_name=params.get("enemy_name"),
             )
         elif ent_type == "enemy":
             self.entity = Enemy()
@@ -451,6 +424,7 @@ class HitboxEditorApp:
         self.active_index = idx
         for i, btn in enumerate(self.sidebar_buttons):
             btn.active = (i == idx)
+        self._ensure_active_sidebar_item_visible()
         
         config = self.entity_configs[idx]
         key = config["key"]
@@ -604,14 +578,23 @@ class HitboxEditorApp:
                 elif event.key == pg.K_r:
                     self.reset_current_config()
 
+            elif event.type == pg.MOUSEWHEEL:
+                if self.sidebar_viewport.collidepoint(pg.mouse.get_pos()):
+                    self._scroll_sidebar(-event.y * self.sidebar_item_height)
+
             elif event.type == pg.MOUSEBUTTONDOWN:
-                if event.button == 1:
-                    # 1. Check if clicking on slider or sidebar buttons
+                if event.button in (4, 5) and self.sidebar_viewport.collidepoint(event.pos):
+                    self._scroll_sidebar(-self.sidebar_item_height if event.button == 4 else self.sidebar_item_height)
+                elif event.button == 1:
+                    # 1. Check if clicking on slider or a visible sidebar button.
                     ui_event_handled = False
-                    for btn in self.sidebar_buttons:
-                        if btn.rect.collidepoint(event.pos):
-                            btn.handle_event(event)
-                            ui_event_handled = True
+                    if self.sidebar_viewport.collidepoint(event.pos):
+                        for idx, btn in enumerate(self.sidebar_buttons):
+                            self._position_sidebar_button(idx, btn)
+                            if btn.rect.collidepoint(event.pos):
+                                btn.handle_event(event)
+                                ui_event_handled = True
+                                break
                     for btn in self.action_buttons:
                         if btn.rect.collidepoint(event.pos):
                             btn.handle_event(event)
@@ -710,9 +693,26 @@ class HitboxEditorApp:
         # ─ 2. Vertical Sidebar Line ──────────────
         pg.draw.line(screen, (45, 45, 60), (260, 0), (260, SCREEN_H), 2)
         
-        # ─ 3. Left Sidebar ──────────────
-        for btn in self.sidebar_buttons:
-            btn.draw(screen, ui_font)
+        # ─ 3. Left Sidebar (scrollable catalogue) ──────────────
+        sidebar_title = help_font.render("Configured entities", True, (160, 160, 180))
+        screen.blit(sidebar_title, (30, 68))
+        old_clip = screen.get_clip()
+        screen.set_clip(self.sidebar_viewport)
+        for idx, btn in enumerate(self.sidebar_buttons):
+            self._position_sidebar_button(idx, btn)
+            if btn.rect.colliderect(self.sidebar_viewport):
+                btn.draw(screen, ui_font)
+        screen.set_clip(old_clip)
+
+        # Scrollbar communicates when the catalogue extends beyond the visible area.
+        content_height = len(self.sidebar_buttons) * self.sidebar_item_height
+        if content_height > self.sidebar_viewport.height:
+            track = pg.Rect(246, self.sidebar_viewport.y, 5, self.sidebar_viewport.height)
+            pg.draw.rect(screen, (45, 45, 60), track, border_radius=3)
+            thumb_h = max(28, int(track.height * self.sidebar_viewport.height / content_height))
+            max_scroll = max(1, content_height - self.sidebar_viewport.height)
+            thumb_y = track.y + int((track.height - thumb_h) * self.sidebar_scroll / max_scroll)
+            pg.draw.rect(screen, (120, 150, 210), (track.x, thumb_y, track.width, thumb_h), border_radius=3)
 
         # ─ 4. Main Preview Panel ──────────────
         preview_bg = pg.Rect(280, 80, 630, 600)
