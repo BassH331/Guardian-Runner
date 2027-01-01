@@ -54,6 +54,7 @@ class Slider:
         self.val = current_val
         self.dragging = False
         self.is_float = is_float
+        self.disabled = False
 
     def get_handle_pos(self):
         if self.max_val == self.min_val:
@@ -82,6 +83,9 @@ class Slider:
             pg.draw.circle(surface, (150, 200, 255), (hx, hy), self.handle_r - 2)
 
     def handle_event(self, event):
+        if self.disabled:
+            self.dragging = False
+            return
         if event.type == pg.MOUSEBUTTONDOWN:
             if event.button == 1:
                 hx, hy = self.get_handle_pos()
@@ -435,8 +439,11 @@ class HitboxEditorApp:
         # Load currently saved margins and ground offset
         margins = HitboxRegistry.get_margins(key)
         
-        # Update scale slider from loaded margins
-        self.sliders["scale"].val = margins.scale
+        # Respect level-authored scale values. The game passes these as custom_scale,
+        # so changing the registry slider would not affect the in-game sprite size.
+        level_scale = config.get("params", {}).get("scale")
+        self.sliders["scale"].disabled = level_scale is not None
+        self.sliders["scale"].val = float(level_scale) if level_scale is not None else margins.scale
         
         # Update other sliders from loaded margins
         self.sliders["left"].val = margins.left
