@@ -189,8 +189,14 @@ def test_ancient_book_video_triggers_once_and_clears_void():
     game_state._play_cinematic_video("ancient_book", game_state._on_ancient_book_video_complete)
 
     assert book_npc.kill.called
-    # ancient_book.mp4 is not bundled -> playback fails fast -> on_complete clears void
-    assert game_state.in_magic_void is False
+    if game_state._video_player is not None and game_state._video_player.is_playing:
+        # Video loaded — void remains until completion.
+        assert game_state.in_magic_void is True
+        game_state._on_ancient_book_video_complete()
+        assert game_state.in_magic_void is False
+    else:
+        # Video unavailable — void cleared immediately by the completion callback.
+        assert game_state.in_magic_void is False
 
 
 # ── BloodZombie defeat + eye relic video ──────────────────────────────
@@ -243,6 +249,10 @@ def test_eye_relic_video_plays_before_sight_choice():
     game_state.in_magic_void = False
 
     game_state._on_first_boss_death_complete({})
+    # The eye-relic video starts (or fails fast if the file is missing).
+    assert game_state.in_magic_void is True
+    # Simulate the video completing → the Andras sight choice is shown.
+    game_state._on_bloodzombie_video_complete()
 
     assert game_state.cinematic_narrative_overlay.activate.called
     choice_event, _callback = game_state.cinematic_narrative_overlay.activate.call_args.args
@@ -325,7 +335,14 @@ def test_story_state_intro_video_uses_config():
     if st._video_mode:
         assert st._video_player is not None
         st.handle_event(pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE))
-        assert st.is_exiting is True
+        # Skipping the intro chains to journey_to_forest (or exits if it
+        # cannot be loaded).
+        if st._current_video_key == "journey_to_forest":
+            assert st.is_exiting is False
+            st.handle_event(pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE))
+            assert st.is_exiting is True
+        else:
+            assert st.is_exiting is True
         st.update(0.05)
         st._stop_video_mode()
     else:

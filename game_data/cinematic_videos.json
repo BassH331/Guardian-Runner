@@ -10,5 +10,15 @@
   "bloodzombie_eye_relic": {
     "video": "assets/video/eye_relic.mp4",
     "audio": null
+  },
+  "journey_to_forest": {
+    "video": "assets/video/journey_to_forest.mp4",
+    "audio": null,
+    "silent": true,
+    "pause_points": [
+      {"timestamp": 3.0, "duration": 3.0},
+      {"timestamp": 6.0, "duration": 3.0},
+      {"timestamp": 8.0, "duration": 3.0}
+    ]
   }
 }

@@ -357,12 +357,7 @@ class Skeleton(BaseEnemy):
             if idle_frames and attack_frames:
                 idle_width = idle_frames[0].get_width()
 
-                self.frame_offsets["Attack"] = {
-                    str(i): {
-                        "dx": (idle_width - frame.get_width()) // 3
-                    }
-                    for i, frame in enumerate(attack_frames)
-                }
+                self._skeletonzombie_attack_alignment = True
 
         # 3. Apply Tier Scaling (Health, Speed, Size)
         damage_scale = 1.0
@@ -640,6 +635,23 @@ class Skeleton(BaseEnemy):
         m_side = max(0, (canvas_w - body_w) // 2)
         m_top = max(0, new_idle_br.top + 4)
         self._sheet_body_margins = (m_side, canvas_w - m_side - body_w, m_top, 0)
+
+    def get_render_position(self) -> tuple[int, int]:
+        """Keep SkeletonZombie attack frames anchored to the idle body's center."""
+
+        if (
+            getattr(self, "_skeletonzombie_attack_alignment", False)
+            and self.state == SkeletonState.ATTACK
+            and self.image is not None
+        ):
+            draw_x = self.rect.centerx - self.image.get_width() // 2
+
+            # Preserve the existing vertical positioning.
+            _, draw_y = super().get_render_position()
+
+            return draw_x, draw_y
+
+        return super().get_render_position()
 
     def _load_spritesheet_animations(
         self,

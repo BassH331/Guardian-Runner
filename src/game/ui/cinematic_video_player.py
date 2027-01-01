@@ -7,11 +7,13 @@ Features
 * Fullscreen playback with aspect-ratio preservation (letterbox / pillarbox).
 * Synchronised audio: embedded MP4 audio (extracted via the FFmpeg executable
   provided by ``imageio_ffmpeg``) or an optional external WAV path.
-* Silent playback when no audio stream is available.
+* Optional silent playback that never extracts, loads or plays embedded audio.
 * SPACE / ENTER / ESC to skip.
 * Completion callback invoked exactly once (on natural end or skip).
 * Clean shutdown of FFmpeg readers, audio channels and temporary files.
 * Graceful degradation: missing / invalid video paths fail without raising.
+* Optional timestamp-based reading pauses that hold a single frame for a
+  configurable duration before resuming.
 
 All video/audio paths are resolved by the caller from
 ``game_data/cinematic_videos.json``; this component never hardcodes a path.
@@ -33,6 +35,9 @@ except Exception:  # pragma: no cover - dependency is optional at import time
 
 # Keys consumed to skip a cinematic.
 _SKIP_KEYS = (pg.K_SPACE, pg.K_RETURN, pg.K_ESCAPE)
+
+# Tolerance (seconds) when comparing decoded video time against pause points.
+_TIME_EPSILON: float = 1e-6
 
 
 class CinematicVideoPlayer:
@@ -59,6 +64,7 @@ class CinematicVideoPlayer:
         self._video_fps: float = 24.0
         self._frame_duration: float = 1.0 / 24.0
         self._video_accum: float = 0.0
+        self._video_time: float = 0.0  # seconds of video decoded so far
         self._video_surf: Optional[pg.Surface] = None
 
         # Audio playback state.
@@ -66,13 +72,43 @@ class CinematicVideoPlayer:
         self._audio_sound: Optional[pg.mixer.Sound] = None
         self._temp_audio_path: Optional[str] = None
 
+        # Pause / silent playback state.
+        self._silent: bool = False
+        self._pause_points: list[dict] = []
+        self._pause_index: int = 0
+        self._paused: bool = False
+        self._pause_timer: float = 0.0
+        self._pause_duration: float = 0.0
+
         self.is_playing: bool = False
         self.is_finished: bool = False
 
     # ── Public API ──────────────────────────────────────────────────────
 
-    def play(self, video_path: str, audio_path: Optional[str] = None) -> bool:
+    @property
+    def is_paused(self) -> bool:
+        """``True`` when playback is currently held at a reading pause."""
+        return self._paused
+
+    def play(
+        self,
+        video_path: str,
+        audio_path: Optional[str] = None,
+        silent: bool = False,
+        pause_points: Optional[list[dict]] = None,
+    ) -> bool:
         """Start decoding and playback.
+
+        Args:
+            video_path: Repository-relative path to the MP4 file.
+            audio_path: Optional external WAV audio path. Ignored when
+                ``silent`` is ``True`` or when no audio is configured.
+            silent: When ``True``, no embedded MP4 audio is extracted and no
+                external audio is started. Playback proceeds silently.
+            pause_points: Optional list of ``{"timestamp": float, "duration":
+                float}}`` dicts. Playback pauses at each video timestamp and
+                holds the current frame for ``duration`` seconds before
+                resuming. Each pause point fires at most once.
 
         Returns ``True`` when playback began, ``False`` when the video cannot
         be loaded (missing file, bad format, missing dependency, etc.).
@@ -98,11 +134,26 @@ class CinematicVideoPlayer:
                 return False
             self._video_surf = self._to_surface(first)
             self._video_accum = 0.0
+            self._video_time = 0.0
             self._completed = False
             self.is_finished = False
             self.is_playing = True
+            self._silent = silent
+            self._pause_points = sorted(
+                (
+                    p
+                    for p in (pause_points or [])
+                    if p.get("timestamp") is not None
+                ),
+                key=lambda p: float(p["timestamp"]),
+            )
+            self._pause_index = 0
+            self._paused = False
+            self._pause_timer = 0.0
+            self._pause_duration = 0.0
 
-            self._start_audio(audio_path, video_path)
+            if not self._silent:
+                self._start_audio(audio_path, video_path)
             return True
         except Exception:
             self.stop()
@@ -114,15 +165,33 @@ class CinematicVideoPlayer:
             return
 
         dt_sec = dt / 1000.0 if dt > 1.0 else dt
+
+        # While paused, hold the current frame and count down the pause
+        # duration. The decoder is not advanced while paused.
+        if self._paused:
+            self._pause_timer += dt_sec
+            if self._pause_timer >= self._pause_duration:
+                self._paused = False
+                self._pause_timer = 0.0
+                self._pause_index += 1
+            return
+
         self._video_accum += dt_sec
-        while self._video_accum >= self._frame_duration:
+        while self._video_accum >= self._frame_duration and not self._paused:
             self._video_accum -= self._frame_duration
             try:
                 raw = next(self._reader)
                 self._video_surf = self._to_surface(raw)
+                self._video_time += self._frame_duration
             except StopIteration:
                 self._finish()
                 return
+
+            self._check_pause_points()
+
+        # Handle any pause point that lands exactly on the current position
+        # without consuming an additional frame.
+        self._check_pause_points()
 
     def draw(self, surface: pg.Surface) -> None:
         """Draw the current (or last) frame fullscreen, preserving aspect ratio.
@@ -164,6 +233,12 @@ class CinematicVideoPlayer:
         self.is_finished = False
         self._completed = False
         self._on_complete = None
+        self._silent = False
+        self._pause_points = []
+        self._pause_index = 0
+        self._paused = False
+        self._pause_timer = 0.0
+        self._pause_duration = 0.0
         self._stop_audio()
         self._close_reader()
         self._remove_temp_audio()
@@ -182,7 +257,12 @@ class CinematicVideoPlayer:
         return surf
 
     def _start_audio(self, audio_path: Optional[str], video_path: str) -> None:
-        """Begin playback of external WAV audio or embedded MP4 audio."""
+        """Begin playback of external WAV audio or embedded MP4 audio.
+
+        No audio is started when silent playback is enabled.
+        """
+        if self._silent:
+            return  # silent playback: never extract or play audio
         source: Optional[str] = None
         if audio_path and os.path.exists(audio_path):
             source = audio_path
@@ -239,6 +319,22 @@ class CinematicVideoPlayer:
         except Exception:
             pass
         return None
+
+    def _check_pause_points(self) -> None:
+        """Pause playback when the decoded video time reaches a pause point.
+
+        Each pause point fires at most once. The current frame (already decoded)
+        is held for the configured duration; the decoder is not advanced while
+        paused.
+        """
+        if self._paused or self._pause_index >= len(self._pause_points):
+            return
+        point = self._pause_points[self._pause_index]
+        timestamp = float(point.get("timestamp", 0.0))
+        if self._video_time >= timestamp - _TIME_EPSILON:
+            self._paused = True
+            self._pause_timer = 0.0
+            self._pause_duration = float(point.get("duration", 0.0))
 
     def _finish(self) -> None:
         """Mark playback finished, release resources, fire callback once."""

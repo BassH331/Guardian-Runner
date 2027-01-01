@@ -142,10 +142,11 @@
     ]
   },
   "boss_hierarchy": [
-    "BloodZombie",
-    "Gatekeeper",
-    "FireWizard",
-    "DarkRonin"
+    "green_monster",
+    "gatekeeper",
+    "necromancer",
+    "fire_wizard",
+    "dark_ronin"
   ],
   "whisperers": {
     "andras": {
@@ -288,55 +289,88 @@
       "on_kill": [
         {
           "text": "You fought with nothing more than a woodcutter's scythe. Imagine what you could protect with real strength.",
-          "corruption_range": [0, 30]
+          "corruption_range": [
+            0,
+            30
+          ]
         },
         {
           "text": "The creatures ahead no longer fear ordinary steel. Take the power in the relics before your father's trail goes cold.",
-          "corruption_range": [20, 70]
+          "corruption_range": [
+            20,
+            70
+          ]
         },
         {
           "text": "Observe how cleanly they break. Those who cannot defend what they love are ruled by someone stronger.",
-          "corruption_range": [55, 100]
+          "corruption_range": [
+            55,
+            100
+          ]
         }
       ],
       "on_damage": [
         {
           "text": "Stubbornness will not mend broken ribs. Let the book show you how the binding's power works.",
-          "corruption_range": [0, 45]
+          "corruption_range": [
+            0,
+            45
+          ]
         },
         {
           "text": "Why bleed for guardians who strike without asking why you entered Elderwood?",
-          "corruption_range": [40, 100]
+          "corruption_range": [
+            40,
+            100
+          ]
         }
       ],
       "on_relic": [
         {
           "text": "Practical, isn't it? Your ancestors forged tools for their custodians — I merely help you use them.",
-          "corruption_range": [0, 50]
+          "corruption_range": [
+            0,
+            50
+          ]
         },
         {
           "text": "Another piece of the old binding answers your blood. Soon we will stand beneath the Great Tree together.",
-          "corruption_range": [45, 100]
+          "corruption_range": [
+            45,
+            100
+          ]
         }
       ],
       "on_boss_spawn": [
         {
           "text": "That thing does not want to talk about your father. Survive first, Dain.",
-          "corruption_range": [0, 50]
+          "corruption_range": [
+            0,
+            50
+          ]
         },
         {
           "text": "Strike hard. Guardians confuse duty with mercy — show them neither.",
-          "corruption_range": [50, 100]
+          "corruption_range": [
+            50,
+            100
+          ]
         }
       ],
       "on_threshold_crossed": [
         {
           "text": "Our connection clears. Look closer at the roots — black sap reveals where your father walked.",
-          "corruption_range": [20, 60]
+          "corruption_range": [
+            20,
+            60
+          ]
         },
         {
           "text": "Almost bound, Dain. Power only scares people who never needed it to save someone.",
-          "corruption_range": [60, 100]
+          "corruption_range": [
+            60,
+            100
+          ]
         }
       ]
     },
@@ -344,31 +378,46 @@
       "on_kill": [
         {
           "text": "PAGE MARGIN: Not every creature here serves Andras. Watch whether it bleeds black sap or defends the stones.",
-          "corruption_range": [0, 60]
+          "corruption_range": [
+            0,
+            60
+          ]
         }
       ],
       "on_damage": [
         {
           "text": "OLD INK: Your adoptive father taught you how to survive without magic for a reason.",
-          "corruption_range": [0, 50]
+          "corruption_range": [
+            0,
+            50
+          ]
         }
       ],
       "on_relic": [
         {
           "text": "BINDING LEDGER: Each relic restores half a key — and leaves a finger-hold for the prisoner inside.",
-          "corruption_range": [0, 75]
+          "corruption_range": [
+            0,
+            75
+          ]
         }
       ],
       "on_boss_spawn": [
         {
           "text": "WARNING: Ancient Guardians strike at the custodian mark because they fear a descendant has come to break the seal.",
-          "corruption_range": [0, 65]
+          "corruption_range": [
+            0,
+            65
+          ]
         }
       ],
       "on_threshold_crossed": [
         {
           "text": "INK RECORD: He speaks calmly because force would trigger the binding against him. He needs you willing.",
-          "corruption_range": [0, 70]
+          "corruption_range": [
+            0,
+            70
+          ]
         }
       ]
     }
@@ -384,7 +433,11 @@
       ],
       "book_outro": "The binding holds. For the first time in generations, sap runs clear down Elderwood's bark.",
       "outro_speaker": "THE ANCIENT BOOK",
-      "background_tint": [18, 28, 24],
+      "background_tint": [
+        18,
+        28,
+        24
+      ],
       "music_track": "light_ending"
     },
     "ambiguous": {
@@ -397,7 +450,11 @@
       ],
       "andras_outro": "You saved your trees, Dain. Yet we have endless quiet ahead down here to talk.",
       "outro_speaker": "ANDRAS",
-      "background_tint": [20, 16, 26],
+      "background_tint": [
+        20,
+        16,
+        26
+      ],
       "music_track": "ambiguous_ending"
     },
     "dark": {
@@ -410,7 +467,11 @@
       ],
       "andras_outro": "Freedom is never given freely, Dain. Thank you for opening the door.",
       "outro_speaker": "ANDRAS",
-      "background_tint": [24, 6, 12],
+      "background_tint": [
+        24,
+        6,
+        12
+      ],
       "music_track": "dark_ending"
     }
   },

@@ -167,6 +167,8 @@ class StoryState(State):
         self._allow_video: bool = (text is None)
         self._video_player: Optional[CinematicVideoPlayer] = None
         self._video_mode: bool = False
+        # Key of the cinematic currently playing ("intro" or "journey_to_forest").
+        self._current_video_key: Optional[str] = None
 
     def _load_chapter(self, idx: int) -> None:
         """Load the specified prologue chapter into the typewriter renderer."""
@@ -231,29 +233,89 @@ class StoryState(State):
         if not self._allow_video or not video_path or pg.display.get_surface() is None:
             return False
         try:
+            self._current_video_key = "intro"
             self._video_player = CinematicVideoPlayer(
                 (self.width, self.height),
-                on_complete=self._on_intro_video_complete,
+                on_complete=self._on_video_complete,
             )
             if self._video_player.play(video_path, audio_path):
                 self._video_mode = True
                 return True
             self._video_player = None
+            self._current_video_key = None
             return False
         except Exception as e:
             print(f"[StoryState] Intro video fallback to chapters: {e}")
             self._stop_video_mode()
             return False
 
-    def _on_intro_video_complete(self) -> None:
-        """Fired once when the intro video ends naturally or is skipped."""
-        self.is_exiting = True
+    def _start_journey_to_forest(self) -> bool:
+        """Start the second cinematic (journey_to_forest) after the intro.
+
+        Returns ``True`` when playback began. When the video cannot be loaded,
+        falls through to the normal ``NEW_GAME`` transition.
+        """
+        config = self._load_cinematic_config()
+        entry = config.get("journey_to_forest", {}) if isinstance(config, dict) else {}
+        video_path = entry.get("video")
+        audio_path = entry.get("audio")
+        silent = bool(entry.get("silent", False))
+        pause_points = entry.get("pause_points")
+        if not video_path or pg.display.get_surface() is None:
+            return False
+        try:
+            self._current_video_key = "journey_to_forest"
+            self._video_player = CinematicVideoPlayer(
+                (self.width, self.height),
+                on_complete=self._on_video_complete,
+            )
+            if self._video_player.play(
+                video_path,
+                audio_path,
+                silent=silent,
+                pause_points=pause_points,
+            ):
+                self._video_mode = True
+                # Play game background music during the journey_to_forest cinematic.
+                if hasattr(self.manager, "audio_manager") and self.manager.audio_manager:
+                    try:
+                        self.manager.audio_manager.play_music("background_music", volume=0.45)
+                    except Exception:
+                        pass
+                return True
+            self._video_player = None
+            self._current_video_key = None
+            return False
+        except Exception as e:
+            print(f"[StoryState] journey_to_forest fallback to NEW_GAME: {e}")
+            self._stop_video_mode()
+            return False
+
+    def _on_video_complete(self) -> None:
+        """Fired once when the current cinematic video ends or is skipped.
+
+        Chains the intro into journey_to_forest, then transitions to NEW_GAME
+        once the second video finishes. Never transitions between the two
+        videos.
+        """
+        if self._current_video_key == "intro":
+            if not self._start_journey_to_forest():
+                # Second video unavailable — proceed directly to NEW_GAME.
+                self.is_exiting = True
+        else:
+            # journey_to_forest finished — proceed to NEW_GAME.
+            self.is_exiting = True
 
     def _stop_video_mode(self) -> None:
         self._video_mode = False
         if self._video_player is not None:
             self._video_player.stop()
             self._video_player = None
+        if hasattr(self.manager, "audio_manager") and self.manager.audio_manager:
+            try:
+                self.manager.audio_manager.stop_music()
+            except Exception:
+                pass
         if pg.mixer.get_init():
             try:
                 pg.mixer.music.stop()
@@ -273,8 +335,15 @@ class StoryState(State):
             )
             if skip_pressed and self.elapsed >= 0.4 and not self.is_exiting:
                 if self._video_player is not None:
+                    current_key = self._current_video_key
                     self._video_player.skip()
-                self.is_exiting = True
+                    # Skipping the intro chains to journey_to_forest via the
+                    # completion callback; only exit when the second video is
+                    # skipped or finishes.
+                    if current_key != "intro":
+                        self.is_exiting = True
+                else:
+                    self.is_exiting = True
             return
 
         advance_pressed = (

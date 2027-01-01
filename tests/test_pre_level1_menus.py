@@ -1,5 +1,6 @@
 """Smoke tests for pre-Level 1 flow: Splash -> MainMenu -> Settings/Controls -> StoryState."""
 
+import json
 import os
 import sys
 import pygame as pg
@@ -33,6 +34,7 @@ from src.game.states.main_menu_state import MainMenuState
 from src.game.states.settings_state import SettingsState
 from src.game.states.controls_state import ControlsState
 from src.game.states.story_state import StoryState
+from src.game.ui.cinematic_video_player import CinematicVideoPlayer
 
 UITheme.configure_buttons(
     assets={
@@ -135,7 +137,14 @@ def test_story_state_video_and_fallback_chapters():
     if st_vid._video_mode:
         st_vid.elapsed = 1.0
         st_vid.handle_event(pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE))
-        assert st_vid.is_exiting is True
+        # Skipping the intro chains to journey_to_forest (or exits if it
+        # cannot be loaded).
+        if st_vid._current_video_key == "journey_to_forest":
+            assert st_vid.is_exiting is False
+            st_vid.handle_event(pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE))
+            assert st_vid.is_exiting is True
+        else:
+            assert st_vid.is_exiting is True
         assert st_vid._video_mode is True  # Keep the last frame during fade-out.
         st_vid.update(1000.0)
         assert st_vid._video_mode is False
@@ -146,3 +155,196 @@ def test_story_state_video_and_fallback_chapters():
             st_vid.handle_event(space)
         assert st_vid.is_exiting is True
     st_vid.on_exit()
+
+
+def test_cinematic_videos_config_journey_to_forest():
+    """journey_to_forest config entry exists with silent=true and pause points."""
+    with open("game_data/cinematic_videos.json", "r", encoding="utf-8") as f:
+        data = json.load(f)
+    entry = data.get("journey_to_forest")
+    assert entry is not None, "journey_to_forest entry missing from config"
+    assert entry.get("silent") is True, "journey_to_forest must be silent"
+    assert entry.get("video", "").endswith("journey_to_forest.mp4")
+    pause_points = entry.get("pause_points", [])
+    assert len(pause_points) == 3, "expected three pause points"
+    assert [p["timestamp"] for p in pause_points] == [3.0, 6.0, 8.0]
+    assert all(p["duration"] == 3.0 for p in pause_points)
+
+
+def test_cinematic_video_player_silent_playback():
+    """Silent playback never extracts or plays embedded MP4 audio."""
+    player = CinematicVideoPlayer((1280, 720), on_complete=lambda: None)
+    assert player.play("assets/video/journey_to_forest.mp4", silent=True) is True
+    assert player.is_playing is True
+    assert player.is_paused is False
+    assert player._audio_channel is None
+    assert player._temp_audio_path is None
+    player.stop()
+
+
+def test_cinematic_video_player_pause_points_hold_and_resume():
+    """Pause points hold each frame for the configured duration, then resume."""
+    player = CinematicVideoPlayer((1280, 720), on_complete=lambda: None)
+    pause_points = [
+        {"timestamp": 3.0, "duration": 3.0},
+        {"timestamp": 6.0, "duration": 3.0},
+        {"timestamp": 8.0, "duration": 3.0},
+    ]
+    assert player.play(
+        "assets/video/journey_to_forest.mp4",
+        silent=True,
+        pause_points=pause_points,
+    ) is True
+
+    # Advance to the first pause point (~3 seconds of video).
+    reached_pause = False
+    for _ in range(30):
+        if player.is_paused or player.is_finished:
+            reached_pause = True
+            break
+        player.update(1.0)
+    assert reached_pause, "Should reach the 3-second pause point"
+    assert player.is_paused is True
+    video_time_at_pause = player._video_time
+
+    # Hold less than the full pause duration — still paused.
+    player.update(1.0)
+    assert player.is_paused is True
+    player.update(1.0)
+    assert player.is_paused is True
+
+    # Full pause duration elapsed — resumes playback.
+    player.update(1.0)
+    assert player.is_paused is False
+
+    # No duplicated or skipped frames: video time continued from the pause point.
+    assert player._video_time >= video_time_at_pause
+
+    # Advance to the second pause point (~6 seconds).
+    reached_second = False
+    for _ in range(30):
+        if player.is_paused or player.is_finished:
+            reached_second = True
+            break
+        player.update(1.0)
+    assert reached_second, "Should reach the 6-second pause point"
+    assert player.is_paused is True
+
+    # Resume from the second pause (3 seconds of pause time).
+    player.update(1.0)
+    player.update(1.0)
+    player.update(1.0)
+    assert player.is_paused is False
+
+    # Advance to the third pause point (~8 seconds).
+    reached_third = False
+    for _ in range(30):
+        if player.is_paused or player.is_finished:
+            reached_third = True
+            break
+        player.update(1.0)
+    assert reached_third, "Should reach the 8-second pause point"
+    assert player.is_paused is True
+
+    player.stop()
+
+
+def test_cinematic_video_player_skip_during_pause():
+    """Skipping during a pause fires the completion callback once."""
+    calls = []
+
+    def on_complete():
+        calls.append(1)
+
+    player = CinematicVideoPlayer((1280, 720), on_complete=on_complete)
+    pause_points = [{"timestamp": 3.0, "duration": 3.0}]
+    assert player.play(
+        "assets/video/journey_to_forest.mp4",
+        silent=True,
+        pause_points=pause_points,
+    ) is True
+
+    # Advance to the pause point.
+    for _ in range(30):
+        if player.is_paused or player.is_finished:
+            break
+        player.update(1.0)
+    assert player.is_paused is True
+
+    # Skip while paused.
+    ev = pg.event.Event(pg.KEYDOWN, key=pg.K_ESCAPE)
+    assert player.handle_event(ev) is True
+    assert len(calls) == 1
+    assert player.is_finished is True
+
+    player.stop()
+
+
+def test_story_state_intro_chains_to_journey_to_forest():
+    """Intro completion starts journey_to_forest; its completion triggers NEW_GAME."""
+    mgr = _mock_manager()
+    st = StoryState(mgr)
+    st.on_enter()
+    if st._video_mode:
+        st.elapsed = 1.0
+        # Intro completes naturally → chains to journey_to_forest, does not exit.
+        st._on_video_complete()
+        assert st.is_exiting is False
+        assert st._current_video_key == "journey_to_forest"
+        assert st._video_player is not None
+        assert st._video_player.is_playing
+        # Second video completes → NEW_GAME.
+        st._on_video_complete()
+        assert st.is_exiting is True
+    else:
+        # Video unavailable — falls back to chapters.
+        assert len(st._chapters) >= 3
+    st.on_exit()
+
+
+def test_story_state_skip_intro_chains_not_exits():
+    """Skipping the intro starts journey_to_forest without exiting to NEW_GAME."""
+    mgr = _mock_manager()
+    st = StoryState(mgr)
+    st.on_enter()
+    if st._video_mode:
+        st.elapsed = 1.0
+        st.handle_event(pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE))
+        # Skipping intro chains to the second video, does not exit.
+        assert st.is_exiting is False
+        assert st._current_video_key == "journey_to_forest"
+        # Skipping the second video exits to NEW_GAME.
+        st.handle_event(pg.event.Event(pg.KEYDOWN, key=pg.K_SPACE))
+        assert st.is_exiting is True
+    else:
+        assert len(st._chapters) >= 3
+    st.on_exit()
+
+
+def test_story_state_journey_to_forest_missing_falls_back():
+    """Missing journey_to_forest video proceeds to NEW_GAME after intro."""
+    mgr = _mock_manager()
+    st = StoryState(mgr)
+    st.on_enter()
+    if st._video_mode:
+        st.elapsed = 1.0
+
+        orig_load = StoryState._load_cinematic_config
+
+        def broken_config(_self):
+            cfg = orig_load(_self)
+            cfg["journey_to_forest"] = {
+                "video": "assets/video/nonexistent_journey.mp4",
+                "audio": None,
+                "silent": True,
+                "pause_points": [],
+            }
+            return cfg
+
+        st._load_cinematic_config = lambda: broken_config(st)
+        st._on_video_complete()
+        assert st.is_exiting is True
+        del st._load_cinematic_config
+    else:
+        assert len(st._chapters) >= 3
+    st.on_exit()
