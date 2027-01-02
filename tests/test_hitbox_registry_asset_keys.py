@@ -5,7 +5,7 @@ def test_skeleton_registry_keys_are_asset_specific_and_stable():
     assert HitboxRegistry.skeleton_registry_key(sprite_root="assets/skeleton") == "skeleton_skeleton"
     assert HitboxRegistry.skeleton_registry_key(
         spritesheet_path="assets/enemies/Plague Flies.png"
-    ) == "skeleton_plague_flies"
+    ) == "skeleton_enemies_plague_flies"
     assert HitboxRegistry.skeleton_registry_key(
         sprite_root="assets/graphics/SkeletonZombie"
     ) == "skeleton_zombie"
@@ -33,6 +33,9 @@ def test_saving_one_skeleton_asset_does_not_change_another_asset():
         assert HitboxRegistry.get_margins(first_key) == first_edit
         assert HitboxRegistry.get_margins(second_key) == baseline
         assert HitboxRegistry.get_margins("skeleton") == baseline
+        assert HitboxRegistry.skeleton_registry_key(
+            spritesheet_path="assets/other/Plague Flies.png"
+        ) != first_key
     finally:
         HitboxRegistry._cached_config = original_cache
         HitboxRegistry._rollback_checkpoint = original_checkpoint
