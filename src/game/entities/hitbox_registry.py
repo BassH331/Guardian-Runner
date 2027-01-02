@@ -265,6 +265,10 @@ class HitboxRegistry:
             return True
 
         if name_lower.startswith("skeleton_"):
+            if "__" in name_lower:
+                legacy_asset_key = f"skeleton_{name_lower.split('__', 1)[1]}"
+                if any(cls._normalize_key(k) == legacy_asset_key for k in cls._cached_config):
+                    return True
             base_name = name_lower.replace("skeleton_", "", 1)
             alt_key = f"generic_npc_{base_name}"
             if any(cls._normalize_key(k) == alt_key for k in cls._cached_config):
@@ -278,6 +282,10 @@ class HitboxRegistry:
             if any(cls._normalize_key(k) == name_lower for k in data):
                 return True
             if name_lower.startswith("skeleton_"):
+                if "__" in name_lower:
+                    legacy_asset_key = f"skeleton_{name_lower.split('__', 1)[1]}"
+                    if any(cls._normalize_key(k) == legacy_asset_key for k in data):
+                        return True
                 base_name = name_lower.replace("skeleton_", "", 1)
                 alt_key = f"generic_npc_{base_name}"
                 return any(cls._normalize_key(k) == alt_key for k in data)
