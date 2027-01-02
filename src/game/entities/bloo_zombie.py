@@ -810,7 +810,7 @@ class BloodZombie(EntityAudioMixin, Actor):
 
         # Melee initiation is based exclusively on the gap between body edges.
         attack_reach = float(self._attack_range)
-        can_attack = edge_dist_x <= attack_reach and dist_y < min(float(self._vertical_tolerance), 120.0)
+        can_attack = edge_dist_x <= attack_reach and dist_y < self._vertical_tolerance
 
         # Token & Utility Action Evaluation
         has_token = SquadTokenManager.get_instance().request_attack_token(id(self))
