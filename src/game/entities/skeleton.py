@@ -21,6 +21,7 @@ from .hitbox_registry import HitboxRegistry
 from .base_enemy import BaseEnemy
 from ..services import ConfigClient
 from src.game.ai import PerceptionSystem, AlertLevel, SquadTokenManager, SquadCoordinator, SquadRole, UtilityCombatEngine, TacticalAction
+from src.game.ai.combat_geometry import horizontal_edge_distance
 
 if TYPE_CHECKING:
     from src.game.entities.player import Player
@@ -1016,7 +1017,7 @@ class Skeleton(BaseEnemy):
             player_rect = getattr(self._player, "rect", None)
             if player_rect:
                 edge_x, dist_y = self._get_edge_distance_to_player(player_rect)
-                in_reach = (edge_x <= max(60, self._attack_range) and dist_y < self._vertical_tolerance)
+                in_reach = (edge_x <= self._attack_range and dist_y < self._vertical_tolerance)
                 player_to_left = (player_rect.centerx < self.rect.centerx)
                 facing_player = (player_to_left == self.facing_left)
                 if in_reach and facing_player and self._combo_count < self._max_combo:
@@ -1079,12 +1080,9 @@ class Skeleton(BaseEnemy):
     
     def _get_edge_distance_to_player(self, player_rect: pg.Rect) -> tuple[float, float]:
         """Calculate horizontal edge-to-edge distance and vertical center distance."""
-        if self.rect.centerx < player_rect.centerx:
-            edge_x = max(0, player_rect.left - self.rect.right)
-        else:
-            edge_x = max(0, self.rect.left - player_rect.right)
+        edge_x = horizontal_edge_distance(self.rect, player_rect)
         dist_y = abs(self.rect.centery - player_rect.centery)
-        return float(edge_x), float(dist_y)
+        return edge_x, float(dist_y)
 
     def _update_ai(self, dt_sec: float = 0.016) -> None:
         if self._player is None or self.state in (SkeletonState.HURT, SkeletonState.DEATH):
@@ -1131,13 +1129,13 @@ class Skeleton(BaseEnemy):
             self._chase_player(player_rect)
             return
 
-        in_melee_reach = (edge_x <= max(55, self._attack_range) and dist_y < self._vertical_tolerance)
+        in_melee_reach = (edge_x <= self._attack_range and dist_y < self._vertical_tolerance)
 
         # 2. Check Attack Token & Squad Coordinator Pincer Signals
         has_token = SquadTokenManager.get_instance().request_attack_token(id(self))
 
         is_pincer = SquadCoordinator.get_instance().should_trigger_pincer_attack(
-            id(self), dist_x, can_attack=(in_melee_reach or dist_x <= self._attack_range + 20)
+            id(self), dist_x, can_attack=in_melee_reach
         )
 
         # 3. Utility Engine Action Evaluation
@@ -1149,7 +1147,7 @@ class Skeleton(BaseEnemy):
             dt_sec=dt_sec,
         )
 
-        if is_pincer or action == TacticalAction.PUNISH_WHIFF or action == TacticalAction.ATTACK or (in_melee_reach and has_token):
+        if in_melee_reach and (is_pincer or action in (TacticalAction.PUNISH_WHIFF, TacticalAction.ATTACK) or has_token):
             self.facing_left = (self.rect.centerx > player_rect.centerx)
             self._begin_attack()
         elif action == TacticalAction.RETRACT_SPACING:

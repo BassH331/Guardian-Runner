@@ -193,3 +193,37 @@ class TestBloodZombieEditorPlugin(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+
+
+def test_preview_attack_hitbox_matches_runtime_scaled_dimensions_and_facing():
+    app = BloodZombieEditorApp()
+    app.sliders["scale"].val = 2.0
+    app.sliders["attack_hitbox_width"].val = 46
+    app.sliders["hitbox_offset_x"].val = 10
+    app.config["attack_hitbox_height"] = 84
+    body = pg.Rect(100, 100, 80, 120)
+
+    right_hitbox = app._build_preview_attack_hitbox(body, facing_left=False)
+    assert right_hitbox == pg.Rect(200, 76, 92, 168)
+
+    left_hitbox = app._build_preview_attack_hitbox(body, facing_left=True)
+    assert left_hitbox == pg.Rect(-12, 76, 92, 168)
+
+
+def test_simulator_uses_edge_gap_for_melee_initiation():
+    app = BloodZombieEditorApp()
+    app.sliders["scale"].val = 1.0
+    app.sliders["attack_range"].val = 65
+    app.sliders["detection_range"].val = 1200
+
+    zombie_rect, player_rect = app._get_simulation_rects()
+    edge_gap = 40
+    player_rect.center = (zombie_rect.right + edge_gap + player_rect.width // 2, zombie_rect.centery)
+    app.sim_player_x = player_rect.centerx
+    app.sim_player_y = player_rect.centery
+
+    # Bodies are within the configured edge gap even though their centers
+    # are farther apart than the configured attack range.
+    app.update_simulation(0.016)
+    assert app.sim_zombie_state == "Attack1"

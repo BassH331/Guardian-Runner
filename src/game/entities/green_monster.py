@@ -23,6 +23,7 @@ from v3x_zulfiqar_gideon import AssetManager, Actor, AttackConfig
 from .hitbox_registry import HitboxRegistry
 from ..services import ConfigClient
 from src.game.ai import PerceptionSystem, AlertLevel, SquadTokenManager, UtilityCombatEngine, TacticalAction
+from src.game.ai.combat_geometry import horizontal_edge_distance
 
 if TYPE_CHECKING:
     from src.game.entities.player import Player
@@ -869,11 +870,12 @@ class GreenMonster(BaseEnemy):
         dist_x = self.rect.centerx - player_rect.centerx
         abs_dist_x = abs(dist_x)
         dist_y = abs(self.rect.centery - player_rect.centery)
+        edge_dist_x = horizontal_edge_distance(self.rect, player_rect)
 
         # Check if in attack zones and attack is off cooldown
         if dist_y < self._vertical_tolerance and self._attack_cooldown <= 0.0:
             # 1. Close-range: melee jump-slam (no mana cost)
-            if abs_dist_x <= self._melee_range:
+            if edge_dist_x <= self._melee_range:
                 self._chase_delay_timer = 0.0
                 self._chase_delay_active = False
                 self._begin_attack("slam")

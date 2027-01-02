@@ -19,6 +19,7 @@ import pygame as pg
 from v3x_zulfiqar_gideon import AssetManager, Actor, AttackConfig
 from src.game.audio.entity_audio_mixin import EntityAudioMixin
 from .hitbox_registry import HitboxRegistry
+from src.game.ai.combat_geometry import horizontal_edge_distance
 from src.game.ai import (
     PerceptionSystem,
     AlertLevel,
@@ -380,6 +381,8 @@ class DarkRonin(EntityAudioMixin, Actor):
             else:
                 dist_x = player_sprite.rect.centerx - self.rect.centerx
                 abs_dist = abs(dist_x)
+                edge_dist_x = horizontal_edge_distance(self.rect, player_sprite.rect)
+                dist_y = abs(self.rect.centery - player_sprite.rect.centery)
 
                 if abs_dist > 10 and self._state in (DarkRoninState.IDLE, DarkRoninState.CHASE):
                     self._direction = 1 if dist_x > 0 else -1
@@ -387,7 +390,7 @@ class DarkRonin(EntityAudioMixin, Actor):
 
                 has_token = SquadTokenManager.get_instance().request_attack_token(id(self))
                 melee_reach = 115 if getattr(self, "is_boss", False) else 72
-                can_attack = (abs_dist <= melee_reach)
+                can_attack = (edge_dist_x <= melee_reach and dist_y < 120)
 
                 action = self.utility_engine.evaluate_action(
                     enemy_rect=self.rect,
@@ -398,7 +401,7 @@ class DarkRonin(EntityAudioMixin, Actor):
                 )
 
                 # Melee attack takes precedence when in range
-                if (action in (TacticalAction.PUNISH_WHIFF, TacticalAction.ATTACK) or abs_dist <= melee_reach) and self._state in (DarkRoninState.IDLE, DarkRoninState.CHASE):
+                if can_attack and (action in (TacticalAction.PUNISH_WHIFF, TacticalAction.ATTACK) or has_token or edge_dist_x <= melee_reach) and self._state in (DarkRoninState.IDLE, DarkRoninState.CHASE):
                     self.set_state(DarkRoninState.ATTACK)
                 elif (
                     (action == TacticalAction.DASH_EVADE or (melee_reach + 35) <= abs_dist <= 340)

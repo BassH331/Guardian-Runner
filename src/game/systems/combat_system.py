@@ -245,13 +245,19 @@ class CombatSystem:
         if not skeleton.should_deal_damage():
             return
 
-        skeleton_hitbox = getattr(skeleton, 'get_attack_hitbox', None)
-        skeleton_hitbox = skeleton_hitbox() if skeleton_hitbox is not None else skeleton.rect
+        get_attack_hitbox = getattr(skeleton, "get_attack_hitbox", None)
+        if not callable(get_attack_hitbox):
+            return
+        skeleton_hitbox = get_attack_hitbox()
 
+        # The active, directional hitbox is authoritative. Never substitute the
+        # enemy body rectangle: that would turn an attack into contact damage.
         if skeleton_hitbox is None or not skeleton_hitbox.colliderect(player.rect):
             return
 
-        skeleton.register_hit(id(player))
+        register_hit = getattr(skeleton, "register_hit", None)
+        if not callable(register_hit) or not register_hit(id(player)):
+            return
 
         damage = skeleton.get_current_attack_damage()
         player_health_before = player.health
