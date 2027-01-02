@@ -237,12 +237,14 @@ class HitboxEditorApp:
                             continue
                         params = dict(variant)
                         params.setdefault("tier", zone.get("tier", "minion"))
-                        # Keep a stable, unique catalogue row per displayed enemy name.
-                        # All spawn-zone Skeleton variants intentionally share the
-                        # runtime's "skeleton" hitbox configuration.
-                        row_key = f"spawn_variant:{enemy_name.strip().lower()}"
+                        # Give each distinct visual asset its own persistent dimensions.
+                        asset_key = HitboxRegistry.skeleton_registry_key(
+                            sprite_root=params.get("sprite_root"),
+                            spritesheet_path=params.get("spritesheet_path"),
+                        )
+                        row_key = f"spawn_variant:{enemy_name.strip().lower()}:{asset_key}"
                         add_config({
-                            "key": "skeleton",
+                            "key": asset_key,
                             "row_key": row_key,
                             "label": enemy_name,
                             "type": "skeleton",
@@ -339,17 +341,20 @@ class HitboxEditorApp:
         ent_type = config["type"]
         params = config.get("params", {})
         
-        # Update scale in memory registry before instantiating
+        # Registry margins are shared cached objects. Temporarily expose the
+        # preview scale only during Skeleton construction, then always restore it.
         margins = HitboxRegistry.get_margins(key)
-        margins.scale = self.sliders["scale"].val
+        original_registry_scale = margins.scale
+        preview_scale = self.sliders["scale"].val
 
-        # Instantiate correct entity with updated scale in registry
         if ent_type == "player":
             self.entity = Player(640, 480, mock_audio)
         elif ent_type == "skeleton":
             dummy_player = Player(640, 480, mock_audio)
-            self.entity = Skeleton(
-                640, 480, dummy_player,
+            margins.scale = preview_scale
+            try:
+                self.entity = Skeleton(
+                    640, 480, dummy_player,
                 sprite_root=params.get("sprite_root"),
                 behaviour_map=params.get("behaviour_map"),
                 tier=params.get("tier", "minion"),
@@ -368,8 +373,11 @@ class HitboxEditorApp:
                 explode_damage=float(params.get("explode_damage", 20.0)),
                 is_flying=bool(params.get("is_flying", False)),
                 hover_y=params.get("hover_y"),
-                enemy_name=params.get("enemy_name"),
-            )
+                    enemy_name=params.get("enemy_name"),
+                    hitbox_key=key,
+                )
+            finally:
+                margins.scale = original_registry_scale
         elif ent_type == "enemy":
             self.entity = Enemy()
             self.entity.rect.midbottom = (640, 480)
