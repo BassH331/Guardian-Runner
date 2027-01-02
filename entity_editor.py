@@ -241,6 +241,8 @@ class HitboxEditorApp:
                         asset_key = HitboxRegistry.skeleton_registry_key(
                             sprite_root=params.get("sprite_root"),
                             spritesheet_path=params.get("spritesheet_path"),
+                            entity_name=enemy_name,
+                            entity_id=params.get("hitbox_id"),
                         )
                         row_key = f"spawn_variant:{enemy_name.strip().lower()}:{asset_key}"
                         add_config({
