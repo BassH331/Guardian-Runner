@@ -930,16 +930,30 @@ class BloodZombieEditorApp:
         if self.mode == "SIMULATOR":
             self.update_simulation(dt)
 
-    def _get_simulation_rects(self) -> Tuple[pg.Rect, pg.Rect]:
-        """Build body rectangles using the same scaled sprite dimensions as runtime."""
+    def _get_preview_body_rect(self, center_x: int, ground_y: int) -> pg.Rect:
+        """Build BloodZombie's body rect with runtime scale and registry margins."""
         idle_frames = self.animations.get("Idle") or self.animations.get("Move") or []
         base_frame = idle_frames[0] if idle_frames else None
         scale = float(self.sliders["scale"].val)
-        zombie_w = max(1, int((base_frame.get_width() if base_frame else 64) * scale))
-        zombie_h = max(1, int((base_frame.get_height() if base_frame else 64) * scale))
-        zombie_rect = pg.Rect(0, 0, zombie_w, zombie_h)
-        zombie_rect.midbottom = (round(self.sim_zombie_x), round(self.sim_zombie_y))
+        width = max(1, int((base_frame.get_width() if base_frame else 64) * scale))
+        height = max(1, int((base_frame.get_height() if base_frame else 64) * scale))
+        body_rect = pg.Rect(0, 0, width, height)
+        body_rect.midbottom = (int(center_x), int(ground_y))
 
+        # BloodZombie applies these same registry margins after creating its
+        # scaled idle-frame rect in __init__.
+        margins = HitboxRegistry.get_margins("boss:bloodzombie")
+        if margins.scale == 1.0 and margins.ground_offset == 0:
+            margins = HitboxRegistry.get_margins("boss")
+        body_rect.x += margins.left
+        body_rect.y += margins.top
+        body_rect.width -= margins.left + margins.right
+        body_rect.height -= margins.top + margins.bottom
+        return body_rect
+
+    def _get_simulation_rects(self) -> Tuple[pg.Rect, pg.Rect]:
+        """Build body rectangles using the same dimensions and margins as runtime."""
+        zombie_rect = self._get_preview_body_rect(self.sim_zombie_x, self.sim_zombie_y)
         player_rect = pg.Rect(0, 0, 40, 60)
         player_rect.center = (round(self.sim_player_x), round(self.sim_player_y))
         return zombie_rect, player_rect
@@ -1178,12 +1192,7 @@ class BloodZombieEditorApp:
             # It is visible only on configured active attack frames.
             hit_rect = None
             if self.show_hitbox and anim_key in self.hit_frame_map and frame_i in self.hit_frame_map[anim_key]:
-                idle_frames = self.animations.get("Idle") or self.animations.get("Move") or []
-                body_frame = idle_frames[0] if idle_frames else orig_sprite
-                body_w = max(1, int(body_frame.get_width() * scale_fac))
-                body_h = max(1, int(body_frame.get_height() * scale_fac))
-                body_rect = pg.Rect(0, 0, body_w, body_h)
-                body_rect.midbottom = (center_x, ground_y)
+                body_rect = self._get_preview_body_rect(center_x, ground_y)
                 hit_rect = self._build_preview_attack_hitbox(body_rect, facing_left=False)
                 pg.draw.rect(surface, ACCENT_BLOOD, hit_rect, width=2)
                 txt_atk = tooltip_font.render("STRIKE ZONE", True, ACCENT_BLOOD)
