@@ -219,10 +219,9 @@ def test_simulator_uses_edge_gap_for_melee_initiation():
 
     zombie_rect, player_rect = app._get_simulation_rects()
     edge_gap = 40
-    player_rect.left = zombie_rect.right + edge_gap
-    player_rect.bottom = zombie_rect.bottom
+    player_rect.center = (zombie_rect.right + edge_gap + player_rect.width // 2, zombie_rect.centery)
     app.sim_player_x = player_rect.centerx
-    app.sim_player_y = player_rect.bottom
+    app.sim_player_y = player_rect.centery
 
     # Bodies are within the configured edge gap even though their centers
     # are farther apart than the configured attack range.
