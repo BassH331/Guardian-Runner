@@ -5,6 +5,7 @@ try:
 except ImportError:
     fcntl = None
 import copy
+import re
 from dataclasses import dataclass, asdict
 
 CONFIG_PATH = "game_data/entity_dimensions.json"
@@ -47,6 +48,28 @@ class HitboxRegistry:
         if name_lower.startswith("boss_") and name_lower != "boss_":
             return "boss:" + name_lower[5:]
         return name_lower
+
+    @classmethod
+    def skeleton_registry_key(
+        cls,
+        sprite_root: str | None = None,
+        spritesheet_path: str | None = None,
+    ) -> str:
+        """Resolve a stable hitbox key from the enemy's configured visual asset."""
+        if sprite_root:
+            source_name = os.path.basename(os.path.normpath(sprite_root))
+        elif spritesheet_path:
+            source_name = os.path.splitext(
+                os.path.basename(os.path.normpath(spritesheet_path))
+            )[0]
+        else:
+            return "skeleton"
+
+        slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
+        # Preserve the existing public key for the SkeletonZombie asset.
+        if slug == "skeletonzombie":
+            slug = "zombie"
+        return f"skeleton_{slug}" if slug else "skeleton"
 
     @classmethod
     def _load_config(cls) -> None:
@@ -177,6 +200,10 @@ class HitboxRegistry:
             for k, v in cls._cached_config.items():
                 if cls._normalize_key(k) == alt_key:
                     return v
+            # Per-asset skeleton keys inherit the legacy baseline until
+            # that specific asset has its own saved dimensions.
+            if "skeleton" in cls._cached_config:
+                return cls._cached_config["skeleton"]
                     
         # 3. Direct case-insensitive match in Defaults
         for k, v in cls.DEFAULTS.items():
