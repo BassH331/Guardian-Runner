@@ -26,6 +26,7 @@ from typing import Any, Optional, Dict, List, Tuple
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from src.game.services import ConfigClient
+from src.game.entities.hitbox_registry import HitboxRegistry
 
 # Initialize Pygame systems
 pg.init()
