@@ -255,12 +255,8 @@ class Skeleton(BaseEnemy):
 
         # Determine scale: custom_scale priority when spritesheet_path is given, else registry priority -> margins scale
         registry_scale = None
-        if not spritesheet_path:
-            try:
-                if HitboxRegistry.has_custom_margins(margins_key):
-                    registry_scale = margins.scale
-            except Exception:
-                pass
+        if has_asset_margins and (not spritesheet_path or custom_scale is None):
+            registry_scale = margins.scale
 
         self.scale = registry_scale if registry_scale is not None else (custom_scale if custom_scale is not None else margins.scale)
         self._scale_is_explicit = (registry_scale is not None or custom_scale is not None)
