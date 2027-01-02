@@ -57,17 +57,25 @@ class HitboxRegistry:
     ) -> str:
         """Resolve a stable hitbox key from the enemy's configured visual asset."""
         if sprite_root:
-            source_name = os.path.basename(os.path.normpath(sprite_root))
+            asset_path = os.path.normpath(sprite_root).replace("\\", "/")
         elif spritesheet_path:
-            source_name = os.path.splitext(
-                os.path.basename(os.path.normpath(spritesheet_path))
+            asset_path = os.path.splitext(
+                os.path.normpath(spritesheet_path).replace("\\", "/")
             )[0]
         else:
             return "skeleton"
 
-        slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
-        # Preserve the existing public key for the SkeletonZombie asset.
-        if slug == "skeletonzombie":
+        # Include the asset's directory as well as its filename so two different
+        # assets with the same basename cannot overwrite each other's dimensions.
+        parts = [
+            part for part in asset_path.split("/")
+            if part and part.lower() not in {"assets", "graphics"}
+        ]
+        slug = re.sub(r"[^a-z0-9]+", "_", "_".join(parts).lower()).strip("_")
+
+        # Preserve the existing public key for the known SkeletonZombie asset.
+        normalized_path = asset_path.strip("/").lower()
+        if normalized_path.endswith("graphics/skeletonzombie"):
             slug = "zombie"
         return f"skeleton_{slug}" if slug else "skeleton"
 
