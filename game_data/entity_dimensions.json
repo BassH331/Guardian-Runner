@@ -8,20 +8,20 @@
         "scale": 1.34
     },
     "player": {
-        "left": 387,
-        "right": 391,
-        "top": 191,
+        "left": 408,
+        "right": 416,
+        "top": 250,
         "bottom": 0,
         "ground_offset": 34,
         "scale": 3.0
     },
     "skeleton": {
-        "left": 65,
-        "right": 65,
-        "top": 20,
+        "left": 33,
+        "right": 29,
+        "top": 61,
         "bottom": 0,
         "ground_offset": 127,
-        "scale": 2.0
+        "scale": 2.9
     },
     "wizard_npc": {
         "left": 0,
@@ -32,9 +32,9 @@
         "scale": 1.15
     },
     "boss:wizard": {
-        "left": 222,
-        "right": 222,
-        "top": 190,
+        "left": 254,
+        "right": 269,
+        "top": 212,
         "bottom": 186,
         "ground_offset": 127,
         "scale": 3.8
@@ -72,10 +72,10 @@
         "scale": 1.0
     },
     "boss:bloodzombie": {
-        "left": 65,
-        "right": 189,
+        "left": 104,
+        "right": 191,
         "top": 136,
-        "bottom": 28,
+        "bottom": 33,
         "ground_offset": 65,
         "scale": 2.0
     },
@@ -112,9 +112,9 @@
         "scale": 2.5
     },
     "boss:green_monster": {
-        "left": 216,
-        "right": 210,
-        "top": 101,
+        "left": 229,
+        "right": 216,
+        "top": 109,
         "bottom": 39,
         "ground_offset": 127,
         "scale": 2.63
@@ -168,8 +168,8 @@
         "scale": 2.0
     },
     "boss:ronin": {
-        "left": 65,
-        "right": 65,
+        "left": 77,
+        "right": 45,
         "top": 20,
         "bottom": 0,
         "ground_offset": 127,
@@ -190,5 +190,77 @@
         "bottom": 0,
         "ground_offset": 34,
         "scale": 2.2
+    },
+    "skeleton_forest_skeleton__skeleton": {
+        "left": 104,
+        "right": 121,
+        "top": 43,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 2.9
+    },
+    "skeleton_risen_root_husk__skeletonzombie": {
+        "left": 33,
+        "right": 82,
+        "top": 61,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 2.6
+    },
+    "skeleton_shrouded_damned__gandalfhardcore_hell_asset_pack_32x32_gandalfhardcore_the_damned_enemies_and_npcs_male_damned_covered": {
+        "left": 33,
+        "right": 29,
+        "top": 12,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 2.8
+    },
+    "skeleton_plague_flies__gandalfhardcore_hell_asset_pack_32x32_gandalfhardcore_the_damned_enemies_and_npcs_plague_flies": {
+        "left": 0,
+        "right": 4,
+        "top": 9,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 1.9
+    },
+    "skeleton_burning_damned__gandalfhardcore_hell_asset_pack_32x32_gandalfhardcore_the_damned_enemies_and_npcs_burning_damned": {
+        "left": 33,
+        "right": 29,
+        "top": 14,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 2.85
+    },
+    "skeleton_twisted_damned__gandalfhardcore_hell_asset_pack_32x32_gandalfhardcore_the_damned_enemies_and_npcs_twisted_damned": {
+        "left": 33,
+        "right": 29,
+        "top": 18,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 2.95
+    },
+    "skeleton_blue_flame_damned__gandalfhardcore_hell_asset_pack_32x32_gandalfhardcore_the_damned_enemies_and_npcs_burning_damned_blue": {
+        "left": 33,
+        "right": 29,
+        "top": 15,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 2.95
+    },
+    "skeleton_bloated_rift_bomber__gandalfhardcore_hell_asset_pack_32x32_gandalfhardcore_the_damned_enemies_and_npcs_bloated_damned": {
+        "left": 67,
+        "right": 71,
+        "top": 23,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 3.0
+    },
+    "skeleton_flying_rift_demon_eye__gandalfhardcore_hell_asset_pack_32x32_gandalfhardcore_the_damned_enemies_and_npcs_demon_eye": {
+        "left": 33,
+        "right": 29,
+        "top": 21,
+        "bottom": 0,
+        "ground_offset": 127,
+        "scale": 2.9
     }
 }
