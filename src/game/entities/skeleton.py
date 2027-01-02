@@ -241,6 +241,7 @@ class Skeleton(BaseEnemy):
             margins_key = hitbox_key or HitboxRegistry.skeleton_registry_key(
                 sprite_root=sprite_root,
                 spritesheet_path=spritesheet_path,
+                entity_name=enemy_name,
             )
 
         margins = HitboxRegistry.get_margins(margins_key)
