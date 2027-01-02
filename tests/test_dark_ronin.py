@@ -5,6 +5,7 @@ pg.init()
 pg.display.set_mode((1280, 720), pg.NOFRAME)
 
 from src.game.entities.dark_ronin import DarkRonin, DarkRoninState
+from src.game.ai import AlertLevel
 
 
 def test_dark_ronin_initialization():
@@ -27,6 +28,7 @@ def test_dark_ronin_chase_and_attack_state():
 
     ronin = DarkRonin(500, 600, player_mock)
     ronin.rect = pg.Rect(500, 540, 40, 60)
+    ronin.perception.update = lambda *args, **kwargs: AlertLevel.ENGAGED
 
     # Within melee range -> transition to ATTACK state
     ronin.update(16.67)
@@ -42,6 +44,7 @@ def test_dark_ronin_dash_strike_trigger():
 
     ronin = DarkRonin(500, 600, player_mock)
     ronin.rect = pg.Rect(500, 540, 40, 60)
+    ronin.perception.update = lambda *args, **kwargs: AlertLevel.ENGAGED
     ronin.update(16.67)
 
     # Should enter DASH_STRIKE state
@@ -75,9 +78,7 @@ def test_dark_ronin_melee_range_uses_body_edge_gap():
 
     ronin = DarkRonin(500, 600, player_mock)
     ronin.rect = pg.Rect(500, 540, 40, 60)
-    ronin.perception.update = lambda *args, **kwargs: __import__(
-        "src.game.ai", fromlist=["AlertLevel"]
-    ).AlertLevel.ENGAGED
+    ronin.perception.update = lambda *args, **kwargs: AlertLevel.ENGAGED
 
     # 50px edge gap, but 90px center distance: the configured melee reach
     # is interpreted as the visible body-to-body gap.
