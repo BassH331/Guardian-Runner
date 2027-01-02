@@ -343,43 +343,38 @@ class HitboxEditorApp:
         ent_type = config["type"]
         params = config.get("params", {})
         
-        # Registry margins are shared cached objects. Temporarily expose the
-        # preview scale only during Skeleton construction, then always restore it.
-        margins = HitboxRegistry.get_margins(key)
-        original_registry_scale = margins.scale
+        # Preview values belong to this editor selection only. Never mutate
+        # registry objects while constructing a preview entity.
         preview_scale = self.sliders["scale"].val
 
         if ent_type == "player":
             self.entity = Player(640, 480, mock_audio)
         elif ent_type == "skeleton":
             dummy_player = Player(640, 480, mock_audio)
-            margins.scale = preview_scale
-            try:
-                self.entity = Skeleton(
-                    640, 480, dummy_player,
-                    sprite_root=params.get("sprite_root"),
-                    behaviour_map=params.get("behaviour_map"),
-                    tier=params.get("tier", "minion"),
-                    custom_scale=params.get("scale"),
-                    custom_health=params.get("health"),
-                    audio_manager=mock_audio,
-                    spritesheet_path=params.get("spritesheet_path"),
-                    sheet_grid=params.get("sheet_grid"),
-                    row_map=params.get("row_map"),
-                    tint_color=params.get("tint_color"),
-                    shadow_outline_color=params.get("shadow_outline_color"),
-                    custom_speed=params.get("speed"),
-                    explode_on_proximity=bool(params.get("explode_on_proximity", False)),
-                    explode_trigger_range=int(params.get("explode_trigger_range", 85)),
-                    explode_radius=int(params.get("explode_radius", 110)),
-                    explode_damage=float(params.get("explode_damage", 20.0)),
-                    is_flying=bool(params.get("is_flying", False)),
-                    hover_y=params.get("hover_y"),
-                    enemy_name=params.get("enemy_name"),
-                    hitbox_key=key,
-                )
-            finally:
-                margins.scale = original_registry_scale
+            self.entity = Skeleton(
+                640, 480, dummy_player,
+                sprite_root=params.get("sprite_root"),
+                behaviour_map=params.get("behaviour_map"),
+                tier=params.get("tier", "minion"),
+                custom_scale=preview_scale if params.get("scale") is None else params.get("scale"),
+                prefer_custom_scale=True,
+                custom_health=params.get("health"),
+                audio_manager=mock_audio,
+                spritesheet_path=params.get("spritesheet_path"),
+                sheet_grid=params.get("sheet_grid"),
+                row_map=params.get("row_map"),
+                tint_color=params.get("tint_color"),
+                shadow_outline_color=params.get("shadow_outline_color"),
+                custom_speed=params.get("speed"),
+                explode_on_proximity=bool(params.get("explode_on_proximity", False)),
+                explode_trigger_range=int(params.get("explode_trigger_range", 85)),
+                explode_radius=int(params.get("explode_radius", 110)),
+                explode_damage=float(params.get("explode_damage", 20.0)),
+                is_flying=bool(params.get("is_flying", False)),
+                hover_y=params.get("hover_y"),
+                enemy_name=params.get("enemy_name"),
+                hitbox_key=key,
+            )
         elif ent_type == "enemy":
             self.entity = Enemy()
             self.entity.rect.midbottom = (640, 480)
