@@ -1479,6 +1479,8 @@ class GameState(PlayingState):
                 hitbox_key=HitboxRegistry.skeleton_registry_key(
                     sprite_root=sprite_root,
                     spritesheet_path=spec.get("spritesheet_path"),
+                    entity_name=spec.get("enemy_name"),
+                    entity_id=spec.get("hitbox_id"),
                 ),
             )
         self.obstacle_group.add(enemy)
