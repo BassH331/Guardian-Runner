@@ -21,6 +21,7 @@ from src.game.entities.wizard_npc import WizardNPC
 from src.game.entities.generic_npc import GenericNPC, _GenericNPCState
 from src.game.entities.player import Player, PlayerState
 from src.game.entities.skeleton import Skeleton, SkeletonState
+from src.game.entities.hitbox_registry import HitboxRegistry
 from src.game.entities.fire_wizard import FireWizard
 from src.game.entities.green_monster import GreenMonster
 from src.game.entities.boss_manager import BossManager
@@ -1475,6 +1476,10 @@ class GameState(PlayingState):
                 is_flying=is_flying,
                 hover_y=hover_y,
                 enemy_name=spec.get("enemy_name"),
+                hitbox_key=HitboxRegistry.skeleton_registry_key(
+                    sprite_root=sprite_root,
+                    spritesheet_path=spec.get("spritesheet_path"),
+                ),
             )
         self.obstacle_group.add(enemy)
         if zone is not None:
