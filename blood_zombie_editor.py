@@ -941,7 +941,7 @@ class BloodZombieEditorApp:
         zombie_rect.midbottom = (round(self.sim_zombie_x), round(self.sim_zombie_y))
 
         player_rect = pg.Rect(0, 0, 40, 60)
-        player_rect.midbottom = (round(self.sim_player_x), round(self.sim_player_y))
+        player_rect.center = (round(self.sim_player_x), round(self.sim_player_y))
         return zombie_rect, player_rect
 
     def _build_preview_attack_hitbox(self, body_rect: pg.Rect, facing_left: bool = False) -> pg.Rect:
