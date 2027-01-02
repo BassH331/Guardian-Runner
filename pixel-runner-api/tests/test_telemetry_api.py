@@ -99,3 +99,43 @@ def test_telemetry_session_invalid_numeric_bounds():
             headers={"X-API-Write-Secret": "test_secret_123"}
         )
         assert res.status_code == 422
+
+
+def test_create_config_accepts_wrapped_and_raw_payloads():
+    """Verify POST /configs/{config_type} accepts both ConfigPayload and raw dict formats."""
+    with patch.dict(os.environ, {"API_WRITE_SECRET": "test_secret_123"}), \
+         patch("api.services.database.insert_config", return_value={"version": 2, "is_active": True}) as mock_ins, \
+         patch("api.services.cache.invalidate_cached_config"):
+        res_wrapped = client.post(
+            "/configs/player",
+            json={"config_name": "default", "config_data": {"speed": 8.0}, "is_active": True},
+            headers={"X-API-Write-Secret": "test_secret_123"},
+        )
+        assert res_wrapped.status_code == 201
+        assert mock_ins.call_args.kwargs["config_data"] == {"speed": 8.0}
+
+        res_raw = client.post(
+            "/configs/player",
+            json={"speed": 9.5},
+            headers={"X-API-Write-Secret": "test_secret_123"},
+        )
+        assert res_raw.status_code == 201
+        assert mock_ins.call_args.kwargs["config_data"] == {"speed": 9.5}
+
+
+def test_post_frames_handles_timestamp_alias_and_default_session():
+    """Verify /telemetry/frames resolves timestamp alias and missing session_id safely."""
+    with patch.dict(os.environ, {"API_WRITE_SECRET": "test_secret_123"}), \
+         patch("api.services.database.get_session_db_uuid", return_value="uuid-default"), \
+         patch("api.services.database.insert_frame_samples", return_value=[{"id": "f1"}]) as mock_ins:
+        res = client.post(
+            "/telemetry/frames",
+            json=[{"timestamp": 4567, "frame_number": 10, "fps": 60.0, "world_distance": 120.0}],
+            headers={"X-API-Write-Secret": "test_secret_123"},
+        )
+        assert res.status_code == 200
+        inserted_rows = mock_ins.call_args.args[0]
+        assert len(inserted_rows) == 1
+        assert inserted_rows[0]["session_id"] == "uuid-default"
+        assert inserted_rows[0]["timestamp_ms"] == 4567
+

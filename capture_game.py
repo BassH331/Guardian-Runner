@@ -177,14 +177,13 @@ cm._value = 45.0
 # ─────────────────────────────────────────────────────────────────────────────
 print("\n[5] Relic strip …")
 rm = game.relic_manager
-rm._collected = ["shattered_gauntlet", "tainted_sigil", "vial_of_void_blood"]
+rm._collected = ["the_sight", "the_grasp", "the_veil"]
 game.draw(screen)
 save("relic_strip_3_collected")
 
-rm._collected = ["shattered_gauntlet", "tainted_sigil", "vial_of_void_blood",
-                  "hollowed_ledger_page", "candoras_tear", "amalgam_core"]
+rm._collected = ["the_sight", "the_grasp", "the_veil", "the_heart", "the_crown"]
 game.draw(screen)
-save("relic_strip_all_6_collected")
+save("relic_strip_all_collected")
 
 rm._collected = []
 
@@ -210,17 +209,17 @@ try:
 except Exception as e:
     print(f"   overlay error: {e}")
 
-# Moon Knight bark
+# Ancient Book bark
 try:
     overlay.show_bark(
-        "I will not abandon you. Even now.",
-        speaker=Speaker.MOON_KNIGHT
+        "The book remembers what Andras left unsaid.",
+        speaker=Speaker.ANCIENT_BOOK
     )
     tick(game, 5)
     game.draw(screen)
-    save("cinematic_moon_knight_bark")
+    save("cinematic_ancient_book_bark")
 except Exception as e:
-    print(f"   moon knight error: {e}")
+    print(f"   ancient book error: {e}")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 7.  Relic reveal panel — push RelicRevealState
@@ -229,11 +228,11 @@ print("\n[7] Relic reveal panel …")
 try:
     from src.game.states.relic_reveal_state import RelicRevealState
     relic_data = {
-        "name": "Candora's Tear",
-        "subtitle": "The Angel's Light",
-        "lore": "A single crystallised tear from Candora's messenger. It burns cold in your palm. Something in you remembers what warmth felt like before the pact."
+        "name": "The Heart",
+        "subtitle": "Fourth Component of the Binding",
+        "lore": "A warm amber core recovered from the buried hearth. It grants endurance while pulling Dain closer to the prison beneath Elderwood."
     }
-    reveal = RelicRevealState("candoras_tear", relic_data)
+    reveal = RelicRevealState("the_heart", relic_data)
     reveal.manager = state_manager
     # Simulate manager reference so draw works
     tick_fn = getattr(reveal, 'on_enter', None)
@@ -242,13 +241,13 @@ try:
     for _ in range(20):
         reveal.update(DT)
     reveal.draw(screen)
-    save("relic_reveal_candoras_tear_typing")
+    save("relic_reveal_the_heart_typing")
 
     # skip to full text
     for _ in range(120):
         reveal.update(DT)
     reveal.draw(screen)
-    save("relic_reveal_candoras_tear_full")
+    save("relic_reveal_the_heart_full")
 except Exception as e:
     print(f"   relic reveal error: {e}")
 

@@ -3,6 +3,20 @@
   "description": "Canonical Scene, Zone, and Entity Pop-up Notification Configuration for Guardian Runner (The Root Below)",
   "scenes": [
     {
+      "id": "event_prologue_awakening",
+      "trigger_type": "distance",
+      "distance": 0,
+      "entity_id": null,
+      "flag": null,
+      "title": "The Search Begins",
+      "text": "With his adoptive father missing, Dain enters Elderwood armed with an ordinary scythe as black sap bleeds from the ancient trees.",
+      "theme": "gothic_gold",
+      "icon": "assets/graphics/UI/PNG/Exclamation_Yellow.png",
+      "hold": 6.0,
+      "enabled": true,
+      "description": "Opening awakening notification at Elderwood's edge"
+    },
+    {
       "id": "event_first_kill",
       "trigger_type": "flag",
       "distance": 850,

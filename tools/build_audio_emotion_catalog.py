@@ -153,12 +153,12 @@ EXPLICIT_TRACK_MAP: Dict[str, Dict[str, Any]] = {
         "recommended_preset": "abyssal_demonic_pact",
     },
     "magical light aura sound effect": {
-        "display_title": "Star-Fire Awakening — Celestial Resonance Hum",
+        "display_title": "Binding Resonance — Ancient Sanctuary Hum",
         "feeling_summary": "Warm, shimmering harmonic aura that feels protective, ancient, and transcendent.",
         "emotions": ["Sacred & Hopeful", "Arcane & Ethereal"],
         "environments": ["UI & Lore", "Demonic Void"],
         "role": "Spell / Element",
-        "bend_tip": "Pitch +2 semitones for pure Star-Fire/Candora light, or pitch -6 semitones with drive for corrupted purple void power.",
+        "bend_tip": "Pitch +2 semitones for pure Elderwood binding light, or pitch -6 semitones with drive for corrupted root distortion.",
         "recommended_preset": "crisp_ethereal_relic",
     },
     "reveal sound effect": {
@@ -310,7 +310,7 @@ def classify_asset(rel_path: str, file_size: int) -> Dict[str, Any]:
                 "emotions": ["Arcane & Ethereal", "Dread & Ominous", "Melancholic & Lonely"],
                 "environments": ["Demonic Void", "UI & Lore", "Catacombs & Ruin"],
                 "role": "UI / Narrative Stinger",
-                "bend_tip": "Pitch +2st for pure angelic/Star-Fire lore moments, or -5st for Andras corruption and soul absorption.",
+                "bend_tip": "Pitch +2st for pure Elderwood sanctuary moments, or -5st for Andras corruption and deep root dread.",
                 "recommended_preset": "abyssal_demonic_pact",
             }
         else:
@@ -497,7 +497,7 @@ def classify_asset(rel_path: str, file_size: int) -> Dict[str, Any]:
                 env = ["Burning Village", "Boss Arena"]
             elif "ice" in stem_lower:
                 title = f"Rime-Shard Shatter ({stem}) — Crystalline Frost Snap"
-                feel = "Piercing, brittle crystalline burst; great for Candora's Tear, glass/crystal relics, or freezing time."
+                feel = "Piercing, brittle crystalline burst; great for ancient binding relics, glass shards, or freezing time."
                 env = ["UI & Lore", "Catacombs & Ruin"]
             elif "rock" in stem_lower:
                 title = f"Earth-Shatter Tremor ({stem}) — Crushing Stone Mass"
@@ -812,7 +812,7 @@ def build_catalog(base_dir: pathlib.Path) -> Dict[str, Any]:
             {"id": "Arcane & Ethereal", "icon": "✨", "color": "#06b6d4", "desc": "Otherworldly runes, soul whispers, relics, and elemental spellcraft."},
             {"id": "Urgent & Adrenaline", "icon": "⚡", "color": "#f59e0b", "desc": "High-BPM combat drive, fast dashes, and survival pressure."},
             {"id": "Melancholic & Lonely", "icon": "🕯️", "color": "#64748b", "desc": "Solitude, tragic memories, quiet night air, and forsaken ruins."},
-            {"id": "Sacred & Hopeful", "icon": "🌅", "color": "#eab308", "desc": "Star-Fire light, Candora's grace, and heroic resolve."},
+            {"id": "Sacred & Hopeful", "icon": "🌅", "color": "#eab308", "desc": "Custodian light, forest sanctuary, and unbroken resolve."},
         ],
         "environments": [
             {"id": "Dark Forest", "icon": "🌲", "desc": "Damp soil, midnight canopy, wind through boughs, and distant beasts."},

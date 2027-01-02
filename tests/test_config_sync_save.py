@@ -72,3 +72,28 @@ def test_push_config_updates_cache_and_triggers_api(tmp_path, monkeypatch):
     assert LocalCache.get_config("boss_skeleton")["spidey_sense"] == 0.15
     assert len(pushed) == 1
     assert pushed[0][1]["spidey_sense"] == 0.15
+
+
+def test_send_push_to_api_wraps_config_payload_and_secret(monkeypatch):
+    """Verify _send_push_to_api wraps config_data in ConfigPayload format and forwards X-API-Write-Secret."""
+    captured = {}
+
+    class _Resp:
+        status = 201
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def fake_urlopen(req, timeout=None):
+        captured["url"] = req.full_url
+        captured["body"] = json.loads(req.data.decode("utf-8"))
+        captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+        return _Resp()
+
+    monkeypatch.setenv("API_WRITE_SECRET", "my-secret")
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    ok = ConfigClient._send_push_to_api("player", {"speed": 7.5})
+    assert ok is True
+    assert captured["url"].endswith("/configs/player")
+    assert captured["body"] == {"config_name": "default", "config_data": {"speed": 7.5}, "is_active": True}
+    assert captured["headers"].get("x-api-write-secret") == "my-secret"

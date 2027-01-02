@@ -77,7 +77,7 @@ def test_cinematic_narrative_overlay_keypress_choice_selection():
     overlay = CinematicNarrativeOverlay()
     callback_mock = MagicMock()
     evt = {
-        "speaker_name": "The Moon Knight",
+        "speaker_name": "The Ancient Book",
         "dialogue_text": "Choose your fate",
         "option_1_label": "[1] Choice One",
         "option_1_buff": {"speed_mult": 1.3},

@@ -3337,7 +3337,7 @@
                 ],
                 "death_line": "Knowledge cannot be unread...",
                 "dialogue": {
-                    "default": "Its bindings are older than any ink your father ever owned. One page mirrors your voice; older pages warn against trusting what speaks.",
+                    "default": "An ancient volume from the buried civilisation answers Dain's touch. Inside, a calm patient voice speaks.",
                     "corruption_variants": {
                         "low": "You hold the leather cautiously — practical hands, untouched by borrowed power.",
                         "mid": "Black sap beads faintly along the spine whenever Andras answers your questions.",
@@ -3400,7 +3400,7 @@
                 ],
                 "death_line": "Forgive the stones... they only sought to hold the root...",
                 "dialogue": {
-                    "default": "An Ancient Guardian watches the inner approach. We sense your biological parents' bloodline upon you — yet also Andras's calm whisper.",
+                    "default": "You carry the bloodline mark — and the trace of the prisoner below. Prove whether you come to heal the seal or tear it open!",
                     "corruption_variants": {
                         "low": "You carry plain survival steel and honest purpose. Tread carefully — not every stone guardian ahead will pause to listen.",
                         "mid": "The relics awaken on your belt. Every guardian you break weakens what still holds beneath the Great Tree.",

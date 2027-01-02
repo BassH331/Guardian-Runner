@@ -154,13 +154,13 @@ def test_the_eye_save_perception_does_not_resurrect_deleted_entities(tmp_path):
     success, _ = mgr.save_perception()
     assert success is True
 
-    # Read back level file: verify no deleted items (void scribe, candora, etc.) were resurrected!
+    # Read back level file: verify no deleted items (void scribe, etc.) were resurrected!
     with open(level_file, "r", encoding="utf-8") as f:
         saved_level = json.load(f)
 
     event_ids = [e.get("id") for e in saved_level.get("world_events", [])]
     assert "npc_void_scribe" not in event_ids
-    assert "npc_candora_messenger" not in event_ids
+    assert "npc_legacy_messenger" not in event_ids
     assert "lore_void_bloom" not in event_ids
     assert "14" in event_ids
 

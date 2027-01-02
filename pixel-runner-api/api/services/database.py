@@ -1,12 +1,17 @@
 import os
 from typing import Any, Dict, List, Optional
-from supabase import create_client, Client
+
+try:
+    from supabase import create_client, Client
+except ImportError:
+    create_client = None  # type: ignore[assignment]
+    Client = Any  # type: ignore[misc,assignment]
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL")
 SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY")
 
 supabase: Optional[Client] = None
-if SUPABASE_URL and SUPABASE_SERVICE_KEY:
+if create_client is not None and SUPABASE_URL and SUPABASE_SERVICE_KEY:
     try:
         supabase = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY)
     except Exception as e:
@@ -16,6 +21,8 @@ else:
 
 def get_active_config(config_type: str) -> Optional[Dict[str, Any]]:
     """Retrieve the active configuration for a given config_type from the pixel_runner.configs table."""
+    if supabase is None:
+        return None
     try:
         response = supabase.schema("pixel_runner").table("configs")\
             .select("config_data")\
@@ -34,6 +41,8 @@ def get_active_config(config_type: str) -> Optional[Dict[str, Any]]:
 
 def get_config_versions(config_type: str) -> List[Dict[str, Any]]:
     """Retrieve all versions of a configuration from the pixel_runner.configs table."""
+    if supabase is None:
+        return []
     try:
         response = supabase.schema("pixel_runner").table("configs")\
             .select("version, config_name, is_active, created_at")\
@@ -47,6 +56,8 @@ def get_config_versions(config_type: str) -> List[Dict[str, Any]]:
 
 def insert_config(config_type: str, config_name: str, config_data: Dict[str, Any], is_active: bool = True) -> Dict[str, Any]:
     """Insert a new configuration version. Automatically deactivates old ones if is_active is True."""
+    if supabase is None:
+        raise RuntimeError("Supabase client is not configured.")
     try:
         # Determine the next version number
         v_response = supabase.schema("pixel_runner").table("configs")\
@@ -86,6 +97,8 @@ def insert_config(config_type: str, config_name: str, config_data: Dict[str, Any
 
 def insert_session(session_data: Dict[str, Any]) -> Dict[str, Any]:
     """Insert or update a session in pixel_runner.sessions."""
+    if supabase is None:
+        raise RuntimeError("Supabase client is not configured.")
     try:
         # We check if session_id exists. If so, update; otherwise insert.
         sess_id = session_data.get("session_id")
@@ -118,6 +131,8 @@ def insert_session(session_data: Dict[str, Any]) -> Dict[str, Any]:
 
 def get_session_db_uuid(session_id: str) -> Optional[str]:
     """Get the internal database UUID id for a given session_id string."""
+    if supabase is None:
+        return None
     try:
         response = supabase.schema("pixel_runner").table("sessions")\
             .select("id")\
@@ -134,6 +149,8 @@ def insert_events(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Batch insert gameplay events into pixel_runner.events."""
     if not events:
         return []
+    if supabase is None:
+        raise RuntimeError("Supabase client is not configured.")
     try:
         response = supabase.schema("pixel_runner").table("events")\
             .insert(events)\
@@ -147,6 +164,8 @@ def insert_frame_samples(frame_samples: List[Dict[str, Any]]) -> List[Dict[str, 
     """Batch insert frame samples into pixel_runner.frame_samples."""
     if not frame_samples:
         return []
+    if supabase is None:
+        raise RuntimeError("Supabase client is not configured.")
     try:
         response = supabase.schema("pixel_runner").table("frame_samples")\
             .insert(frame_samples)\
@@ -158,6 +177,8 @@ def insert_frame_samples(frame_samples: List[Dict[str, Any]]) -> List[Dict[str, 
 
 def get_recent_sessions(boss_key: Optional[str] = None, limit: int = 20) -> List[Dict[str, Any]]:
     """Retrieve the most recent sessions from pixel_runner.sessions, optionally filtered by boss_key."""
+    if supabase is None:
+        return []
     try:
         query = supabase.schema("pixel_runner").table("sessions").select("*")
         if boss_key:

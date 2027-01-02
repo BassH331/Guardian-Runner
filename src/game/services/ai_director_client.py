@@ -66,7 +66,7 @@ class AiDirectorClient:
     @classmethod
     def _fetch_directive(cls, payload: Dict[str, Any]) -> None:
         """Background thread worker method performing HTTP call."""
-        api_url = os.environ.get("PIXEL_RUNNER_API_URL", "http://127.0.0.1:8000")
+        api_url = os.environ.get("PIXEL_RUNNER_API_URL", "https://pixel-runner-wheat.vercel.app")
         endpoint = f"{api_url}/telemetry/ai-director"
         secret = os.environ.get("API_WRITE_SECRET", "")
 

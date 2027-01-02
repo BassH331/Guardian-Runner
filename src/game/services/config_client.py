@@ -171,15 +171,24 @@ class ConfigClient:
     def _send_push_to_api(cls, config_type: str, config_data: Dict[str, Any]) -> bool:
         """Send HTTP POST payload to API base URL."""
         url = f"{API_BASE_URL.rstrip('/')}/configs/{config_type}"
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "Pixel-Runner Game Client",
+        }
+        write_secret = os.environ.get("API_WRITE_SECRET")
+        if write_secret:
+            headers["X-API-Write-Secret"] = write_secret
         try:
-            payload = json.dumps(config_data).encode("utf-8")
+            body = {
+                "config_name": "default",
+                "config_data": config_data,
+                "is_active": True,
+            }
+            payload = json.dumps(body).encode("utf-8")
             req = urllib.request.Request(
                 url,
                 data=payload,
-                headers={
-                    "Content-Type": "application/json",
-                    "User-Agent": "Pixel-Runner Game Client",
-                },
+                headers=headers,
                 method="POST"
             )
             with urllib.request.urlopen(req, timeout=2.5) as response:

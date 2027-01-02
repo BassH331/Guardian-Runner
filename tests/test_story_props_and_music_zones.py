@@ -1,5 +1,5 @@
 """
-Verification tests for the "Cycle of Vessels" Storyline Overhaul,
+Verification tests for the "The Root Below" Storyline Overhaul,
 4-Zone Environmental Props & Landmarks (0 to 36,000px), DarkRonin Boss Integration,
 RelicRevealState Memory Presentation, and Dynamic Zone/Boss/Corruption Audio.
 """
@@ -30,7 +30,7 @@ os.chdir(REPO_ROOT)
 
 
 def test_storyline_and_popups_have_no_placeholders():
-    """Verify storyline_config.json and scene_popups_config.json have cohesive Cycle of Vessels lore and zero placeholders."""
+    """Verify storyline_config.json and scene_popups_config.json have cohesive The Root Below lore and zero placeholders."""
     story_path = os.path.join(REPO_ROOT, "game_data", "storyline_config.json")
     popups_path = os.path.join(REPO_ROOT, "game_data", "scene_popups_config.json")
 
@@ -47,7 +47,6 @@ def test_storyline_and_popups_have_no_placeholders():
         "New custom spoken line",
         "milk-livered bastard",
         "Pure shite",
-        "The Fabricator's Enforcer",
         "Clanking gears of malice",
         "mortal demies",
         "DONT LOSE YOURSELF TO THE FOREST WARRIOR",
@@ -124,7 +123,7 @@ def test_environment_prop_story_triggers_and_aura_draw():
 
 
 def test_dark_ronin_boss_spawning_and_encounter_compatibility():
-    """Verify DarkRonin can be spawned via BossManager.spawn_boss as Commander Kaelen with full boss lifecycle."""
+    """Verify DarkRonin can be spawned via BossManager.spawn_boss as The Hollowed Warden with full boss lifecycle."""
     class DummyPlayer:
         def __init__(self):
             self.rect = pg.Rect(200, 500, 48, 64)
@@ -132,7 +131,7 @@ def test_dark_ronin_boss_spawning_and_encounter_compatibility():
 
     player = DummyPlayer()
     params = {
-        "title": "Commander Kaelen, The Hollowed Mentor",
+        "title": "The Hollowed Warden",
         "scale": 2.6,
         "health": 260.0,
         "tier": "boss",

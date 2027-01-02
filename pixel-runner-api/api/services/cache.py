@@ -1,14 +1,18 @@
 import os
 import json
 from typing import Any, Dict, Optional
-from upstash_redis import Redis
+
+try:
+    from upstash_redis import Redis
+except ImportError:
+    Redis = None  # type: ignore[misc,assignment]
 
 UPSTASH_REDIS_REST_URL = os.environ.get("UPSTASH_REDIS_REST_URL")
 UPSTASH_REDIS_REST_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN")
 
 # Initialize Redis with REST client. If credentials aren't set, we fall back to database directly.
-redis_client: Optional[Redis] = None
-if UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN:
+redis_client: Optional[Any] = None
+if Redis is not None and UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN:
     try:
         redis_client = Redis(url=UPSTASH_REDIS_REST_URL, token=UPSTASH_REDIS_REST_TOKEN)
     except Exception as e:

@@ -4,14 +4,11 @@ import urllib.request
 import urllib.error
 from typing import Dict, Any, List, Optional
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyB42ZOfBEJNakWLaPYGBW8xx0hm99nAFew")
-GEMINI_API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key={GEMINI_API_KEY}"
-
-SYSTEM_PROMPT = """You are the AI Narrative & Boss Director for Pixel Runner, a 2D action platformer.
+SYSTEM_PROMPT = """You are the AI Narrative & Boss Director for Guardian Runner: The Root Below, a dark-fantasy 2D action platformer.
 LORE CONTEXT:
-- Protagonist: Kaelen, a fallen knight who accepted a demonic pact for survival.
-- Andras / The Demon: A Marquis of Discord manipulating Kaelen, tempting him to give in to darkness.
-- Candora / The Light: An angelic spirit trying to pull Kaelen back to his humanity.
+- Protagonist: Dain, a practical young survivalist entering Elderwood Forest with his scythe to find his missing adoptive father.
+- Andras: An ancient, intelligent, patient, persuasive entity imprisoned beneath the Great Tree who offers Dain power via the Ancient Book.
+- The Ancient Book: A custodian record older than Andras's influence, preserving truths about the bloodline and five relics.
 
 Analyze the provided frame telemetry (player/boss positions, velocities, dash/parry states, HP, defend turtling) and return ONLY a single JSON object matching this schema:
 {
@@ -21,7 +18,7 @@ Analyze the provided frame telemetry (player/boss positions, velocities, dash/pa
   "movement_bias_x": float (-1.0 to 1.0),
   "contextual_taunt": string or null,
   "narrative_event": null OR object {
-    "speaker_name": "Andras" | "The Light",
+    "speaker_name": "Andras" | "The Ancient Book",
     "dialogue_text": string,
     "option_1_label": string,
     "option_1_buff": dict (e.g. {"dmg_mult": 1.4, "hp_cost_pct": 0.20}),
@@ -52,7 +49,11 @@ def evaluate_telemetry_directive(telemetry_payload: Dict[str, Any]) -> Dict[str,
             }
         }
 
-        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key={api_key}" if not os.environ.get("MOONSHOT_API_KEY") else "https://api.moonshot.cn/v1/chat/completions"
+        api_url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+            if not os.environ.get("MOONSHOT_API_KEY")
+            else "https://api.moonshot.cn/v1/chat/completions"
+        )
 
         req = urllib.request.Request(
             api_url,
@@ -102,24 +103,24 @@ def generate_fallback_directive(payload: Dict[str, Any]) -> Dict[str, Any]:
     # Detect turtling vs standard tactics
     if is_turtling:
         tactic = "GUARD_BREAK"
-        taunt = "Mashing your shield won't save you from the Darkness!"
+        taunt = "Staying behind your guard won't bring your father home."
         narrative_evt = {
             "speaker_name": "Andras",
-            "dialogue_text": "Feel your humanity slipping, Kaelen? Cowardice only speeds up the process!",
-            "option_1_label": "[1] Accept Shadow Edge (+40% DMG, -20% HP)",
+            "dialogue_text": "Caution will not break Elderwood's guardians, Dain. Take real strength from the root.",
+            "option_1_label": "[1] Accept Root Strength (+40% DMG, -20% HP)",
             "option_1_buff": {"dmg_mult": 1.4, "hp_cost_pct": 0.20},
-            "option_2_label": "[2] Hold Elysia's Memory (+30 Mana, Guard Resilient)",
+            "option_2_label": "[2] Trust Ordinary Survival (+30 Mana, Guard Resilient)",
             "option_2_buff": {"mana_restore": 30, "guard_buff": 0.25}
         }
     elif player_hp < 30:
         tactic = "AGGRESSIVE_RUSH"
-        taunt = "Your blood runs cold, my vessel!"
+        taunt = "Your footing is slipping among the roots."
         narrative_evt = {
-            "speaker_name": "The Light",
-            "dialogue_text": "Stay human, Kaelen! You do not have to give in to his power.",
-            "option_1_label": "[1] Silver Light Healing (+40 HP)",
+            "speaker_name": "The Ancient Book",
+            "dialogue_text": "Remember what your father taught you, Dain — you do not owe Andras your consent.",
+            "option_1_label": "[1] Steady Breathing (+40 HP)",
             "option_1_buff": {"hp_restore": 40},
-            "option_2_label": "[2] Runner's Will (+30% Movement Speed)",
+            "option_2_label": "[2] Survival Instinct (+30% Movement Speed)",
             "option_2_buff": {"speed_mult": 1.3}
         }
     elif world_dist < 80.0:

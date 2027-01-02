@@ -1,5 +1,5 @@
 import os
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from fastapi import FastAPI, HTTPException, Header, status
 from pydantic import BaseModel, Field
 
@@ -204,18 +204,27 @@ def get_difficulty_recommendation(boss_key: str, limit: int = 20):
 @app.post("/api/configs/{config_type}", status_code=status.HTTP_201_CREATED)
 def create_config(
     config_type: str,
-    payload: ConfigPayload,
+    payload: Union[ConfigPayload, Dict[str, Any]],
     x_api_write_secret: Optional[str] = Header(None)
 ):
     """Insert a new config version and invalidate cached values."""
     verify_write_access(x_api_write_secret)
-    
+
+    if isinstance(payload, ConfigPayload):
+        config_name = payload.config_name
+        config_data = payload.config_data
+        is_active = payload.is_active
+    else:
+        config_name = str(payload.get("config_name", "default")) if isinstance(payload, dict) else "default"
+        config_data = payload.get("config_data", payload) if isinstance(payload, dict) and "config_data" in payload else payload
+        is_active = bool(payload.get("is_active", True)) if isinstance(payload, dict) else True
+
     # Insert config into DB
     result = db.insert_config(
         config_type=config_type,
-        config_name=payload.config_name,
-        config_data=payload.config_data,
-        is_active=payload.is_active
+        config_name=config_name,
+        config_data=config_data,
+        is_active=is_active
     )
     
     # Invalidate cache
@@ -319,7 +328,7 @@ def post_frames(
         db_frames = []
 
         for item in payload:
-            sess_str = item.session_id
+            sess_str = item.session_id or "default_session"
             if sess_str not in session_uuid_map:
                 uuid_val = db.get_session_db_uuid(sess_str)
                 if not uuid_val:
@@ -359,9 +368,11 @@ def post_frames(
                 boss_health = item.boss.get("health")
                 boss_mana = item.boss.get("mana")
 
+            ts_ms = item.timestamp_ms if item.timestamp_ms is not None else (item.timestamp or 0)
+
             db_frames.append({
                 "session_id": session_uuid_map[sess_str],
-                "timestamp_ms": item.timestamp_ms,
+                "timestamp_ms": ts_ms,
                 "frame_number": item.frame_number,
                 "fps": item.fps,
                 "world_distance": item.world_distance,

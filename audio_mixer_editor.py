@@ -1348,7 +1348,7 @@ HTML_CONTENT = """<!DOCTYPE html>
                                     <option value="distant_fog_omen">🌫️ Distant Through-the-Fog Omen (-3st, 950Hz LP + Forest)</option>
                                     <option value="catacomb_echo">🏛️ Cold Stone Catacomb Echo (-1st, Cavern Reverb)</option>
                                     <option value="abyssal_demonic_pact">👁️ Abyssal Void & Andras Pact (-6st, Deep Void Tail)</option>
-                                    <option value="crisp_ethereal_relic">✨ Sacred Star-Fire Shimmer (+3st, Airy Shimmer)</option>
+                                    <option value="crisp_ethereal_relic">✨ Ancient Binding Shimmer (+3st, Airy Shimmer)</option>
                                 </select>
                             </div>
                         </div>

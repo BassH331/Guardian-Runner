@@ -1130,8 +1130,8 @@ class GameState(PlayingState):
             prologue_popup = self.popup_scene_manager.get_popup("event_prologue_awakening") if hasattr(self, "popup_scene_manager") else None
             if prologue_popup and prologue_popup.get("enabled", True):
                 self.side_notification.show(
-                    prologue_popup.get("text", "The catacombs stir. Death has not taken you, but the dark beckons. Advance through the shadows."),
-                    prologue_popup.get("title", "The Awakening"),
+                    prologue_popup.get("text", "With his adoptive father missing, Dain enters Elderwood armed with an ordinary scythe as black sap bleeds from the ancient trees."),
+                    prologue_popup.get("title", "The Search Begins"),
                     icon=prologue_popup.get("icon", "assets/graphics/UI/PNG/Exclamation_Yellow.png"),
                     hold=prologue_popup.get("hold", 6.0),
                     theme=prologue_popup.get("theme", "gothic_gold"),

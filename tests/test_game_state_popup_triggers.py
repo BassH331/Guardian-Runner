@@ -17,8 +17,8 @@ Verifies:
    - event_demon_time_unlocked
 3. Schema integrity: valid non-empty title/text, positive hold times, valid themes in THEME_PRESETS, valid icons.
 4. Programmatic confirmation that all pop-up triggers in GameState resolve to valid configs without fallbacks.
-5. Content verification: event_prologue_awakening contains title "The Awakening" and body text specific
-   to the prologue awakening, NOT the Fabricator's Enforcer.
+5. Content verification: event_prologue_awakening contains title "The Search Begins" and body text specific
+   to the prologue disappearance, NOT a boss encounter.
 6. Entity trigger distances and IDs match game_data/level_1.json (Entities 10, 14, 13, 1, 3).
 7. Default level pointer (.level_default.json) references an existing, valid level configuration.
 8. Silenced systems invariants: WhispererSystem.ENABLED is False, boss taunt loop in game_state.py:1476
@@ -143,8 +143,8 @@ class TestGameStatePopupTriggers:
 
     def test_prologue_establishes_search_motivation(self, popup_manager):
         """
-        Verify that event_prologue_awakening contains title 'The Awakening' and
-        body text specific to the prologue awakening, NOT the Fabricator's Enforcer.
+        Verify that event_prologue_awakening contains title 'The Search Begins' and
+        body text specific to Dain's disappearance prologue, NOT a boss encounter.
         """
         prologue = popup_manager.get_popup("event_prologue_awakening")
         assert prologue is not None, "event_prologue_awakening must exist"

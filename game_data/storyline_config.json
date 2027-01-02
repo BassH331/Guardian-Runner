@@ -21,7 +21,8 @@
         "low": "A sharp clarity settles behind your eyes; shadows along the roots separate cleanly.",
         "mid": "Hidden trails glow faintly before you step, though every contour pulses like an open vein.",
         "high": "The prism warms against your ribs. Through it, Andras's prison looks less like a shield and more like a wound."
-      }
+      },
+      "primary": "Through fractured amber and dark root-glass, hidden paths sharpen into focus. Knowledge without restraint — Andras lets you see what the forest tried to bury."
     },
     "the_grasp": {
       "id": "the_grasp",
@@ -142,11 +143,10 @@
     ]
   },
   "boss_hierarchy": [
-    "green_monster",
-    "gatekeeper",
-    "necromancer",
-    "fire_wizard",
-    "dark_ronin"
+    "BloodZombie",
+    "Gatekeeper",
+    "FireWizard",
+    "DarkRonin"
   ],
   "whisperers": {
     "andras": {
@@ -492,7 +492,6 @@
   },
   "narrative_nodes": {
     "node_03_void_scribe": {
-      "title": "Elderwood Archivist",
       "primary": "Wait... that mark on the leather book. A custodian's descendant walks these woods again.",
       "combat_taunts": [
         "Do not tread carelessly across buried records.",
@@ -508,14 +507,12 @@
       }
     },
     "node_04_void_bloom": {
-      "title": "Black-Sap Flora",
       "primary": "Thick black sap weeps down split oak bark while unnatural pale blossoms track the breeze toward you.",
       "corruption_low": "Even distorted blooms turn faintly away from plain iron.",
       "corruption_mid": "Sap beads along the roots in time with your heartbeat.",
       "corruption_high": "Blackened petals lean eagerly toward the relics pulsing at your hip."
     },
     "node_06_grove_echo": {
-      "title": "Elderwood Spirit",
       "primary": "Animals fled this ridge days ago. An old man passed through bearing this same scythe-cut — searching for how to shore up the root.",
       "combat_taunts": [
         "Do not confuse the forest's pain with malice!",
@@ -531,14 +528,12 @@
       }
     },
     "node_07_mural": {
-      "title": "Carving of the Rebellion",
       "primary": "A sunken stone frieze shows people kneeling for a towering shadow's gifts — then forging five seals to drag it beneath a great tree.",
       "corruption_low": "A custodian chisel-mark matches the pattern your father taught you to carve on wood.",
       "corruption_mid": "Andras's image was never chipped out — the founders wanted their descendants never to forget why they bound him.",
       "corruption_high": "Only someone bearing the Crown beneath that tree can willingly undo all five seals."
     },
     "node_08_previous_runner": {
-      "title": "Wandering Custodian Shade",
       "primary": "I entered Elderwood thinking power meant I could force the prison to obey me. Every relic made surviving easier — and resisting harder.",
       "combat_taunts": [
         "Do not let urgency turn into surrender!",
@@ -552,6 +547,12 @@
         "relic_id": "the_crown",
         "text": "The Hollowed Warden holds The Crown just before the Great Tree's chamber."
       }
+    },
+    "node_10_void_silence": {
+      "primary": "The world goes quiet. For three seconds, even your footsteps make no sound. Then it returns — louder than before.",
+      "corruption_low": "The quiet feels unnatural and chilling.",
+      "corruption_mid": "In the silence, you hear Andras breathing beside you.",
+      "corruption_high": "The silence is comforting; mortal noise only irritates your senses."
     }
   }
 }

@@ -60,7 +60,7 @@ def test_render_missing_or_zero_width_glyphs():
     font = pg.font.Font("assets/font/Abaddon Bold.ttf", 28)
     renderer = AnimatedDialogueRenderer(typing_speed=100.0)
     # Include em-dash U+2014 which has zero width / missing glyph in Abaddon Bold.ttf
-    renderer.set_text("Elysia—a debt collector did. Testing special glyphs—and dashes.")
+    renderer.set_text("Andras—an imprisoned watcher spoke. Testing special glyphs—and dashes.")
     renderer.update(1.0)
     renderer.skip_to_end()
 

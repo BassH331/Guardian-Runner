@@ -212,7 +212,7 @@ class ShadowEditorApp:
 
         # Available entities for tuning
         self.entity_list = [
-            {"name": "Player (Kaelen)", "key": "player", "category": "PLAYER"},
+            {"name": "Player (Dain)", "key": "player", "category": "PLAYER"},
             {"name": "Skeleton Minion", "key": "skeleton", "category": "ENEMIES"},
             {"name": "Ambient Bat", "key": "enemy", "category": "AIRBORNE"},
             {"name": "Necromancer NPC", "key": "generic_npc_masked_man", "category": "NPCS"},

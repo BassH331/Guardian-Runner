@@ -115,7 +115,7 @@ class PixelRunnerEngine(V3XCore):
 
     def __init__(
         self,
-        title: str = "Runner: Guardian of the Star-Fire",
+        title: str = "Guardian Runner — The Root Below",
         fullscreen: bool = False,
         windowed: bool = False,
         base_width: int = BASE_WIDTH,
@@ -222,7 +222,7 @@ def main():
     # This is the "Blueprint" of your game. 
     # Assets AND the baton-pass (Game Flow) are both defined here.
     manifest = V3XManifest(
-        title="Runner: Guardian of the Star-Fire",
+        title="Guardian Runner — The Root Below",
         base_width=BASE_WIDTH,
         base_height=BASE_HEIGHT,
         initial_state=init_state,
@@ -315,7 +315,7 @@ def main():
 
     # ── 2. Launch ───────────────────────────────────────────────────────────
     engine = PixelRunnerEngine(
-        title="Runner: Guardian of the Star-Fire",
+        title="Guardian Runner — The Root Below",
         fullscreen=args.fullscreen,
         windowed=args.windowed,
         base_width=BASE_WIDTH,
