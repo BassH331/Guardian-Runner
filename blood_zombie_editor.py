@@ -1194,7 +1194,8 @@ class BloodZombieEditorApp:
             hit_rect = None
             if self.show_hitbox and anim_key in self.hit_frame_map and frame_i in self.hit_frame_map[anim_key]:
                 body_rect = self._get_preview_body_rect(center_x, ground_y)
-                hit_rect = self._build_preview_attack_hitbox(body_rect, facing_left=False)
+                preview_facing_left = self.mode == "SIMULATOR" and self.sim_player_x < self.sim_zombie_x
+                hit_rect = self._build_preview_attack_hitbox(body_rect, facing_left=preview_facing_left)
                 pg.draw.rect(surface, ACCENT_BLOOD, hit_rect, width=2)
                 txt_atk = tooltip_font.render("STRIKE ZONE", True, ACCENT_BLOOD)
                 surface.blit(txt_atk, (hit_rect.x, hit_rect.y - 14))
