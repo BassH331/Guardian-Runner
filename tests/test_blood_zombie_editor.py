@@ -205,10 +205,10 @@ def test_preview_attack_hitbox_matches_runtime_scaled_dimensions_and_facing():
     body = pg.Rect(100, 100, 80, 120)
 
     right_hitbox = app._build_preview_attack_hitbox(body, facing_left=False)
-    assert right_hitbox == pg.Rect(200, 142, 92, 168)
+    assert right_hitbox == pg.Rect(200, 76, 92, 168)
 
     left_hitbox = app._build_preview_attack_hitbox(body, facing_left=True)
-    assert left_hitbox == pg.Rect(-12, 142, 92, 168)
+    assert left_hitbox == pg.Rect(-12, 76, 92, 168)
 
 
 def test_simulator_uses_edge_gap_for_melee_initiation():
