@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 import pygame as pg
 
 from src.game.entities.bloo_zombie import BloodZombie, BloodZombieState
-from src.game.ai import SquadTokenManager, SquadCoordinator
+from src.game.ai import SquadTokenManager, SquadCoordinator, AlertLevel
 
 
 def setup_module():
@@ -121,7 +121,7 @@ def test_blood_zombie_does_not_start_melee_attack_outside_edge_range(monkeypatch
     zombie = BloodZombie(x=110, y=160, player=player, tier="minion")
     zombie.rect = pg.Rect(100, 100, 20, 60)
     zombie._attack_range = 70
-    zombie.perception.update = lambda *args, **kwargs: zombie.perception.alert_level.ENGAGED
+    zombie.perception.update = lambda *args, **kwargs: AlertLevel.ENGAGED
 
     # Edge gap is 90px; center gap is 110px. The old +40 center allowance
     # could make this case eligible despite the configured 70px edge range.
