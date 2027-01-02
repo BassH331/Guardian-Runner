@@ -232,25 +232,33 @@ class HitboxRegistry:
 
     @classmethod
     def has_custom_margins(cls, entity_name: str) -> bool:
-        """Checks if the database JSON file contains an entry for entity_name."""
+        """Checks whether an asset-specific entry exists in cache or local JSON."""
+        if not cls._cached_config:
+            cls._load_config()
+
+        name_lower = cls._normalize_key(entity_name)
+
+        # The cache may contain cloud-fetched configuration not yet present locally.
+        if any(cls._normalize_key(k) == name_lower for k in cls._cached_config):
+            return True
+
+        if name_lower.startswith("skeleton_"):
+            base_name = name_lower.replace("skeleton_", "", 1)
+            alt_key = f"generic_npc_{base_name}"
+            if any(cls._normalize_key(k) == alt_key for k in cls._cached_config):
+                return True
+
         if not os.path.exists(CONFIG_PATH):
             return False
         try:
-            with open(CONFIG_PATH, "r") as f:
+            with open(CONFIG_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            name_lower = cls._normalize_key(entity_name)
-            
-            # Direct case-insensitive match
-            if any(cls._normalize_key(k) == name_lower for k in data.keys()):
+            if any(cls._normalize_key(k) == name_lower for k in data):
                 return True
-                
-            # Fallback mapping check for skeleton
             if name_lower.startswith("skeleton_"):
                 base_name = name_lower.replace("skeleton_", "", 1)
                 alt_key = f"generic_npc_{base_name}"
-                if any(cls._normalize_key(k) == alt_key for k in data.keys()):
-                    return True
-                    
+                return any(cls._normalize_key(k) == alt_key for k in data)
             return False
         except Exception:
             return False
