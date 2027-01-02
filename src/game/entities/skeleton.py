@@ -212,6 +212,7 @@ class Skeleton(BaseEnemy):
         is_flying: bool = False,
         hover_y: Optional[int] = None,
         enemy_name: Optional[str] = None,
+        hitbox_key: Optional[str] = None,
     ) -> None:
         super().__init__(x, y)
 
@@ -237,15 +238,16 @@ class Skeleton(BaseEnemy):
                 folder_name = os.path.basename(sprite_root.rstrip("/"))
                 margins_key = f"boss:{folder_name.lower()}"
         else:
-            margins_key = "skeleton"
-            if sprite_root:
-                import os
-                folder_name = os.path.basename(sprite_root.rstrip("/"))
-                margins_key = f"skeleton_{folder_name.lower()}"
+            margins_key = hitbox_key or HitboxRegistry.skeleton_registry_key(
+                sprite_root=sprite_root,
+                spritesheet_path=spritesheet_path,
+            )
 
         margins = HitboxRegistry.get_margins(margins_key)
-        # If margins for custom skeleton/boss are missing, fall back to default
-        if margins.scale == 1.0 and margins.ground_offset == 0:
+        has_asset_margins = HitboxRegistry.has_custom_margins(margins_key)
+        # Only use baseline values when no asset-specific entry exists. Zero
+        # margins and scale 1.0 are valid user configurations, not "missing".
+        if not has_asset_margins:
             if self.tier == "boss":
                 margins = HitboxRegistry.get_margins("boss")
             else:
@@ -542,10 +544,10 @@ class Skeleton(BaseEnemy):
         self.rect: pg.Rect = self.image.get_rect(midbottom=(x, y))
 
         # Tight pre-trimmed hitboxes for spritesheet/normalized Damned enemies vs registry margins
-        if self._sheet_body_margins is not None:
+        if self._sheet_body_margins is not None and not has_asset_margins:
             ml, mr, mt, mb = self._sheet_body_margins
             self.adjust_hitbox_sides(left=ml, right=mr, top=mt, bottom=mb)
-        elif spritesheet_path:
+        elif spritesheet_path and not has_asset_margins:
             self.adjust_hitbox_sides(left=4, right=4, top=6, bottom=0)
         else:
             self.adjust_hitbox_sides(left=margins.left, right=margins.right, top=margins.top, bottom=margins.bottom)
