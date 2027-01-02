@@ -963,9 +963,8 @@ class BloodZombieEditorApp:
         vertical_dist = abs(player_rect.centery - zombie_rect.centery)
 
         det_range = self.sliders["detection_range"].val
-        atk_range = self.sliders["attack_range"].val
-        vertical_tolerance = min(int(self.config.get("vertical_tolerance", 100)), 120)
         atk_range = int(self.sliders["attack_range"].val)
+        vertical_tolerance = min(int(self.config.get("vertical_tolerance", 100)), 120)
         move_speed = self.sliders["speed"].val * 60.0 * dt
 
         if edge_dist_x <= atk_range and vertical_dist < vertical_tolerance:
