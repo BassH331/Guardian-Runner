@@ -213,6 +213,7 @@ class Skeleton(BaseEnemy):
         hover_y: Optional[int] = None,
         enemy_name: Optional[str] = None,
         hitbox_key: Optional[str] = None,
+        prefer_custom_scale: bool = False,
     ) -> None:
         super().__init__(x, y)
 
@@ -256,7 +257,7 @@ class Skeleton(BaseEnemy):
 
         # Determine scale: custom_scale priority when spritesheet_path is given, else registry priority -> margins scale
         registry_scale = None
-        if has_asset_margins and (not spritesheet_path or custom_scale is None):
+        if has_asset_margins and not (prefer_custom_scale and custom_scale is not None) and (not spritesheet_path or custom_scale is None):
             registry_scale = margins.scale
 
         self.scale = registry_scale if registry_scale is not None else (custom_scale if custom_scale is not None else margins.scale)
