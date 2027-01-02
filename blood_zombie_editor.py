@@ -277,7 +277,7 @@ class BloodZombieEditorApp:
             ),
             "hitbox_offset_x": MetaphorSlider(
                 "hitbox_offset_x", "Hitbox Reach Shift X", "Strike Box Horizontal Offset", "X_hitbox = Pivot_X + dx",
-                40, 515, 310, -80, 120, 10, is_float=False, format_str="{val}", unit="px"
+                40, 515, 310, -80, 120, self.config.get("hitbox_offset_x", 10), is_float=False, format_str="{val}", unit="px"
             ),
 
             # Vampiric Combat Panel (Left Panel)
@@ -469,6 +469,7 @@ class BloodZombieEditorApp:
             "vertical_tolerance": 100,
             "attack_hitbox_width": 60,
             "attack_hitbox_height": 80,
+            "hitbox_offset_x": 10,
             "scale": 2.0,
             "anim_speed": 0.15,
             "ground_offset": 0,
@@ -929,16 +930,44 @@ class BloodZombieEditorApp:
         if self.mode == "SIMULATOR":
             self.update_simulation(dt)
 
+    def _get_simulation_rects(self) -> Tuple[pg.Rect, pg.Rect]:
+        """Build body rectangles using the same scaled sprite dimensions as runtime."""
+        idle_frames = self.animations.get("Idle") or self.animations.get("Move") or []
+        base_frame = idle_frames[0] if idle_frames else None
+        scale = float(self.sliders["scale"].val)
+        zombie_w = max(1, int((base_frame.get_width() if base_frame else 64) * scale))
+        zombie_h = max(1, int((base_frame.get_height() if base_frame else 64) * scale))
+        zombie_rect = pg.Rect(0, 0, zombie_w, zombie_h)
+        zombie_rect.midbottom = (round(self.sim_zombie_x), round(self.sim_zombie_y))
+
+        player_rect = pg.Rect(0, 0, 40, 60)
+        player_rect.midbottom = (round(self.sim_player_x), round(self.sim_player_y))
+        return zombie_rect, player_rect
+
+    def _build_preview_attack_hitbox(self, body_rect: pg.Rect, facing_left: bool = False) -> pg.Rect:
+        """Mirror BloodZombie.get_attack_hitbox() using runtime-scaled config values."""
+        scale = float(self.sliders["scale"].val)
+        hitbox_w = max(1, int(self.sliders["attack_hitbox_width"].val * scale))
+        hitbox_h = max(1, int(self.config.get("attack_hitbox_height", 80) * scale))
+        offset_x = int(self.sliders["hitbox_offset_x"].val * scale)
+        hitbox_x = body_rect.left - hitbox_w - offset_x if facing_left else body_rect.right + offset_x
+        hitbox_y = body_rect.centery - hitbox_h // 2
+        return pg.Rect(hitbox_x, hitbox_y, hitbox_w, hitbox_h)
+
     def update_simulation(self, dt: float):
-        dx = self.sim_player_x - self.sim_zombie_x
-        dy = self.sim_player_y - self.sim_zombie_y
+        zombie_rect, player_rect = self._get_simulation_rects()
+        dx = player_rect.centerx - zombie_rect.centerx
+        dy = player_rect.centery - zombie_rect.centery
         dist = math.hypot(dx, dy)
+        edge_dist_x = max(0, player_rect.left - zombie_rect.right, zombie_rect.left - player_rect.right)
+        vertical_dist = abs(player_rect.centery - zombie_rect.centery)
 
         det_range = self.sliders["detection_range"].val
         atk_range = self.sliders["attack_range"].val
+        vertical_tolerance = float(self.config.get("vertical_tolerance", 100))
         move_speed = self.sliders["speed"].val * 60.0 * dt
 
-        if dist <= atk_range:
+        if edge_dist_x <= atk_range and vertical_dist < vertical_tolerance:
             self.sim_zombie_state = "Attack1"
             if random.random() < 0.02 and "roar" in self.audio_samples:
                 self.audio_samples["roar"].play()
@@ -1002,9 +1031,14 @@ class BloodZombieEditorApp:
         # Clip canvas rendering
         surface.set_clip(canvas_rect)
 
-        # Center point coordinates
-        center_x = canvas_rect.centerx
-        ground_y = canvas_rect.centery + 100 + self.sliders["ground_offset"].val
+        # Runtime entity origin is its body center/bottom. In simulator mode,
+        # render from the same moving coordinates used by the simulation.
+        if self.mode == "SIMULATOR":
+            center_x = int(self.sim_zombie_x)
+            ground_y = int(self.sim_zombie_y)
+        else:
+            center_x = canvas_rect.centerx
+            ground_y = canvas_rect.centery + 100 + self.sliders["ground_offset"].val
 
         # Ground plane line
         pg.draw.line(surface, (60, 50, 80), (canvas_rect.x, ground_y), (canvas_rect.right, ground_y), 2)
@@ -1140,13 +1174,17 @@ class BloodZombieEditorApp:
                 txt_hb = tooltip_font.render("FLESH RECEPTOR", True, ACCENT_GREEN)
                 surface.blit(txt_hb, (hurt_rect.x, hurt_rect.y - 14))
 
-            # Overlay Hitbox (Vampiric Strike Zone)
+            # Overlay the same body-anchored, scaled hitbox used by runtime.
+            # It is visible only on configured active attack frames.
             hit_rect = None
-            if self.show_hitbox and anim_key in ["Attack1", "Attack2"]:
-                hitbox_x_shift = int(self.sliders["hitbox_offset_x"].val)
-                box_w = int(self.sliders["attack_hitbox_width"].val * (scale_fac / 2.0))
-                box_h = int(60 * (scale_fac / 2.0))
-                hit_rect = pg.Rect(sprite_x + w // 2 + hitbox_x_shift, ground_y - box_h - 10 + cur_dy, box_w, box_h)
+            if self.show_hitbox and anim_key in self.hit_frame_map and frame_i in self.hit_frame_map[anim_key]:
+                idle_frames = self.animations.get("Idle") or self.animations.get("Move") or []
+                body_frame = idle_frames[0] if idle_frames else orig_sprite
+                body_w = max(1, int(body_frame.get_width() * scale_fac))
+                body_h = max(1, int(body_frame.get_height() * scale_fac))
+                body_rect = pg.Rect(0, 0, body_w, body_h)
+                body_rect.midbottom = (center_x, ground_y)
+                hit_rect = self._build_preview_attack_hitbox(body_rect, facing_left=False)
                 pg.draw.rect(surface, ACCENT_BLOOD, hit_rect, width=2)
                 txt_atk = tooltip_font.render("STRIKE ZONE", True, ACCENT_BLOOD)
                 surface.blit(txt_atk, (hit_rect.x, hit_rect.y - 14))
