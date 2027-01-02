@@ -20,6 +20,7 @@ from src.game.audio.entity_audio_mixin import EntityAudioMixin
 from .hitbox_registry import HitboxRegistry
 from ..services import ConfigClient
 from src.game.ai import PerceptionSystem, AlertLevel, SquadTokenManager, SquadCoordinator, SquadRole, UtilityCombatEngine, TacticalAction
+from src.game.ai.combat_geometry import horizontal_edge_distance
 
 if TYPE_CHECKING:
     from src.game.entities.player import Player
@@ -233,6 +234,7 @@ class BloodZombie(EntityAudioMixin, Actor):
         self._vertical_tolerance = int(config.get("vertical_tolerance", 600 if self.tier == "boss" else 200))
         self._attack_hitbox_width = int(config.get("attack_hitbox_width", 70))
         self._attack_hitbox_height = int(config.get("attack_hitbox_height", 90))
+        self._attack_hitbox_offset_x = float(config.get("hitbox_offset_x", 0.0))
         self.frame_offsets = config.get("frame_offsets", {})
 
         self.attack1_config = AttackConfig(
@@ -287,6 +289,7 @@ class BloodZombie(EntityAudioMixin, Actor):
         # Precalculate scaled hitbox dimensions for performance
         self._scaled_hitbox_w: int = int(self._attack_hitbox_width * self.scale)
         self._scaled_hitbox_h: int = int(self._attack_hitbox_height * self.scale)
+        self._scaled_hitbox_offset_x: int = int(self._attack_hitbox_offset_x * self.scale)
 
         # Telemetry and metadata tracking fields for behavioral analysis
         self._last_ai_action: str = "IDLE"
@@ -415,6 +418,9 @@ class BloodZombie(EntityAudioMixin, Actor):
             if "attack_hitbox_height" in config:
                 self._attack_hitbox_height = int(config["attack_hitbox_height"])
                 self._scaled_hitbox_h = int(self._attack_hitbox_height * self.scale)
+            if "hitbox_offset_x" in config:
+                self._attack_hitbox_offset_x = float(config["hitbox_offset_x"])
+                self._scaled_hitbox_offset_x = int(self._attack_hitbox_offset_x * self.scale)
 
             if "damage_scale" in config or "knockback_scale" in config:
                 dmg_s = float(config.get("damage_scale", 1.0))
@@ -570,10 +576,11 @@ class BloodZombie(EntityAudioMixin, Actor):
             return None
         hitbox_w = self._scaled_hitbox_w
         hitbox_h = self._scaled_hitbox_h
+        offset_x = self._scaled_hitbox_offset_x
         if self.facing_left:
-            hitbox_x = self.rect.left - hitbox_w
+            hitbox_x = self.rect.left - hitbox_w - offset_x
         else:
-            hitbox_x = self.rect.right
+            hitbox_x = self.rect.right + offset_x
         hitbox_y = self.rect.centery - hitbox_h // 2
         return pg.Rect(hitbox_x, hitbox_y, hitbox_w, hitbox_h)
 
@@ -797,19 +804,13 @@ class BloodZombie(EntityAudioMixin, Actor):
 
         # 2. Distance Calculations (Center and Edge-to-Edge)
         center_dist_x = abs(self.rect.centerx - player_rect.centerx)
-        if self.rect.right < player_rect.left:
-            edge_dist_x = float(player_rect.left - self.rect.right)
-        elif player_rect.right < self.rect.left:
-            edge_dist_x = float(self.rect.left - player_rect.right)
-        else:
-            edge_dist_x = 0.0
+        edge_dist_x = horizontal_edge_distance(self.rect, player_rect)
 
         dist_y = abs(self.rect.centery - player_rect.centery)
 
-        # Melee attack reach check:
-        # Attack allowed if edge distance <= attack_range OR center distance <= attack_range + 40
+        # Melee initiation is based exclusively on the gap between body edges.
         attack_reach = float(self._attack_range)
-        can_attack = (edge_dist_x <= attack_reach) or (center_dist_x <= attack_reach + 40.0)
+        can_attack = edge_dist_x <= attack_reach and dist_y < self._vertical_tolerance
 
         # Token & Utility Action Evaluation
         has_token = SquadTokenManager.get_instance().request_attack_token(id(self))
@@ -829,7 +830,7 @@ class BloodZombie(EntityAudioMixin, Actor):
         self._last_ai_action = action.name if hasattr(action, "name") else str(action)
         self.behavior_metadata = self.get_metadata()
 
-        if is_pincer or action in (TacticalAction.PUNISH_WHIFF, TacticalAction.ATTACK) or (can_attack and has_token and dist_y < 120):
+        if can_attack and (is_pincer or action in (TacticalAction.PUNISH_WHIFF, TacticalAction.ATTACK) or has_token):
             self.facing_left = (self.rect.centerx > player_rect.centerx)
             self._begin_attack()
         elif action == TacticalAction.RETRACT_SPACING:
