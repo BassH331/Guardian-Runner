@@ -4,12 +4,17 @@ import pygame as pg
 import pytest
 
 from src.game.entities.skeleton import Skeleton, SkeletonState
+from src.game.ai import AlertLevel, SquadTokenManager, SquadCoordinator
 
 
 class MockPlayer:
     def __init__(self):
         self.rect = pg.Rect(100, 100, 32, 64)
         self.facing_left = True
+        self.is_dead = False
+        self.is_attacking = False
+        self.is_recovering = False
+        self.in_attack_recovery = False
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -64,3 +69,23 @@ def test_skeleton_knockback_horizontal_fallback_lift():
 
     assert skeleton._knockback_vel_x == 10.0 * 1.5
     assert skeleton._gravity == -10.0 * 0.4
+
+
+
+def test_skeleton_does_not_use_legacy_minimum_melee_range():
+    player = MockPlayer()
+    player.rect = pg.Rect(170, 100, 20, 60)
+
+    SquadTokenManager.get_instance().clear()
+    SquadCoordinator.get_instance().clear()
+    skeleton = Skeleton(110, 160, player, tier="minion", custom_scale=1.0, custom_health=100.0)
+    skeleton.rect = pg.Rect(100, 100, 20, 60)
+    skeleton._attack_range = 30
+    skeleton._vertical_tolerance = 100
+    skeleton._detect_incoming_danger = lambda *args, **kwargs: None
+    skeleton.perception.update = lambda *args, **kwargs: AlertLevel.ENGAGED
+
+    # 50px edge gap exceeds the configured 30px reach. The former max(55,
+    # attack_range) fallback incorrectly allowed an attack at this distance.
+    skeleton._update_ai(0.016)
+    assert skeleton.state != SkeletonState.ATTACK
