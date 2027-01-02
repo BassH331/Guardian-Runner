@@ -54,8 +54,15 @@ class HitboxRegistry:
         cls,
         sprite_root: str | None = None,
         spritesheet_path: str | None = None,
+        entity_name: str | None = None,
+        entity_id: str | None = None,
     ) -> str:
-        """Resolve a stable hitbox key from the enemy's configured visual asset."""
+        """Return a stable key for one configured enemy definition.
+
+        Asset identity alone is insufficient: two named enemies may deliberately
+        reuse the same artwork while requiring different collision dimensions.
+        An explicit entity_id wins; otherwise the configured enemy name is used.
+        """
         if sprite_root:
             asset_path = os.path.normpath(sprite_root).replace("\\", "/")
         elif spritesheet_path:
@@ -63,21 +70,31 @@ class HitboxRegistry:
                 os.path.normpath(spritesheet_path).replace("\\", "/")
             )[0]
         else:
-            return "skeleton"
+            asset_path = ""
 
-        # Include the asset's directory as well as its filename so two different
-        # assets with the same basename cannot overwrite each other's dimensions.
         parts = [
             part for part in asset_path.split("/")
             if part and part.lower() not in {"assets", "graphics"}
         ]
-        slug = re.sub(r"[^a-z0-9]+", "_", "_".join(parts).lower()).strip("_")
+        asset_slug = re.sub(
+            r"[^a-z0-9]+", "_", "_".join(parts).lower()
+        ).strip("_")
 
-        # Preserve the existing public key for the known SkeletonZombie asset.
+        identity = entity_id or entity_name
+        identity_slug = re.sub(
+            r"[^a-z0-9]+", "_", str(identity).lower()
+        ).strip("_") if identity else ""
+
+        if identity_slug:
+            return f"skeleton_{identity_slug}" + (f"__{asset_slug}" if asset_slug else "")
+        if not asset_slug:
+            return "skeleton"
+
+        # Preserve the legacy asset-only key for callers without an entity identity.
         normalized_path = asset_path.strip("/").lower()
         if normalized_path.endswith("graphics/skeletonzombie"):
-            slug = "zombie"
-        return f"skeleton_{slug}" if slug else "skeleton"
+            asset_slug = "zombie"
+        return f"skeleton_{asset_slug}"
 
     @classmethod
     def _load_config(cls) -> None:
@@ -103,7 +120,7 @@ class HitboxRegistry:
         data.update(local_data)
 
         if not data:
-            cls._cached_config = dict(cls.DEFAULTS)
+            cls._cached_config = copy.deepcopy(cls.DEFAULTS)
             cls.save_all()
             cls._rollback_checkpoint = copy.deepcopy(cls._cached_config)
             return
@@ -136,12 +153,12 @@ class HitboxRegistry:
             for name, default_margins in cls.DEFAULTS.items():
                 norm_name = cls._normalize_key(name)
                 if norm_name not in cls._cached_config:
-                    cls._cached_config[norm_name] = default_margins
+                    cls._cached_config[norm_name] = copy.deepcopy(default_margins)
             
             cls._rollback_checkpoint = copy.deepcopy(cls._cached_config)
         except Exception as e:
             print(f"Error parsing hitbox dimensions: {e}. Falling back to default margins.")
-            cls._cached_config = dict(cls.DEFAULTS)
+            cls._cached_config = copy.deepcopy(cls.DEFAULTS)
             cls._rollback_checkpoint = copy.deepcopy(cls._cached_config)
 
     @classmethod
@@ -190,44 +207,49 @@ class HitboxRegistry:
 
     @classmethod
     def get_margins(cls, entity_name: str) -> HitboxMargins:
-        """Retrieves the margins config for a given entity type."""
+        """Return an isolated copy of the requested entity's dimensions.
+
+        Callers must never receive a mutable object owned by the registry cache or
+        by DEFAULTS. This prevents previews and runtime entities from mutating
+        another entity's saved configuration through shared references.
+        """
         if not cls._cached_config:
             cls._load_config()
-            
+
         name_lower = cls._normalize_key(entity_name)
-        
-        # 1. Direct case-insensitive match in cached config
-        for k, v in cls._cached_config.items():
-            if cls._normalize_key(k) == name_lower:
-                return v
-                
-        # 2. Case-insensitive match for skeleton name fallback to generic NPC
+
+        for key, value in cls._cached_config.items():
+            if cls._normalize_key(key) == name_lower:
+                return copy.deepcopy(value)
+
+        # New named entity keys inherit an older asset-only entry once, as a
+        # starting baseline. Saving creates an independent named record.
+        if name_lower.startswith("skeleton_") and "__" in name_lower:
+            asset_suffix = name_lower.split("__", 1)[1]
+            legacy_key = f"skeleton_{asset_suffix}"
+            for key, value in cls._cached_config.items():
+                if cls._normalize_key(key) == legacy_key:
+                    return copy.deepcopy(value)
+
         if name_lower.startswith("skeleton_"):
             base_name = name_lower.replace("skeleton_", "", 1)
             alt_key = f"generic_npc_{base_name}"
-            for k, v in cls._cached_config.items():
-                if cls._normalize_key(k) == alt_key:
-                    return v
-            # Per-asset skeleton keys inherit the legacy baseline until
-            # that specific asset has its own saved dimensions.
+            for key, value in cls._cached_config.items():
+                if cls._normalize_key(key) == alt_key:
+                    return copy.deepcopy(value)
             if "skeleton" in cls._cached_config:
-                return cls._cached_config["skeleton"]
-                    
-        # 3. Direct case-insensitive match in Defaults
-        for k, v in cls.DEFAULTS.items():
-            if cls._normalize_key(k) == name_lower:
-                return v
-        
-        # Dynamic fallback for generic NPCs
+                return copy.deepcopy(cls._cached_config["skeleton"])
+
+        for key, value in cls.DEFAULTS.items():
+            if cls._normalize_key(key) == name_lower:
+                return copy.deepcopy(value)
+
         if name_lower.startswith("generic_npc_"):
             return HitboxMargins(0, 0, 0, 0, 34, scale=2.0)
         if name_lower.startswith("boss:") or name_lower == "boss":
-            skeleton_margins = cls.DEFAULTS.get("skeleton") or HitboxMargins(65, 65, 20, 0, 127, scale=2.0)
-            for k, v in cls._cached_config.items():
-                if k.lower() == "skeleton":
-                    skeleton_margins = v
-                    break
-            return copy.deepcopy(skeleton_margins)
+            return copy.deepcopy(
+                cls._cached_config.get("skeleton", cls.DEFAULTS["skeleton"])
+            )
         return HitboxMargins(0, 0, 0, 0, 0, scale=1.0)
 
     @classmethod
@@ -269,7 +291,7 @@ class HitboxRegistry:
         if not cls._cached_config:
             cls._load_config()
         norm_name = cls._normalize_key(entity_name)
-        cls._cached_config[norm_name] = margins
+        cls._cached_config[norm_name] = copy.deepcopy(margins)
 
     @classmethod
     def sync_with_level_config(cls, level_data: dict | None) -> None:
