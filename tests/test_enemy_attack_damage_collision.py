@@ -54,12 +54,12 @@ def test_enemy_attack_requires_directional_attack_hitbox_api():
     player.rect = pg.Rect(100, 100, 40, 60)
     player.health = 100
 
-    enemy = MagicMock()
-    enemy.state = SimpleNamespace(name="ATTACK")
-    enemy.should_deal_damage.return_value = True
-    enemy.register_hit.return_value = True
+    enemy = SimpleNamespace(
+        state=SimpleNamespace(name="ATTACK"),
+        should_deal_damage=lambda: True,
+        register_hit=MagicMock(return_value=True),
+    )
     # No get_attack_hitbox method: body contact must not become melee damage.
-    del enemy.get_attack_hitbox
 
     system._handle_skeleton_attack(player, enemy)
 
